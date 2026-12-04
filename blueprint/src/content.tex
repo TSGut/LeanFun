@@ -162,11 +162,17 @@ agreeing with $f$ on $U$ such that $F'(x)$ exists and equals $d$.
 \begin{theorem}[Open-domain derivative characterisation]
 \label{thm:open-domain-derivative}\uses{def:open-domain-derivative}
 \lean{hasDerivAtOnOpen_iff, HasDerivAtOnOpen.unique, HasDerivAtOnOpen.mul, HasDerivAtOnOpen.const_mul}\leanok
-Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or $\mathbb C$).
-For every extension $F$ agreeing with $f$ on $U$, the open-domain derivative
-condition is equivalent to $F'(x)=d$ with the derivative existing.
-The derivative value is unique. If $f'(x)=d$ and $g'(x)=e$, then
-$(fg)'(x)=d\,g(x)+f(x)e$ and $(cf)'(x)=cd$ for every $c\in\mathbb K$.
+Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or
+$\mathbb C$), let $U\subseteq\mathbb K$ be open, let $f,g:U\to\mathbb K$,
+let $x\in U$, and let $d,e\in\mathbb K$.
+For every $F:\mathbb K\to\mathbb K$ satisfying $F(y)=f(y)$ for all $y\in U$,
+$f$ has derivative $d$ at $x$ on $U$ if and only if $F$ has derivative $d$
+at $x$.
+The derivative at $x$, when it exists, is unique.
+If $f$ has derivative $d$ at $x$ and $g$ has derivative $e$ at $x$, then
+$fg$ has derivative $d\,g(x)+f(x)e$ at $x$.
+If $f$ has derivative $d$ at $x$, then, for every $c\in\mathbb K$,
+$cf$ has derivative $cd$ at $x$.
 \end{theorem}
 \begin{proof}
 \leanok
@@ -178,17 +184,25 @@ $(fg)'(x)=d\,g(x)+f(x)e$ and $(cf)'(x)=cd$ for every $c\in\mathbb K$.
 For $F:\mathbb R\to\mathbb R$ and a measure $\mu$ on $\mathbb R$, let
 $\mathcal D_\mu(F)$ consist of the integrable functions $h\in\mathcal I(\mu)$
 for which $F$ has derivative $h(x)$ at $\mu$-almost every $x$.
-This is an almost-everywhere derivative representation; no derivative is
-asserted at the exceptional points.
 \end{definition}
 
 \begin{theorem}[Existence and uniqueness of derivative representatives]
 \label{thm:integrable-derivative}\uses{def:integrable-derivative}
 \lean{IntegrableDerivative.integrable,IntegrableDerivative.unique,IntegrableDerivative.nonempty_of_absolutelyContinuous}\leanok
-Every member of $\mathcal D_\mu(F)$ is integrable, and any two members agree
-$\mu$-almost everywhere. If $F$ is absolutely continuous on the closed interval
-with endpoints $a,b$, then $\mathcal D_\mu(F)$ is nonempty for Lebesgue measure
-restricted to that interval.
+Let $F:\mathbb R\to\mathbb R$ and let $\mu$ be a measure on $\mathbb R$.
+Every $h\in\mathcal D_\mu(F)$ is $\mu$-integrable. If
+$g,h\in\mathcal D_\mu(F)$, then
+\[
+ g(x)=h(x)\qquad\text{for }\mu\text{-almost every }x.
+\]
+Let $a,b\in\mathbb R$, set $I=[\min(a,b),\max(a,b)]$, and let $m$ denote
+the Lebesgue measure on $\mathbb R$. Write $m|_I$ for its restriction to $I$,
+defined by
+\[
+ (m|_I)(A)=m(A\cap I)
+\]
+for every measurable set $A\subseteq\mathbb R$. If $F$ is absolutely continuous
+on $I$, then $\mathcal D_{m|_I}(F)$ is nonempty.
 \end{theorem}
 \begin{proof}
 \leanok
@@ -203,14 +217,31 @@ $f_0=f,f_1,\ldots,f_n=g$ of functions $U\to\mathbb K$ such that $f_{k+1}(x)$
 is the derivative of $f_k$ at every $x\in U$, for every $k<n$.
 \end{definition}
 
-\begin{definition}[Classical iterated derivative values]
-\label{def:open-domain-derivative-value}\uses{def:open-domain-iterated-derivative}
-\lean{IteratedDerivInput, iteratedDerivOnOpen}\leanok
+\begin{theorem}[Iterated-derivative characterisation]
+\label{thm:open-domain-iterated-derivative}\uses{def:open-domain-iterated-derivative,thm:open-domain-derivative}
+\lean{hasIteratedDerivOnOpen_zero, hasIteratedDerivOnOpen_succ, HasIteratedDerivOnOpen.unique}\leanok
 Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or $\mathbb C$).
-For an open set $U\subseteq\mathbb K$ and $n\ge0$, let $\mathcal D^n(U)$
-consist of functions $f:U\to\mathbb K$ possessing a derivative chain of
-order $n$. For $f\in\mathcal D^n(U)$ define $D_U^n f$ to be the unique
-final function of that chain. No value is assigned without such a chain.
+The relation $D_U^0f=g$ is equivalent to $f=g$.
+The relation $D_U^{n+1}f=g$ is equivalent to the existence of $h$ with
+$D_U^nf=h$ and $h'(x)=g(x)$ at every point of $U$.
+The function $g$ satisfying $D_U^nf=g$, when it exists, is unique, i.e. if $D_U^nf=g$ and $D_U^nf=h$, then $g=h$.
+\end{theorem}
+\begin{proof}
+\leanok
+\end{proof}
+
+\begin{definition}[Classical iterated derivative values]
+\label{def:open-domain-derivative-value}\uses{thm:open-domain-iterated-derivative}
+\lean{IteratedDerivInput, iteratedDerivOnOpen}\leanok
+Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or
+$\mathbb C$), let $U\subseteq\mathbb K$ be open, and let $n\in\mathbb N$.
+Let $\mathcal D^n(U)$ be the set of functions $f:U\to\mathbb K$ possessing
+a derivative chain of order $n$. Define the $n$th derivative operator
+\[
+ D_U^n:\mathcal D^n(U)\longrightarrow (U\to\mathbb K)
+\]
+by assigning to each $f$ the unique function $g$ for which there is a
+derivative chain of order $n$ from $f$ to $g$.
 \end{definition}
 
 \begin{definition}[Analyticity on an open domain]
@@ -236,7 +267,7 @@ converge to $F(x+h)$ as $N\to\infty$.
 \end{definition}
 
 \begin{theorem}[Analytic functions possess derivative chains]
-\label{thm:open-domain-analytic-derivatives}\uses{thm:open-domain-analytic,def:open-domain-derivative-value,thm:open-domain-iterated-derivative}
+\label{thm:open-domain-analytic-derivatives}\uses{thm:open-domain-analytic,def:open-domain-derivative-value}
 \lean{AnalyticOnOpen.exists_iteratedDeriv, IteratedDerivInput.ofAnalytic}\leanok
 Let $\mathbb K$ be a complete nontrivially normed field (for example $\mathbb R$ or $\mathbb C$), and let $U\subseteq\mathbb K$ be open.
 Every analytic function $f:U\to\mathbb K$ belongs to $\mathcal D^n(U)$
@@ -248,21 +279,10 @@ for every $n\ge0$.
 
 \begin{supporting}[Derivative values, restriction and local jets]
 
-\begin{theorem}[Iterated-derivative characterisation]
-\label{thm:open-domain-iterated-derivative}\uses{def:open-domain-iterated-derivative,thm:open-domain-derivative}
-\lean{hasIteratedDerivOnOpen_zero, hasIteratedDerivOnOpen_succ, HasIteratedDerivOnOpen.unique}\leanok
-Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or $\mathbb C$).
-The relation $D_U^0f=g$ is equivalent to $f=g$.
-The relation $D_U^{n+1}f=g$ is equivalent to the existence of $h$ with
-$D_U^nf=h$ and $h'(x)=g(x)$ at every point of $U$.
-Whenever such a derivative chain exists, its final function is unique.
-\end{theorem}
-\begin{proof}
-\leanok
-\end{proof}
+
 
 \begin{theorem}[Classical derivative value characterisation]
-\label{thm:open-domain-derivative-value}\uses{def:open-domain-derivative-value,thm:open-domain-iterated-derivative}
+\label{thm:open-domain-derivative-value}\uses{def:open-domain-derivative-value}
 \lean{iteratedDerivOnOpen_spec, iteratedDerivOnOpen_eq_iff, iteratedDerivOnOpen_zero}\leanok
 Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or $\mathbb C$).
 For $f\in\mathcal D^n(U)$, the function $D_U^nf$ belongs to an actual

@@ -67,6 +67,45 @@ book_nodes = ["def:open-domain-derivative"]
 book_texts = ["[Derivatives on open domains] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$). Let $U\\subseteq\\mathbb K$ be open, $f:U\\to\\mathbb K$, $x\\in U$ and $d\\in\\mathbb K$. Say that $f$ has derivative $d$ at $x$ if there exists $F:\\mathbb K\\to\\mathbb K$ agreeing with $f$ on $U$ such that $F'(x)$ exists and equals $d$."]
 
 [[statements]]
+name = "HasDerivAtOnOpen.const_mul"
+fingerprint = "09f4fc29bef57e201846e53400bd1fc113e9af9f95fd9392057d74f6227e15ae"
+rendered = "theorem HasDerivAtOnOpen.const_mul : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {U : TopologicalSpace.Opens 𝕜} {f : ↥U → 𝕜} {d : 𝕜} {x : ↥U},\n  HasDerivAtOnOpen U f d x → ∀ (c : 𝕜), HasDerivAtOnOpen U (fun y => c * f y) (c * d) x"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "Distrib.toMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Field.toDivisionRing", "Field.toSemifield", "HMul.hMul", "HasDerivAt", "Membership.mem", "Module.toDistribMulAction", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "instDistribOfSemiring", "instHMul"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "6ae56d7f5aa4c672c2ddd4451ac0509aba3378fc"
+reviewer = "Timon S. Gutleb"
+date = "2026-12-04"
+book_nodes = ["thm:open-domain-derivative"]
+book_texts = ["[Open-domain derivative characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, let $f,g:U\\to\\mathbb K$, let $x\\in U$, and let $d,e\\in\\mathbb K$. For every $F:\\mathbb K\\to\\mathbb K$ satisfying $F(y)=f(y)$ for all $y\\in U$, $f$ has derivative $d$ at $x$ on $U$ if and only if $F$ has derivative $d$ at $x$. The derivative at $x$, when it exists, is unique. If $f$ has derivative $d$ at $x$ and $g$ has derivative $e$ at $x$, then $fg$ has derivative $d\\,g(x)+f(x)e$ at $x$. If $f$ has derivative $d$ at $x$, then, for every $c\\in\\mathbb K$, $cf$ has derivative $cd$ at $x$."]
+
+[[statements]]
+name = "HasDerivAtOnOpen.mul"
+fingerprint = "5382a8e427266a4068ee833895b4920fb05d6b6453e55bacb5adf7123d2cf59f"
+rendered = "theorem HasDerivAtOnOpen.mul : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {U : TopologicalSpace.Opens 𝕜} {f g : ↥U → 𝕜} {d e : 𝕜} {x : ↥U},\n  HasDerivAtOnOpen U f d x → HasDerivAtOnOpen U g e x → HasDerivAtOnOpen U (fun y => f y * g y) (d * g x + f x * e) x"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "Distrib.toAdd", "Distrib.toMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Field.toDivisionRing", "Field.toSemifield", "HAdd.hAdd", "HMul.hMul", "HasDerivAt", "Membership.mem", "Module.toDistribMulAction", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "instDistribOfSemiring", "instHAdd", "instHMul"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "6ae56d7f5aa4c672c2ddd4451ac0509aba3378fc"
+reviewer = "Timon S. Gutleb"
+date = "2026-12-04"
+book_nodes = ["thm:open-domain-derivative"]
+book_texts = ["[Open-domain derivative characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, let $f,g:U\\to\\mathbb K$, let $x\\in U$, and let $d,e\\in\\mathbb K$. For every $F:\\mathbb K\\to\\mathbb K$ satisfying $F(y)=f(y)$ for all $y\\in U$, $f$ has derivative $d$ at $x$ on $U$ if and only if $F$ has derivative $d$ at $x$. The derivative at $x$, when it exists, is unique. If $f$ has derivative $d$ at $x$ and $g$ has derivative $e$ at $x$, then $fg$ has derivative $d\\,g(x)+f(x)e$ at $x$. If $f$ has derivative $d$ at $x$, then, for every $c\\in\\mathbb K$, $cf$ has derivative $cd$ at $x$."]
+
+[[statements]]
+name = "HasDerivAtOnOpen.unique"
+fingerprint = "1413e803e258ea939124d06f30dbfabf7738155df94959874f224617605e1d98"
+rendered = "theorem HasDerivAtOnOpen.unique : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {U : TopologicalSpace.Opens 𝕜} {f : ↥U → 𝕜} {d e : 𝕜} {x : ↥U},\n  HasDerivAtOnOpen U f d x → HasDerivAtOnOpen U f e x → d = e"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Field.toDivisionRing", "Field.toSemifield", "HasDerivAt", "Membership.mem", "Module.toDistribMulAction", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "6ae56d7f5aa4c672c2ddd4451ac0509aba3378fc"
+reviewer = "Timon S. Gutleb"
+date = "2026-12-04"
+book_nodes = ["thm:open-domain-derivative"]
+book_texts = ["[Open-domain derivative characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, let $f,g:U\\to\\mathbb K$, let $x\\in U$, and let $d,e\\in\\mathbb K$. For every $F:\\mathbb K\\to\\mathbb K$ satisfying $F(y)=f(y)$ for all $y\\in U$, $f$ has derivative $d$ at $x$ on $U$ if and only if $F$ has derivative $d$ at $x$. The derivative at $x$, when it exists, is unique. If $f$ has derivative $d$ at $x$ and $g$ has derivative $e$ at $x$, then $fg$ has derivative $d\\,g(x)+f(x)e$ at $x$. If $f$ has derivative $d$ at $x$, then, for every $c\\in\\mathbb K$, $cf$ has derivative $cd$ at $x$."]
+
+[[statements]]
 name = "HasIteratedDerivOnOpen"
 fingerprint = "e8e656e5d7bbc735051e2c132783e06bae2f51f284d625089a01cb4b72a5a797"
 rendered = "definition HasIteratedDerivOnOpen : {𝕜 : Type u_1} → [inst : NontriviallyNormedField 𝕜] → (U : TopologicalSpace.Opens 𝕜) → ℕ → (↥U → 𝕜) → (↥U → 𝕜) → Prop\n:= fun {𝕜} [NontriviallyNormedField 𝕜] U x x_1 x_2 =>\n  Nat.brecOn (motive := fun x => (↥U → 𝕜) → (↥U → 𝕜) → Prop) x (HasIteratedDerivOnOpen._f U) x_1 x_2"
@@ -78,6 +117,84 @@ reviewer = "Timon S. Gutleb"
 date = "2026-10-22"
 book_nodes = ["def:open-domain-iterated-derivative"]
 book_texts = ["[Iterated derivatives on open domains] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$). For open $U\\subseteq\\mathbb K$, write $D_U^n f=g$ when there is a chain $f_0=f,f_1,\\ldots,f_n=g$ of functions $U\\to\\mathbb K$ such that $f_{k+1}(x)$ is the derivative of $f_k$ at every $x\\in U$, for every $k<n$."]
+
+[[statements]]
+name = "HasIteratedDerivOnOpen.unique"
+fingerprint = "cef2d58a0341c4ac07d44e50c98bb76fc9a6e42bb5fd8c3e436ca3d7656d211d"
+rendered = "theorem HasIteratedDerivOnOpen.unique : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {U : TopologicalSpace.Opens 𝕜} {n : ℕ} {f g h : ↥U → 𝕜},\n  HasIteratedDerivOnOpen U n f g → HasIteratedDerivOnOpen U n f h → g = h"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Field.toDivisionRing", "Field.toSemifield", "HasDerivAt", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "6ae56d7f5aa4c672c2ddd4451ac0509aba3378fc"
+reviewer = "Timon S. Gutleb"
+date = "2026-12-04"
+book_nodes = ["thm:open-domain-iterated-derivative"]
+book_texts = ["[Iterated-derivative characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$). The relation $D_U^0f=g$ is equivalent to $f=g$. The relation $D_U^{n+1}f=g$ is equivalent to the existence of $h$ with $D_U^nf=h$ and $h'(x)=g(x)$ at every point of $U$. The function $g$ satisfying $D_U^nf=g$, when it exists, is unique, i.e. if $D_U^nf=g$ and $D_U^nf=h$, then $g=h$."]
+
+[[statements]]
+name = "IntegrableDerivative"
+fingerprint = "d3be77cea4cadfa40b3d15b903a6985398a9434db0fdc271a2ed1f3fac061e95"
+rendered = "inductive IntegrableDerivative : (ℝ → ℝ) → MeasureTheory.Measure ℝ → Type\nIntegrableDerivative : (ℝ → ℝ) → MeasureTheory.Measure ℝ → Type\nIntegrableDerivative.mk : {f : ℝ → ℝ} →\n  {μ : MeasureTheory.Measure ℝ} →\n    (input : MeasureTheory.IntegrableInput μ) → (∀ᵐ (x : ℝ) ∂μ, HasDerivAt f (↑input x) x) → IntegrableDerivative f μ"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "CommRing.toNonUnitalCommRing", "CommSemiring.toSemiring", "DenselyNormedField.toNontriviallyNormedField", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "ESeminormedAddMonoid.toContinuousENorm", "Field.toSemifield", "Filter.Eventually", "HasDerivAt", "IsModuleTopology.toContinuousSMul", "IsTopologicalRing.toIsTopologicalSemiring", "IsTopologicalSemiring.toIsModuleTopology", "MeasurableSpace", "MeasureTheory.Integrable", "MeasureTheory.Measure", "MeasureTheory.Measure.instFunLike", "MeasureTheory.Measure.instOuterMeasureClass", "MeasureTheory.ae", "Module.toDistribMulAction", "NonUnitalCommRing.toNonUnitalNonAssocCommRing", "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing", "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing", "NonUnitalSeminormedRing.toSeminormedAddCommGroup", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "PseudoMetricSpace.toUniformSpace", "Real", "Real.commRing", "Real.denselyNormedField", "Real.instAdd", "Real.instAddCommGroup", "Real.measurableSpace", "Real.normedCommRing", "Real.pseudoMetricSpace", "Real.semiring", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedAddCommGroup.toSeminormedAddGroup", "SeminormedAddGroup.toESeminormedAddMonoid", "SeminormedCommRing.toNonUnitalSeminormedCommRing", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.val", "UniformSpace.toTopologicalSpace", "instIsTopologicalRingReal"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "6ae56d7f5aa4c672c2ddd4451ac0509aba3378fc"
+reviewer = "Timon S. Gutleb"
+date = "2026-12-04"
+book_nodes = ["def:integrable-derivative"]
+book_texts = ["[Integrable derivative representatives] For $F:\\mathbb R\\to\\mathbb R$ and a measure $\\mu$ on $\\mathbb R$, let $\\mathcal D_\\mu(F)$ consist of the integrable functions $h\\in\\mathcal I(\\mu)$ for which $F$ has derivative $h(x)$ at $\\mu$-almost every $x$."]
+
+[[statements]]
+name = "IntegrableDerivative.integrable"
+fingerprint = "52ccd9b6cc5b2835e1aa6f5c00bcab2a383742a1ffef4ee90caa5147dd9e2204"
+rendered = "theorem IntegrableDerivative.integrable : ∀ {f : ℝ → ℝ} {μ : MeasureTheory.Measure ℝ} (g : IntegrableDerivative f μ), MeasureTheory.Integrable (↑g.input) μ"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "CommRing.toNonUnitalCommRing", "CommSemiring.toSemiring", "DenselyNormedField.toNontriviallyNormedField", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "ESeminormedAddMonoid.toContinuousENorm", "Field.toSemifield", "Filter.Eventually", "HasDerivAt", "IsModuleTopology.toContinuousSMul", "IsTopologicalRing.toIsTopologicalSemiring", "IsTopologicalSemiring.toIsModuleTopology", "MeasurableSpace", "MeasureTheory.Integrable", "MeasureTheory.Measure", "MeasureTheory.Measure.instFunLike", "MeasureTheory.Measure.instOuterMeasureClass", "MeasureTheory.ae", "Module.toDistribMulAction", "NonUnitalCommRing.toNonUnitalNonAssocCommRing", "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing", "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing", "NonUnitalSeminormedRing.toSeminormedAddCommGroup", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "PseudoMetricSpace.toUniformSpace", "Real", "Real.commRing", "Real.denselyNormedField", "Real.instAdd", "Real.instAddCommGroup", "Real.measurableSpace", "Real.normedCommRing", "Real.pseudoMetricSpace", "Real.semiring", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedAddCommGroup.toSeminormedAddGroup", "SeminormedAddGroup.toESeminormedAddMonoid", "SeminormedCommRing.toNonUnitalSeminormedCommRing", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.val", "UniformSpace.toTopologicalSpace", "instIsTopologicalRingReal"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "6ae56d7f5aa4c672c2ddd4451ac0509aba3378fc"
+reviewer = "Timon S. Gutleb"
+date = "2026-12-04"
+book_nodes = ["thm:integrable-derivative"]
+book_texts = ["[Existence and uniqueness of derivative representatives] Let $F:\\mathbb R\\to\\mathbb R$ and let $\\mu$ be a measure on $\\mathbb R$. Every $h\\in\\mathcal D_\\mu(F)$ is $\\mu$-integrable. If $g,h\\in\\mathcal D_\\mu(F)$, then \\[ g(x)=h(x)\\qquad\\text{for }\\mu\\text{-almost every }x. \\] Let $a,b\\in\\mathbb R$, set $I=[\\min(a,b),\\max(a,b)]$, and let $m$ denote the Lebesgue measure on $\\mathbb R$. Write $m|_I$ for its restriction to $I$, defined by \\[ (m|_I)(A)=m(A\\cap I) \\] for every measurable set $A\\subseteq\\mathbb R$. If $F$ is absolutely continuous on $I$, then $\\mathcal D_{m|_I}(F)$ is nonempty."]
+
+[[statements]]
+name = "IntegrableDerivative.nonempty_of_absolutelyContinuous"
+fingerprint = "720625be89866a82f85e2fb5d856252558ae7323a13d9749de16b6d27eea356b"
+rendered = "theorem IntegrableDerivative.nonempty_of_absolutelyContinuous : ∀ {f : ℝ → ℝ} {a b : ℝ},\n  AbsolutelyContinuousOnInterval f a b →\n    Nonempty (IntegrableDerivative f (MeasureTheory.volume.restrict (Set.uIcc a b)))"
+external = ["AbsolutelyContinuousOnInterval", "AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "CommRing.toNonUnitalCommRing", "CommSemiring.toSemiring", "DenselyNormedField.toNontriviallyNormedField", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "ESeminormedAddMonoid.toContinuousENorm", "Field.toSemifield", "Filter.Eventually", "HasDerivAt", "IsModuleTopology.toContinuousSMul", "IsTopologicalRing.toIsTopologicalSemiring", "IsTopologicalSemiring.toIsModuleTopology", "MeasurableSpace", "MeasureTheory.Integrable", "MeasureTheory.Measure", "MeasureTheory.Measure.instFunLike", "MeasureTheory.Measure.instOuterMeasureClass", "MeasureTheory.Measure.restrict", "MeasureTheory.MeasureSpace.toMeasurableSpace", "MeasureTheory.MeasureSpace.volume", "MeasureTheory.ae", "Module.toDistribMulAction", "NonUnitalCommRing.toNonUnitalNonAssocCommRing", "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing", "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing", "NonUnitalSeminormedRing.toSeminormedAddCommGroup", "Nonempty", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "PseudoMetricSpace.toUniformSpace", "Real", "Real.commRing", "Real.denselyNormedField", "Real.instAdd", "Real.instAddCommGroup", "Real.lattice", "Real.measurableSpace", "Real.measureSpace", "Real.normedCommRing", "Real.pseudoMetricSpace", "Real.semiring", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedAddCommGroup.toSeminormedAddGroup", "SeminormedAddGroup.toESeminormedAddMonoid", "SeminormedCommRing.toNonUnitalSeminormedCommRing", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "Set.uIcc", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.val", "UniformSpace.toTopologicalSpace", "instIsTopologicalRingReal"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "6ae56d7f5aa4c672c2ddd4451ac0509aba3378fc"
+reviewer = "Timon S. Gutleb"
+date = "2026-12-04"
+book_nodes = ["thm:integrable-derivative"]
+book_texts = ["[Existence and uniqueness of derivative representatives] Let $F:\\mathbb R\\to\\mathbb R$ and let $\\mu$ be a measure on $\\mathbb R$. Every $h\\in\\mathcal D_\\mu(F)$ is $\\mu$-integrable. If $g,h\\in\\mathcal D_\\mu(F)$, then \\[ g(x)=h(x)\\qquad\\text{for }\\mu\\text{-almost every }x. \\] Let $a,b\\in\\mathbb R$, set $I=[\\min(a,b),\\max(a,b)]$, and let $m$ denote the Lebesgue measure on $\\mathbb R$. Write $m|_I$ for its restriction to $I$, defined by \\[ (m|_I)(A)=m(A\\cap I) \\] for every measurable set $A\\subseteq\\mathbb R$. If $F$ is absolutely continuous on $I$, then $\\mathcal D_{m|_I}(F)$ is nonempty."]
+
+[[statements]]
+name = "IntegrableDerivative.unique"
+fingerprint = "c3b82cb6e10d907e82f14c6c0acc8c87f6baf8e18ab3eca8212d4ba84d73d159"
+rendered = "theorem IntegrableDerivative.unique : ∀ {f : ℝ → ℝ} {μ : MeasureTheory.Measure ℝ} (g h : IntegrableDerivative f μ), ↑g.input =ᵐ[μ] ↑h.input"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "CommRing.toNonUnitalCommRing", "CommSemiring.toSemiring", "DenselyNormedField.toNontriviallyNormedField", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "ESeminormedAddMonoid.toContinuousENorm", "Field.toSemifield", "Filter.Eventually", "Filter.EventuallyEq", "HasDerivAt", "IsModuleTopology.toContinuousSMul", "IsTopologicalRing.toIsTopologicalSemiring", "IsTopologicalSemiring.toIsModuleTopology", "MeasurableSpace", "MeasureTheory.Integrable", "MeasureTheory.Measure", "MeasureTheory.Measure.instFunLike", "MeasureTheory.Measure.instOuterMeasureClass", "MeasureTheory.ae", "Module.toDistribMulAction", "NonUnitalCommRing.toNonUnitalNonAssocCommRing", "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing", "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing", "NonUnitalSeminormedRing.toSeminormedAddCommGroup", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "PseudoMetricSpace.toUniformSpace", "Real", "Real.commRing", "Real.denselyNormedField", "Real.instAdd", "Real.instAddCommGroup", "Real.measurableSpace", "Real.normedCommRing", "Real.pseudoMetricSpace", "Real.semiring", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedAddCommGroup.toSeminormedAddGroup", "SeminormedAddGroup.toESeminormedAddMonoid", "SeminormedCommRing.toNonUnitalSeminormedCommRing", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.val", "UniformSpace.toTopologicalSpace", "instIsTopologicalRingReal"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "6ae56d7f5aa4c672c2ddd4451ac0509aba3378fc"
+reviewer = "Timon S. Gutleb"
+date = "2026-12-04"
+book_nodes = ["thm:integrable-derivative"]
+book_texts = ["[Existence and uniqueness of derivative representatives] Let $F:\\mathbb R\\to\\mathbb R$ and let $\\mu$ be a measure on $\\mathbb R$. Every $h\\in\\mathcal D_\\mu(F)$ is $\\mu$-integrable. If $g,h\\in\\mathcal D_\\mu(F)$, then \\[ g(x)=h(x)\\qquad\\text{for }\\mu\\text{-almost every }x. \\] Let $a,b\\in\\mathbb R$, set $I=[\\min(a,b),\\max(a,b)]$, and let $m$ denote the Lebesgue measure on $\\mathbb R$. Write $m|_I$ for its restriction to $I$, defined by \\[ (m|_I)(A)=m(A\\cap I) \\] for every measurable set $A\\subseteq\\mathbb R$. If $F$ is absolutely continuous on $I$, then $\\mathcal D_{m|_I}(F)$ is nonempty."]
+
+[[statements]]
+name = "IteratedDerivInput"
+fingerprint = "c541a5cc61e86f3c0309e7526ab1e0760395015878738177eb5eba1e19f9e730"
+rendered = "definition IteratedDerivInput : {𝕜 : Type u_1} → [inst : NontriviallyNormedField 𝕜] → TopologicalSpace.Opens 𝕜 → ℕ → Type (max 0 u_1)\n:= fun {𝕜} [NontriviallyNormedField 𝕜] U n => { f // ∃ g, HasIteratedDerivOnOpen U n f g }"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Field.toDivisionRing", "Field.toSemifield", "HasDerivAt", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "6ae56d7f5aa4c672c2ddd4451ac0509aba3378fc"
+reviewer = "Timon S. Gutleb"
+date = "2026-12-04"
+book_nodes = ["def:open-domain-derivative-value"]
+book_texts = ["[Classical iterated derivative values] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, and let $n\\in\\mathbb N$. Let $\\mathcal D^n(U)$ be the set of functions $f:U\\to\\mathbb K$ possessing a derivative chain of order $n$. Define the $n$th derivative operator \\[ D_U^n:\\mathcal D^n(U)\\longrightarrow (U\\to\\mathbb K) \\] by assigning to each $f$ the unique function $g$ for which there is a derivative chain of order $n$ from $f$ to $g$."]
 
 [[statements]]
 name = "MeasureTheory.IntegrableInput"
@@ -1014,4 +1131,56 @@ reviewer = "Timon S. Gutleb"
 date = "2026-10-16"
 book_nodes = ["def:gamma-function"]
 book_texts = ["[Gamma on its classical domain] Let $D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}$. For $z\\in D$, let $N=\\lfloor\\max(1-\\Re z,0)\\rfloor$ and define \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt, \\] where $t$ ranges over the strictly positive reals and the power uses the real logarithm of $t$. The real Gamma function is its restriction to $\\mathbb R\\setminus\\{0,-1,-2,\\ldots\\}$. Gamma has no assigned value at a pole. Reference: \\cite[5.2.1, 5.5.1]{dlmf}."]
+
+[[statements]]
+name = "hasDerivAtOnOpen_iff"
+fingerprint = "a1468b70841da82750c35d1f9b52f24110a5e54f74ee5919fc9f6492e693093d"
+rendered = "theorem hasDerivAtOnOpen_iff : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] (U : TopologicalSpace.Opens 𝕜) (f : ↥U → 𝕜) (d : 𝕜) (x : ↥U)\n  (g : 𝕜 → 𝕜), (∀ (y : ↥U), g ↑y = f y) → (HasDerivAtOnOpen U f d x ↔ HasDerivAt g d ↑x)"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Field.toDivisionRing", "Field.toSemifield", "HasDerivAt", "Iff", "Membership.mem", "Module.toDistribMulAction", "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing", "NonUnitalSeminormedRing.toSeminormedAddCommGroup", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "NormedField.toNormedSpace", "PolynormableSpace.continuousSMul", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toNonUnitalSeminormedCommRing", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "instIsNormableSpace", "instPolynormableSpaceOfIsNormableSpace"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "6ae56d7f5aa4c672c2ddd4451ac0509aba3378fc"
+reviewer = "Timon S. Gutleb"
+date = "2026-12-04"
+book_nodes = ["thm:open-domain-derivative"]
+book_texts = ["[Open-domain derivative characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, let $f,g:U\\to\\mathbb K$, let $x\\in U$, and let $d,e\\in\\mathbb K$. For every $F:\\mathbb K\\to\\mathbb K$ satisfying $F(y)=f(y)$ for all $y\\in U$, $f$ has derivative $d$ at $x$ on $U$ if and only if $F$ has derivative $d$ at $x$. The derivative at $x$, when it exists, is unique. If $f$ has derivative $d$ at $x$ and $g$ has derivative $e$ at $x$, then $fg$ has derivative $d\\,g(x)+f(x)e$ at $x$. If $f$ has derivative $d$ at $x$, then, for every $c\\in\\mathbb K$, $cf$ has derivative $cd$ at $x$."]
+
+[[statements]]
+name = "hasIteratedDerivOnOpen_succ"
+fingerprint = "c4eba4cdd39c19db835d134aa953cc2e9bc1d5f625098682e6ee5cda065291b5"
+rendered = "theorem hasIteratedDerivOnOpen_succ : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] (U : TopologicalSpace.Opens 𝕜) (n : ℕ) (f g : ↥U → 𝕜),\n  HasIteratedDerivOnOpen U (n + 1) f g ↔ ∃ h, HasIteratedDerivOnOpen U n f h ∧ ∀ (x : ↥U), HasDerivAtOnOpen U h (g x) x"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Field.toDivisionRing", "Field.toSemifield", "HAdd.hAdd", "HasDerivAt", "Iff", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "instAddNat", "instHAdd", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "6ae56d7f5aa4c672c2ddd4451ac0509aba3378fc"
+reviewer = "Timon S. Gutleb"
+date = "2026-12-04"
+book_nodes = ["thm:open-domain-iterated-derivative"]
+book_texts = ["[Iterated-derivative characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$). The relation $D_U^0f=g$ is equivalent to $f=g$. The relation $D_U^{n+1}f=g$ is equivalent to the existence of $h$ with $D_U^nf=h$ and $h'(x)=g(x)$ at every point of $U$. The function $g$ satisfying $D_U^nf=g$, when it exists, is unique, i.e. if $D_U^nf=g$ and $D_U^nf=h$, then $g=h$."]
+
+[[statements]]
+name = "hasIteratedDerivOnOpen_zero"
+fingerprint = "bf668a38f52c8c3b37374f544410b79a78e0af48632f10b6caa091e25f9c29ff"
+rendered = "theorem hasIteratedDerivOnOpen_zero : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] (U : TopologicalSpace.Opens 𝕜) (f g : ↥U → 𝕜),\n  HasIteratedDerivOnOpen U 0 f g ↔ f = g"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Field.toDivisionRing", "Field.toSemifield", "HasDerivAt", "Iff", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "6ae56d7f5aa4c672c2ddd4451ac0509aba3378fc"
+reviewer = "Timon S. Gutleb"
+date = "2026-12-04"
+book_nodes = ["thm:open-domain-iterated-derivative"]
+book_texts = ["[Iterated-derivative characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$). The relation $D_U^0f=g$ is equivalent to $f=g$. The relation $D_U^{n+1}f=g$ is equivalent to the existence of $h$ with $D_U^nf=h$ and $h'(x)=g(x)$ at every point of $U$. The function $g$ satisfying $D_U^nf=g$, when it exists, is unique, i.e. if $D_U^nf=g$ and $D_U^nf=h$, then $g=h$."]
+
+[[statements]]
+name = "iteratedDerivOnOpen"
+fingerprint = "c139cae2fcfcedff25e5bcb30e8df5dd08a84526f06437b1c9d44b89c82f9f80"
+rendered = "definition iteratedDerivOnOpen : {𝕜 : Type u_1} →\n  [inst : NontriviallyNormedField 𝕜] → {U : TopologicalSpace.Opens 𝕜} → {n : ℕ} → IteratedDerivInput U n → ↥U → 𝕜\n:= fun {𝕜} [NontriviallyNormedField 𝕜] {U} {n} f => ⋯.choose"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Exists.choose", "Field.toDivisionRing", "Field.toSemifield", "HasDerivAt", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "6ae56d7f5aa4c672c2ddd4451ac0509aba3378fc"
+reviewer = "Timon S. Gutleb"
+date = "2026-12-04"
+book_nodes = ["def:open-domain-derivative-value"]
+book_texts = ["[Classical iterated derivative values] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, and let $n\\in\\mathbb N$. Let $\\mathcal D^n(U)$ be the set of functions $f:U\\to\\mathbb K$ possessing a derivative chain of order $n$. Define the $n$th derivative operator \\[ D_U^n:\\mathcal D^n(U)\\longrightarrow (U\\to\\mathbb K) \\] by assigning to each $f$ the unique function $g$ for which there is a derivative chain of order $n$ from $f$ to $g$."]
 
