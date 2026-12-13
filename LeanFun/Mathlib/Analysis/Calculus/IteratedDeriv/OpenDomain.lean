@@ -17,24 +17,24 @@ differentiation; ATAP, Chapter 21.
 -/
 
 @[expose] public noncomputable section
-open Set
+open Set TopologicalSpace
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 /-- Functions possessing a derivative chain of the specified order. -/
-abbrev IteratedDerivInput (U : TopologicalSpace.Opens 𝕜) (n : ℕ) :=
+abbrev IteratedDerivInput (U : Opens 𝕜) (n : ℕ) :=
   {f : U → 𝕜 // ∃ g, HasIteratedDerivOnOpen U n f g}
 
 /-- The unique final function of the certified derivative chain. -/
-def iteratedDerivOnOpen {U : TopologicalSpace.Opens 𝕜} {n : ℕ}
+def iteratedDerivOnOpen {U : Opens 𝕜} {n : ℕ}
     (f : IteratedDerivInput U n) : U → 𝕜 := f.property.choose
 
 /-- The classical value belongs to an actual derivative chain. -/
-theorem iteratedDerivOnOpen_spec {U : TopologicalSpace.Opens 𝕜} {n : ℕ}
+theorem iteratedDerivOnOpen_spec {U : Opens 𝕜} {n : ℕ}
     (f : IteratedDerivInput U n) :
     HasIteratedDerivOnOpen U n f.val (iteratedDerivOnOpen f) := f.property.choose_spec
 
 /-- Every certified chain gives the same classical derivative value. -/
-theorem iteratedDerivOnOpen_eq_iff {U : TopologicalSpace.Opens 𝕜} {n : ℕ}
+theorem iteratedDerivOnOpen_eq_iff {U : Opens 𝕜} {n : ℕ}
     (f : IteratedDerivInput U n) (g : U → 𝕜) :
     iteratedDerivOnOpen f = g ↔ HasIteratedDerivOnOpen U n f.val g := by
   constructor
@@ -44,7 +44,7 @@ theorem iteratedDerivOnOpen_eq_iff {U : TopologicalSpace.Opens 𝕜} {n : ℕ}
   · exact (iteratedDerivOnOpen_spec f).unique
 
 /-- Order zero gives the original function. -/
-theorem iteratedDerivOnOpen_zero {U : TopologicalSpace.Opens 𝕜}
+theorem iteratedDerivOnOpen_zero {U : Opens 𝕜}
     (f : IteratedDerivInput U 0) : iteratedDerivOnOpen f = f.val :=
   (iteratedDerivOnOpen_spec f).symm
 
@@ -52,7 +52,7 @@ variable [CompleteSpace 𝕜]
 
 /-- Analyticity supplies every derivative chain on the open domain. -/
 theorem hasIteratedDerivOnOpen_of_analytic_extension
-    (U : TopologicalSpace.Opens 𝕜) (F : 𝕜 → 𝕜)
+    (U : Opens 𝕜) (F : 𝕜 → 𝕜)
     (hF : AnalyticOnNhd 𝕜 F U) (n : ℕ) :
     HasIteratedDerivOnOpen U n (fun x ↦ F x) (fun x ↦ iteratedDeriv n F x) := by
   induction n with
@@ -66,7 +66,7 @@ theorem hasIteratedDerivOnOpen_of_analytic_extension
     exact ha.differentiableAt.hasDerivAt
 
 /-- An analytic function on a typed open domain has derivatives of every order. -/
-theorem AnalyticOnOpen.exists_iteratedDeriv {U : TopologicalSpace.Opens 𝕜}
+theorem AnalyticOnOpen.exists_iteratedDeriv {U : Opens 𝕜}
     {f : U → 𝕜} (hf : AnalyticOnOpen U f) (n : ℕ) :
     ∃ g, HasIteratedDerivOnOpen U n f g := by
   classical
@@ -85,12 +85,12 @@ theorem AnalyticOnOpen.exists_iteratedDeriv {U : TopologicalSpace.Opens 𝕜}
     | succ n ih => exact ⟨f, ih, fun x ↦ isEmptyElim x⟩
 
 /-- Analyticity constructs an input for every classical derivative order. -/
-def IteratedDerivInput.ofAnalytic {U : TopologicalSpace.Opens 𝕜}
+def IteratedDerivInput.ofAnalytic {U : Opens 𝕜}
     (f : U → 𝕜) (hf : AnalyticOnOpen U f) (n : ℕ) : IteratedDerivInput U n :=
   ⟨f, hf.exists_iteratedDeriv n⟩
 
 /-- Internal bridge to imported differentiation, only at points of its analytic domain. -/
-theorem iteratedDerivOnOpen_eq_iteratedDeriv {U : TopologicalSpace.Opens 𝕜}
+theorem iteratedDerivOnOpen_eq_iteratedDeriv {U : Opens 𝕜}
     {n : ℕ} (f : IteratedDerivInput U n) (F : 𝕜 → 𝕜)
     (hF : AnalyticOnNhd 𝕜 F U) (he : ∀ x : U, F x = f.val x) :
     iteratedDerivOnOpen f = fun x : U ↦ iteratedDeriv n F x := by
