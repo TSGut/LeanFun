@@ -15,6 +15,19 @@ book_nodes = ["def:open-domain-analytic"]
 book_texts = ["[Analyticity on an open domain] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, and let $f:U\\to\\mathbb K$. We call $f$ analytic on $U$ if, for every $x\\in U$, there exist a function $F:\\mathbb K\\to\\mathbb K$, coefficients $a_n\\in\\mathbb K$ for $n\\in\\mathbb N$, and $r\\in(0,\\infty]$ such that: \\begin{enumerate} \\item $F(y)=f(y)$ for every $y\\in U$; \\item $r\\le R$, where the supremum is taken in $[0,\\infty]$ and \\[ R=\\sup\\left\\{s\\ge0:\\ \\exists C\\in\\mathbb R,\\quad \\|a_n\\|s^n\\le C\\text{ for every }n\\in\\mathbb N\\right\\}; \\] \\item for every $h\\in\\mathbb K$ with $\\|h\\|<r$, the partial sums \\[ \\sum_{n=0}^{N-1}a_nh^n \\] converge to $F(x+h)$ as $N\\to\\infty$. \\end{enumerate}"]
 
 [[statements]]
+name = "AnalyticOnOpen.exists_iteratedDeriv"
+fingerprint = "011194a25e853fefadb49365e815bbd4f7ad2683b4eaa7e59284ccd1661579cf"
+rendered = "theorem AnalyticOnOpen.exists_iteratedDeriv : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {U : TopologicalSpace.Opens 𝕜} {f : ↥U → 𝕜},\n  AnalyticOnOpen U f → ∀ (n : ℕ), ∃ g, HasIteratedDerivOnOpen U n f g"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "AnalyticAt", "And", "CommSemiring.toSemiring", "CompleteSpace", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Field.toDivisionRing", "Field.toSemifield", "HasDerivAt", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NonUnitalNormedCommRing.toNonUnitalNormedRing", "NonUnitalNormedRing.toNormedAddCommGroup", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toNonUnitalNormedCommRing", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "NormedField.toNormedSpace", "OfNat.ofNat", "PProd", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "0bd88a7ccc07005a6330cad53a8e3e604b1c0153"
+reviewer = "Archibald J. Browne"
+date = "2026-12-13"
+book_nodes = ["thm:open-domain-analytic-derivatives"]
+book_texts = ["[Analytic functions possess derivative chains] Let $\\mathbb K$ be a complete nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), and let $U\\subseteq\\mathbb K$ be open. Every analytic function $f:U\\to\\mathbb K$ belongs to $\\mathcal D^n(U)$ for every $n\\ge0$."]
+
+[[statements]]
 name = "Complex.GammaOn"
 fingerprint = "135abf00ce181ff7edddd862e80f7f2f682dcfcac5fdd33a57073d1b5a48023a"
 rendered = "definition Complex.GammaOn : Complex.GammaPoint → ℂ\n:= fun z => Complex.Gamma ↑z"
@@ -119,6 +132,17 @@ book_nodes = ["def:open-domain-iterated-derivative"]
 book_texts = ["[Iterated derivatives on open domains] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$). For open $U\\subseteq\\mathbb K$, write $D_U^n f=g$ when there is a chain $f_0=f,f_1,\\ldots,f_n=g$ of functions $U\\to\\mathbb K$ such that $f_{k+1}(x)$ is the derivative of $f_k$ at every $x\\in U$, for every $k<n$."]
 
 [[statements]]
+name = "IteratedDerivInput.ofAnalytic"
+fingerprint = "c2c0829cb4ea6f22947c5e676894f82f43cda5ddd62f00a8f6844b33d4b58a99"
+rendered = "definition IteratedDerivInput.ofAnalytic : {𝕜 : Type u_1} →\n  [inst : NontriviallyNormedField 𝕜] →\n    [CompleteSpace 𝕜] →\n      {U : TopologicalSpace.Opens 𝕜} → (f : ↥U → 𝕜) → AnalyticOnOpen U f → (n : ℕ) → IteratedDerivInput U n\n:= fun {𝕜} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {U} f hf n => ⟨f, ⋯⟩"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "AnalyticAt", "And", "CommSemiring.toSemiring", "CompleteSpace", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Field.toDivisionRing", "Field.toSemifield", "HasDerivAt", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NonUnitalNormedCommRing.toNonUnitalNormedRing", "NonUnitalNormedRing.toNormedAddCommGroup", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toNonUnitalNormedCommRing", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "NormedField.toNormedSpace", "OfNat.ofNat", "PProd", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.mk", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "0bd88a7ccc07005a6330cad53a8e3e604b1c0153"
+reviewer = "Archibald J. Browne"
+date = "2026-12-13"
+book_nodes = ["thm:open-domain-analytic-derivatives"]
+book_texts = ["[Analytic functions possess derivative chains] Let $\\mathbb K$ be a complete nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), and let $U\\subseteq\\mathbb K$ be open. Every analytic function $f:U\\to\\mathbb K$ belongs to $\\mathcal D^n(U)$ for every $n\\ge0$."]
 name = "HasIteratedDerivOnOpen.unique"
 fingerprint = "cef2d58a0341c4ac07d44e50c98bb76fc9a6e42bb5fd8c3e436ca3d7656d211d"
 rendered = "theorem HasIteratedDerivOnOpen.unique : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {U : TopologicalSpace.Opens 𝕜} {n : ℕ} {f g h : ↥U → 𝕜},\n  HasIteratedDerivOnOpen U n f g → HasIteratedDerivOnOpen U n f h → g = h"
