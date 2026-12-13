@@ -68,15 +68,13 @@ name: thmenv
   </div>
   {% if sigs %}
   <details class="lean-block">
-    <summary class="lean-block-title">Lean Formalisation</summary>
-    {{ leandecl(sigs[0]) }}
+    <summary class="lean-block-title">{% if sigs|length > 1 %}Lean formalisation ({{ sigs|length }} declarations){% else %}Lean Formalisation{% endif %}</summary>
     {% if sigs|length > 1 %}
-    <details class="lean-related"><summary>{{ sigs|length - 1 }} related Lean declaration{% if sigs|length > 2 %}s{% endif %}</summary>
-      {% for d in sigs[1:] %}
-      {{ leandecl(d) }}
-      {% endfor %}
-    </details>
+    <p>These declarations jointly formalise the statement. Human-reviewed status requires current approval of every declaration.</p>
     {% endif %}
+    {% for d in sigs %}
+    {{ leandecl(d) }}
+    {% endfor %}
   </details>
   {% endif %}
 </div>

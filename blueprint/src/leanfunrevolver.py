@@ -270,10 +270,6 @@ def ProcessOptions(options, document):
                              'statement': f"{KEYWORD.get(d['kind'], d['kind'])} {d['signature']}",
                              'is_def': d['kind'] != 'theorem', 'source': source,
                              'url': url})
-            # For theorem-like nodes, lead with a theorem rather than a definition.
-            if sigs and getattr(node, 'thmName', '') != 'definition':
-                first = next((i for i, s in enumerate(sigs) if not s['is_def']), 0)
-                sigs.insert(0, sigs.pop(first))
             node.userdata['lean_sigs'] = sigs
     document.addPostParseCallbacks(170, attach)
     document.addPostParseCallbacks(171, lambda: attach_summaries(document))

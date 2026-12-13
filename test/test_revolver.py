@@ -12,6 +12,26 @@ from revolver_data import source_nodes, source_notes, citation_terms, mathematic
 
 
 class RevolverTests(unittest.TestCase):
+    def test_multiple_formalisations_have_equal_prominence(self):
+        from jinja2 import Environment
+        source = (ROOT / 'blueprint/src/revolver_templates/revolver.jinja2s').read_text()
+        macro = re.search(r'{% macro leandecl\(d\) %}.*?{% endmacro %}', source, re.S)[0]
+        block = source.split('  <details class="lean-block">', 1)[1].split('\n  </details>', 1)[0]
+        template = Environment().from_string(macro + block)
+        declarations = [dict(name=name, statement=name, local=True, is_def=is_def,
+                             source='source', url='')
+                        for name, is_def in [('Example.definition', True), ('Example.theorem', False)]]
+        single = template.render(sigs=declarations[1:])
+        self.assertIn('>Lean Formalisation</summary>', single)
+        self.assertNotIn('jointly formalise', single)
+        multiple = template.render(sigs=declarations)
+        self.assertIn('Lean formalisation (2 declarations)', multiple)
+        self.assertIn('current approval of every declaration', multiple)
+        self.assertNotIn('lean-related', multiple)
+        self.assertLess(multiple.index('data-lean-name="Example.definition"'),
+                        multiple.index('data-lean-name="Example.theorem"'))
+        self.assertIn('<details class="lean-proof"><summary>Lean proof', multiple)
+
     def test_julia_highlighting_preserves_code_and_escapes_html(self):
         class Text(HTMLParser):
             def __init__(self):
