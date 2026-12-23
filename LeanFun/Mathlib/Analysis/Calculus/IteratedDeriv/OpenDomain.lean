@@ -65,7 +65,7 @@ theorem hasIteratedDerivOnOpen_of_analytic_extension
       simpa only [iteratedDeriv_eq_iterate] using (hF.iterated_deriv n) x x.property
     exact ha.differentiableAt.hasDerivAt
 
-/-- An analytic function on a typed open domain has derivatives of every order. -/
+/-- An analytic function on an open domain has derivatives of every order. -/
 theorem AnalyticOnOpen.exists_iteratedDeriv {U : TopologicalSpace.Opens 𝕜}
     {f : U → 𝕜} (hf : AnalyticOnOpen U f) (n : ℕ) :
     ∃ g, HasIteratedDerivOnOpen U n f g := by
@@ -84,7 +84,8 @@ theorem AnalyticOnOpen.exists_iteratedDeriv {U : TopologicalSpace.Opens 𝕜}
     | zero => rfl
     | succ n ih => exact ⟨f, ih, fun x ↦ isEmptyElim x⟩
 
-/-- Analyticity constructs an input for every classical derivative order. -/
+/-- Given analytic `f` on an open set `U`, construct an `IteratedDerivInput U n`
+for any `n`. -/
 def IteratedDerivInput.ofAnalytic {U : TopologicalSpace.Opens 𝕜}
     (f : U → 𝕜) (hf : AnalyticOnOpen U f) (n : ℕ) : IteratedDerivInput U n :=
   ⟨f, hf.exists_iteratedDeriv n⟩
