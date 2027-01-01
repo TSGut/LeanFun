@@ -41,10 +41,18 @@ results appear in collapsed \emph{Supporting results} boxes. The dependency
 graph records which results depend on which, with colours indicating
 formalisation status.
 
+In the web edition, a group of related results can share a single account.
+Choose \emph{Read} for that account, \emph{Statements} for the individual
+results or \emph{Lean} for their formal statements. The print edition gives
+the individual results.
+
 \textbf{What is checked.} Lean checks every proof. Whether a Lean statement says
 what the prose claims is a human question. Statements checked by hand carry a
 person icon, in the book and in the dependency graph, where their nodes also have
-bold borders. The review is invalidated automatically if the statement changes.
+bold borders. A grouped account carries the human-reviewed mark only when
+its wording and all its constituent statements have current human reviews.
+The graph and review totals count individual statements. The review is
+invalidated automatically if the statement changes.
 Statements with a robot icon are formalised and checked by Lean but not yet
 human-reviewed. Results supplied by Mathlib carry no icon: they have a purple
 border, as in the dependency graph, and a \emph{Mathlib} badge linking to the
@@ -151,6 +159,19 @@ Every $f\in\mathcal I(\mu)$ is $\mu$-integrable.
 
 Derivatives on open sets are local. For absolutely continuous real functions, the derivative representative need only agree with the derivative almost everywhere.
 
+\begin{readinggroup}{first-derivatives}
+\begin{readingtext}
+\textbf{Differentiating on an open set.}
+Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or
+$\mathbb C$), let $U\subseteq\mathbb K$ be open and let $x\in U$.
+A function $f:U\to\mathbb K$ has derivative $d\in\mathbb K$ at $x$ if some
+extension $F:\mathbb K\to\mathbb K$ of $f$ has derivative $d$ at $x$
+(\ref{def:open-domain-derivative}).
+Every extension then has this same derivative. If $g:U\to\mathbb K$ has
+derivative $e$ there and $c\in\mathbb K$, the derivatives of $fg$ and $cf$
+at $x$ are respectively $d\,g(x)+f(x)e$ and $cd$ (\ref{thm:open-domain-derivative}).
+\end{readingtext}
+
 \begin{definition}[Derivatives on open domains]
 \label{def:open-domain-derivative}
 \lean{HasDerivAtOnOpen}\leanok
@@ -177,6 +198,7 @@ $cf$ has derivative $cd$ at $x$.
 \begin{proof}
 \leanok
 \end{proof}
+\end{readinggroup}
 
 \begin{definition}[Integrable derivative representatives]
 \label{def:integrable-derivative}\uses{def:integrable-input}
@@ -207,6 +229,20 @@ on $I$, then $\mathcal D_{m|_I}(F)$ is nonempty.
 \begin{proof}
 \leanok
 \end{proof}
+
+\begin{readinggroup}{derivative-chains}
+\begin{readingtext}
+\textbf{Derivative chains.}
+Let $U$ be open in a nontrivially normed field $\mathbb K$
+(for example $\mathbb R$ or $\mathbb C$), and let $n\in\mathbb N$.
+We write $D_U^n f=g$ if
+there are functions $f_0=f,\ldots,f_n=g$ from $U$ to $\mathbb K$ with
+$f_{j+1}(x)=f_j'(x)$ for every $j<n$ and every $x\in U$ (\ref{def:open-domain-iterated-derivative}).
+Order zero means $g=f$. Each further step differentiates the last function
+throughout $U$, and the final function, when it exists, is unique (\ref{thm:open-domain-iterated-derivative}).
+Writing $\mathcal D^n(U)$ for the functions admitting such a chain, we obtain
+the operator $D_U^n:\mathcal D^n(U)\to(U\to\mathbb K)$ taking $f$ to $g$ (\ref{def:open-domain-derivative-value}).
+\end{readingtext}
 
 \begin{definition}[Iterated derivatives on open domains]
 \label{def:open-domain-iterated-derivative}\uses{def:open-domain-derivative}
@@ -243,6 +279,7 @@ a derivative chain of order $n$. Define the $n$th derivative operator
 by assigning to each $f$ the unique function $g$ for which there is a
 derivative chain of order $n$ from $f$ to $g$.
 \end{definition}
+\end{readinggroup}
 
 \begin{definition}[Analyticity on an open domain]
 \label{def:open-domain-analytic}
@@ -277,10 +314,7 @@ for every $n\in\mathbb N$.
 \leanok
 \end{proof}
 
-\begin{supporting}[Derivative values, restriction and local jets]
-
-
-
+\begin{supporting}[Derivative values and analytic extensions]
 \begin{theorem}[Classical derivative value characterisation]
 \label{thm:open-domain-derivative-value}\uses{def:open-domain-derivative-value}
 \lean{iteratedDerivOnOpen_spec, iteratedDerivOnOpen_eq_iff, iteratedDerivOnOpen_zero}\leanok
@@ -310,6 +344,30 @@ $f$ is analytic on $U$ if and only if $F$ is analytic at every point of $U$.
 \begin{proof}
 \leanok
 \end{proof}
+
+\end{supporting}
+
+\begin{readinggroup}{pointwise-derivatives}
+\begin{readingtext}
+\textbf{Derivatives at a point and finite jets.}
+Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or
+$\mathbb C$), $U\subseteq\mathbb K$ open, $f:U\to\mathbb K$ and $x\in U$.
+Order zero gives $f(x)$. For order $k+1$, take a chain of $k$ derivatives
+of $f$ on an open neighbourhood $V\subseteq U$ of $x$. If its last
+function $g$ has $g'(x)=d$, we call $d$ the derivative of order $k+1$
+at $x$. The last derivative is required only at $x$ (\ref{def:open-domain-pointwise-derivative}).
+
+Restriction to a smaller open set preserves derivatives and chains.
+Stopping a chain after $k\le n$ steps gives
+$\mathcal D^n(U)\subseteq\mathcal D^k(U)$ (\ref{thm:open-domain-derivative-restriction}).
+Pointwise derivatives are unique whenever they exist (\ref{thm:open-domain-pointwise-derivative}).
+
+Where all derivatives through order $m$ exist, write $J_kf(x)$ for
+the value of the derivative of order $k$, $0\le k\le m$ (\ref{def:open-domain-derivative-jet}).
+Thus $J_kf(x)=d$ exactly when $d$ is that pointwise derivative.
+Given a chain $f_0,\ldots,f_m$ on $U$, these values exist everywhere
+on $U$ and $J_kf(x)=f_k(x)$ (\ref{thm:open-domain-derivative-jet}).
+\end{readingtext}
 
 \begin{theorem}[Restriction and truncation of derivative chains]
 \label{thm:open-domain-derivative-restriction}\uses{thm:open-domain-derivative-value}
@@ -374,25 +432,38 @@ $x\in U$.
 \begin{definition}[Finite derivative jets]
 \label{def:open-domain-derivative-jet}\uses{def:open-domain-pointwise-derivative}
 \lean{DerivativeJetPoint, derivativeJet}\leanok
-Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or $\mathbb C$).
-For $f:U\to\mathbb K$ and $m\ge0$, a jet point is $x\in U$ at which every
-derivative of order $0,\ldots,m$ exists in the preceding pointwise sense.
-At such a point define $J_kf(x)$ to be its unique order-$k$ derivative value.
+Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or
+$\mathbb C$), let $U\subseteq\mathbb K$ be open, let $f:U\to\mathbb K$,
+and let $m\in\mathbb N$.
+
+Let $x\in U$ be a point at which all derivatives of $f$ of orders
+$0,\ldots,m$ exist in the pointwise sense.
+
+At such a point, for each $k\in\{0,\ldots,m\}$, define $J_kf(x)$ to be
+a value $d\in\mathbb K$ such that $f$ has derivative of order $k$ equal
+to $d$ at $x$.
 \end{definition}
 
 \begin{theorem}[Derivative-jet characterisation]
 \label{thm:open-domain-derivative-jet}\uses{def:open-domain-derivative-jet,thm:open-domain-pointwise-derivative}
 \lean{derivativeJet_spec, derivativeJet_eq_iff, DerivativeJetPoint.ofIterated, derivativeJet_ofIterated}\leanok
-Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or $\mathbb C$).
-For each jet point and $0\le k\le m$, $J_kf(x)=d$ if and only if the
-order-$k$ derivative exists at $x$ with value $d$. If $f$ admits an order-$m$ derivative chain on $U$, every $x\in U$ is a jet point of order $m$, and its truncated chain values agree
-with these jet values.
+Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or
+$\mathbb C$), let $U\subseteq\mathbb K$ be open, let $f:U\to\mathbb K$,
+and let $m\in\mathbb N$.
+
+Suppose all derivatives of $f$ of orders $0,\ldots,m$ exist at $x\in U$
+in the pointwise sense. For every $k\in\{0,\ldots,m\}$ and $d\in\mathbb K$,
+$J_kf(x)=d$ if and only if $f$ has derivative of order $k$ equal to $d$ at $x$.
+
+If $f$ admits a derivative chain of order $m$ on $U$, then all these
+pointwise derivatives exist at every $x\in U$. For each $k\in\{0,\ldots,m\}$,
+$J_kf(x)$ is the value at $x$ of the final function in the chain truncated
+to order $k$.
 \end{theorem}
 \begin{proof}
 \leanok
 \end{proof}
-
-\end{supporting}
+\end{readinggroup}
 
 \section{Circle integrals}\label{sec:textbook-foundations-circles}
 
@@ -457,6 +528,25 @@ Gamma functions give the normalization constants of the classical families. Term
 
 Write $(a)_0=1$ and $(a)_n=a(a+1)\cdots(a+n-1)$ for the rising factorial. The Gamma recurrence relates this finite product to ratios of Gamma values.
 
+\begin{readinggroup}{gamma-domain}
+\begin{readingtext}
+\textbf{The Gamma function away from its poles.}
+For $z\in D=\mathbb C\setminus\{0,-1,-2,\ldots\}$, put
+$N=\lfloor\max(1-\Re z,0)\rfloor$ and set (\ref{def:gamma-function})
+\[
+ \Gamma(z)=\frac{1}{(z)_N}\int_0^\infty e^{-t}t^{z+N-1}\,dt .
+\]
+The power uses the real logarithm for $t>0$. Any natural shift with
+$\Re(z+N)>0$ gives a convergent integral, a nonzero denominator
+and the same value. Gamma never vanishes on $D$, $\Gamma(1)=1$ and
+for every natural $k$,
+\[
+ \Gamma(z+1)=z\Gamma(z),\qquad \Gamma(z+k)/\Gamma(z)=(z)_k .
+\]
+On real non-poles we take the real restriction. For $x>0$ the unshifted
+Euler integral gives $\Gamma(x)>0$ (\ref{thm:gamma-function}).
+\end{readingtext}
+
 \begin{definition}[Gamma on its classical domain]
 \label{def:gamma-function}
 \lean{Complex.GammaPoint, Complex.GammaOn, Real.GammaPoint, Real.GammaOn}\leanok
@@ -490,6 +580,16 @@ $\Gamma(x)>0$; the real and complex values agree on real non-poles.
 \begin{proof}
 \leanok
 \end{proof}
+\end{readinggroup}
+
+\begin{readinggroup}{reciprocal-gamma}
+\begin{readingtext}
+\textbf{Reciprocal Gamma.}
+On the pole-free domain $D$, put $G(z)=1/\Gamma(z)$.
+At each $-n$ with $n\in\mathbb N$ put $G(-n)=0$ (\ref{def:reciprocal-gamma}).
+Then $G$ is complex differentiable on all of $\mathbb C$, with precisely
+these zeros, and $G(z)\Gamma(z)=1$ on $D$ (\ref{thm:reciprocal-gamma}).
+\end{readingtext}
 
 \begin{definition}[Reciprocal Gamma]
 \label{def:reciprocal-gamma}\uses{def:gamma-function}
@@ -509,10 +609,30 @@ $0,-1,-2,\ldots$, and $G(z)\Gamma(z)=1$ for every $z\in D$.
 \begin{proof}
 \leanok
 \end{proof}
+\end{readinggroup}
 
 \section{The Gauss series}\label{sec:textbook-special-functions-gauss}
 
 The coefficient definition includes terminating series. Its parameter condition ensures that every nonzero term has a nonzero denominator.
+
+\begin{readinggroup}{gauss-series}
+\begin{readingtext}
+\textbf{The ordinary Gauss series.}
+Over a field of characteristic zero take parameters satisfying
+$(c)_n=0\Rightarrow(a)_n(b)_n=0$ for every natural $n$.
+Set $u_n=0$ whenever the numerator vanishes, including simultaneous
+termination. Otherwise set $u_n=(a)_n(b)_n/((c)_n n!)$ (\ref{def:gauss-coefficients}).
+
+For real or complex parameters define (\ref{def:ordinary-hypergeometric})
+\[
+ {}_2F_1(a,b;c;z)=\sum_{n=0}^\infty u_n z^n
+\]
+exactly where the partial sums in increasing order converge.
+An unconditional sum gives the same value. If $a=-k$ or $b=-k$ for
+$k\in\mathbb N$, the sum ends by degree $k$ and every argument is allowed.
+Passing from real to complex scalars preserves admissibility, coefficients
+and values, even for conditionally convergent series (\ref{thm:ordinary-hypergeometric}).
+\end{readingtext}
 
 \begin{definition}[Admissible Gauss coefficients]
 \label{def:gauss-coefficients}
@@ -555,6 +675,7 @@ and terminating series.
 \begin{proof}
 \leanok
 \end{proof}
+\end{readinggroup}
 
 \begin{theorem}[Gauss series calculus and differential equation]
 \label{thm:hypergeometric-calculus}\uses{thm:ordinary-hypergeometric,def:open-domain-analytic,def:open-domain-iterated-derivative,thm:open-domain-derivative}
@@ -621,6 +742,20 @@ For natural $m,k$ with $k\le m$, $(-m)_k\ne0$.
 
 Reciprocal Gamma gives a coefficient formula that is defined even at denominator parameters where the ordinary Gauss series is unavailable.
 
+\begin{readinggroup}{regularised-series}
+\begin{readingtext}
+\textbf{Regularised hypergeometric series.}
+For finite multisets $A,B$ of complex parameters use reciprocal Gamma
+$G$ to form the coefficients (\ref{def:regularized-hypergeometric-coefficients})
+\[
+ v_n(A;B)=\frac{\prod_{a\in A}(a)_n\prod_{b\in B}G(b+n)}{n!}.
+\]
+The regularised value at $z$ is the limit of
+$\sum_{n=0}^{N-1}v_n(A;B)z^n$ as $N\to\infty$, wherever that limit
+exists, including conditional convergence. Choosing $A=\{a,b\}$ and
+$B=\{c\}$ gives the regularised Gauss function $\mathbf F(a,b;c;z)$ (\ref{def:regularized-hypergeometric}).
+\end{readingtext}
+
 \begin{definition}[Regularized hypergeometric coefficients]
 \label{def:regularized-hypergeometric-coefficients}\uses{def:reciprocal-gamma}
 \lean{Complex.regularizedHGFunCoeffOn}\leanok
@@ -643,6 +778,7 @@ limit exists. Its Gauss specialization $\mathbf F(a,b;c;z)$ takes
 $A=\{a,b\}$ and $B=\{c\}$. The domain includes conditional convergence and excludes divergent series.
 Reference: \cite[15.2.2, 16.2]{dlmf}.
 \end{definition}
+\end{readinggroup}
 
 \begin{theorem}[Regularized and ordinary Gauss functions]
 \label{thm:regularized-gauss}\uses{thm:regularized-hypergeometric,thm:ordinary-hypergeometric,thm:gamma-function,thm:regularized-hypergeometric-coefficients}
@@ -720,6 +856,22 @@ Reference: \cite[18.5.1--18.5.2]{dlmf}.
 
 The substitution $x=\cos\theta$ converts integration against $w_T$ into ordinary integration over $(0,\pi)$. The change-of-variable theorem below states this precisely.
 
+\begin{readinggroup}{chebyshev-first-weight}
+\begin{readingtext}
+\textbf{First-kind integration.}
+On $I=(-1,1)$ put $w_U(x)=\sqrt{1-x^2}$ and $w_T(x)=1/w_U(x)$ (\ref{def:classical-chebyshev-weights}).
+The first-kind measure is $\mu_T=\mu_{w_T}$ (\ref{def:measureT}).
+A real $f$ is $\mu_T$-integrable exactly when $w_T f$ is Lebesgue-integrable
+on $I$ (\ref{thm:measureT-integrability}). For every such $f$,
+\[
+ \int f\,d\mu_T=\int_{x\in I}\frac{f(x)}{\sqrt{1-x^2}}\,dx
+               =\int_0^\pi f(\cos\theta)\,d\theta .
+\]
+The cosine integrand is integrable even when $f$ has integrable endpoint
+singularities. Every real function continuous on $[-1,1]$ is admissible,
+and multiplication by $T_n$ preserves integrability for every integer $n$ (\ref{thm:T-integrable-transport}).
+\end{readingtext}
+
 \begin{definition}[Classical Chebyshev densities]
 \label{def:classical-chebyshev-weights}
 \lean{Polynomial.Chebyshev.weightU, Polynomial.Chebyshev.weightT}\leanok
@@ -761,6 +913,7 @@ Reference: \cite[Chapter 3]{atap}.
 \begin{proof}
 \leanok
 \end{proof}
+\end{readinggroup}
 
 \begin{theorem}[First-kind orthogonality and norms]
 \label{thm:T-orthogonal}
@@ -807,6 +960,18 @@ Reference: \cite[Table 18.3.1]{dlmf}.
 
 The second-kind family uses $w_U$ instead. Its squared norms are the same at every nonnegative degree.
 
+\begin{readinggroup}{chebyshev-second-weight}
+\begin{readingtext}
+\textbf{Second-kind integration.}
+The second-kind measure $\mu_U=\mu_{w_U}$ uses the weight
+$w_U(x)=\sqrt{1-x^2}$ on $(-1,1)$ (\ref{def:measureU}).
+For every $f\in\mathcal I(\mu_U)$ the weighted integrand is
+Lebesgue-integrable there and (\ref{lem:U-integral})
+\[
+ \int f\,d\mu_U=\int_{x\in(-1,1)} f(x)\sqrt{1-x^2}\,dx .
+\]
+\end{readingtext}
+
 \begin{definition}[Second-kind weight measure]
 \label{def:measureU}
 \uses{def:open-interval-weight-measure,def:classical-chebyshev-weights}
@@ -829,6 +994,17 @@ Reference: \cite[Table 18.3.1]{dlmf}.
 \begin{proof}
 \leanok
 \end{proof}
+\end{readinggroup}
+
+\begin{readinggroup}{chebyshev-second-norms}
+\begin{readingtext}
+\textbf{Orthogonality of the second kind.}
+For $m,n\in\mathbb N$, the second-kind Chebyshev polynomials satisfy (\ref{thm:U-orthogonal}, \ref{thm:U-norm})
+\[
+ \int U_m(x)U_n(x)\,d\mu_U(x)=
+ \begin{cases}0 & m\ne n,\\ \pi/2 & m=n.\end{cases}
+\]
+\end{readingtext}
 
 \begin{theorem}[Second-kind orthogonality]
 \label{thm:U-orthogonal}
@@ -857,6 +1033,7 @@ Reference: \cite[Table 18.3.1]{dlmf}.
 \begin{proof}
 \leanok
 \end{proof}
+\end{readinggroup}
 
 \begin{supporting}[Integrability, comparison of weights and product reduction]
 
@@ -922,6 +1099,24 @@ Orthogonality gives coefficients by integration. Finite expansions are recovered
 
 The coefficient at index $n$ requires integrability of $fT_n$. We keep the full constant term: $f=a_0+\sum_{n\ge1}a_nT_n$.
 
+\begin{readinggroup}{chebyshev-coefficients}
+\begin{readingtext}
+\textbf{Chebyshev coefficients and cosine integrals.}
+At index $n\in\mathbb N$, take a real function $f$ on $\mathbb R$
+for which $fT_n$ is $\mu_T$-integrable. This defines $\mathcal I_n$,
+retaining pointwise values and operations (\ref{def:coefficient-input}).
+Membership is unchanged by almost-everywhere equality. Every $\mu_T$-integrable
+function and every function continuous on $[-1,1]$ belongs at every index.
+At $n=0$ the domain is exactly the $\mu_T$-integrable functions (\ref{thm:coefficient-input}).
+
+With $c_0=1$ and $c_n=2$ for $n>0$, both integrals below exist (\ref{def:coefficients}, \ref{thm:coefficient-cos})
+\[
+ a_n(f)=\frac{c_n}{\pi}\int fT_n\,d\mu_T
+       =\frac{c_n}{\pi}\int_0^\pi f(\cos\theta)\cos(n\theta)\,d\theta .
+\]
+The expansion uses the full constant term $a_0+\sum_{n\ge1}a_nT_n$.
+\end{readingtext}
+
 \begin{definition}[Inputs for a fixed Chebyshev coefficient]
 \label{def:coefficient-input}\uses{thm:T-integrable-transport}
 \lean{Polynomial.Chebyshev.CoefficientInput, Polynomial.Chebyshev.CoefficientInput.ofL1, Polynomial.Chebyshev.CoefficientInput.ofContinuousOn, Polynomial.Chebyshev.CoefficientInput.add, Polynomial.Chebyshev.CoefficientInput.constMul}\leanok
@@ -976,6 +1171,7 @@ Reference: \cite[Chapters 3 and 8]{atap}.
 \begin{proof}
 \leanok
 \end{proof}
+\end{readinggroup}
 
 \begin{theorem}[Recovery of a finite expansion]
 \label{thm:coefficient-finite}\uses{thm:coefficient-T}
@@ -1060,7 +1256,6 @@ In $L^2(\mu_T)$, functions that agree almost everywhere represent the same eleme
 
 Let $\mathcal P:\R[X]\to L^2(\R,\mu_T;\R)$ send a polynomial $p$ to the class of
 $x\mapsto p(x)$.
-
 
 Reference: \cite[Table 18.3.1]{dlmf}.
 \end{definition}
@@ -1316,7 +1511,6 @@ For real or complex coefficients, if $\sum_{k\ge0}|a_k|<\infty$ and $f(x)=\sum_{
 \[|f(x)-\sum_{k=0}^N a_kT_k(x)|\le\sum_{k>N}|a_k|\quad(x\in[-1,1]).\]
 For real coefficients, if $|a_k|\le Cq^k$ with $0\le q<1$, this is at most $Cq^{N+1}/(1-q)$.
 
-
 Reference: \cite[equation 4.8 and Theorems 7.2 and 8.2]{atap}.
 \end{theorem}
 \begin{proof}
@@ -1442,6 +1636,14 @@ Interpolation constructs a polynomial from sampled values. On the Chebyshev extr
 
 For distinct nodes $x_0,\ldots,x_N$, the cardinal polynomials are $\ell_j(X)=\prod_{i\ne j}(X-x_i)/(x_j-x_i)$. Their values at the nodes are $\ell_j(x_i)=\delta_{ij}$, so $\sum_j f(x_j)\ell_j$ interpolates the data (Theorem~\ref{thm:lagrange-interpolation}). We now choose the cosine grid.
 
+\begin{readinggroup}{extrema-grid}
+\begin{readingtext}
+\textbf{The Chebyshev extrema grid.}
+For positive natural $N$ and natural $j$ put $x_{N,j}=\cos(j\pi/N)$ (\ref{def:classical-chebyshev-nodes}).
+The extrema grid uses $0\le j\le N$.
+At order zero the grid consists of the single point $x_{0,0}=1$ (\ref{def:extrema-grid}).
+\end{readingtext}
+
 \begin{definition}[Classical Chebyshev cosine nodes]
 \label{def:classical-chebyshev-nodes}
 \lean{Polynomial.Chebyshev.classicalNode}\leanok
@@ -1456,6 +1658,7 @@ Reference: \cite[Chapter 4]{atap}.
 For $N\ge0$, index the grid by $0\le j\le N$. When $N>0$ its points are
 $x_{N,j}=\cos(j\pi/N)$. For $N=0$ there is one node, $x_{0,0}=1$.
 \end{definition}
+\end{readinggroup}
 
 \begin{definition}[Classical extrema cardinal polynomials]
 \label{def:extrema-cardinal}\uses{def:lagrange-basis,thm:lagrange-input,thm:classical-chebyshev-nodes}
@@ -1498,8 +1701,7 @@ Reference: \cite[Chapter 4]{atap}.
 \leanok
 \end{proof}
 
-\begin{supporting}[Lagrange products and interpolation domains]
-
+\begin{supporting}[Grid and interpolant properties]
 \begin{theorem}[Classical Chebyshev node characterisation]
 \label{thm:classical-chebyshev-nodes}\uses{def:classical-chebyshev-nodes}
 \lean{Polynomial.Chebyshev.classicalNode_apply,Polynomial.Chebyshev.strictAntiOn_classicalNode,Polynomial.Chebyshev.classicalNode_mem_Icc,Polynomial.Chebyshev.classicalNode_endpoints}\leanok
@@ -1530,6 +1732,9 @@ For order zero, $I_0f$ is exactly the constant polynomial $f(1)$.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Lagrange products and denominators]
 \begin{definition}[Domain of the Lagrange products]
 \label{def:lagrange-input}
 \lean{Lagrange.BasisInput}\leanok
@@ -1596,6 +1801,9 @@ Reference: \cite[3.3(i)]{dlmf}.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Nodal weights and finite interpolation data]
 \begin{definition}[Classical nodal weights]
 \label{def:lagrange-nodal-weight}\uses{def:lagrange-input}
 \lean{Lagrange.classicalNodalWeight}\leanok
@@ -1655,6 +1863,9 @@ understood as $-\infty$.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Barycentric domain]
 \begin{definition}[Domain of barycentric evaluation]
 \label{def:barycentric-input}\uses{def:lagrange-interpolation-input}
 \lean{Lagrange.BarycentricInput}\leanok
@@ -1854,6 +2065,17 @@ Reference: \cite[Theorem 5.2]{atap}.
 
 The sum of the absolute cardinal values measures sensitivity to perturbations in the samples. Its maximum over the interval also controls the error relative to a polynomial competitor.
 
+\begin{readinggroup}{lebesgue-constant}
+\begin{readingtext}
+\textbf{The Lebesgue function and constant.}
+For the cardinal polynomials $\ell_{N,j}$ of the extrema grid, $N\ge0$,
+define the Lebesgue function on $\mathbb R$ and its supremum on $[-1,1]$ (\ref{def:extrema-lebesgue}, \ref{def:extrema-lebesgue-constant})
+\[
+ \lambda_N(x)=\sum_{j=0}^N|\ell_{N,j}(x)|,\qquad
+ \Lambda_N=\sup_{x\in[-1,1]}\lambda_N(x).
+\]
+\end{readingtext}
+
 \begin{definition}[Extrema Lebesgue function]
 \label{def:extrema-lebesgue}\uses{def:extrema-cardinal}
 \lean{Polynomial.Chebyshev.extremaLebesgueFunction}\leanok
@@ -1862,8 +2084,6 @@ finite-grid cardinal polynomials, for every real $x$ and $N\ge0$.
 Reference: \cite[Chapter 15]{atap}.
 \end{definition}
 
-Here $\sup$ is the least upper bound of a nonempty bounded set; the boundedness assertion is recorded in Theorem~\ref{thm:extrema-lebesgue-function}.
-
 \begin{definition}[Classical extrema Lebesgue constant]
 \label{def:extrema-lebesgue-constant}\uses{thm:extrema-lebesgue-function,def:classical-real-supremum}
 \lean{Polynomial.Chebyshev.extremaLebesgueSupremumInput,Polynomial.Chebyshev.extremaLebesgueConstant}\leanok
@@ -1871,6 +2091,9 @@ Here $\sup$ is the least upper bound of a nonempty bounded set; the boundedness 
 For $N\ge0$, define $\Lambda_N$ as the classical real supremum of $\{\lambda_N(x):x\in[-1,1]\}$.
 Reference: \cite[Chapter 15]{atap}.
 \end{definition}
+\end{readinggroup}
+
+Here $\sup$ is the least upper bound of a nonempty bounded set; the boundedness assertion is recorded in Theorem~\ref{thm:extrema-lebesgue-function}.
 
 \begin{theorem}[Logarithmic extrema Lebesgue bound]
 \label{thm:extrema-lebesgue}\uses{def:extrema-lebesgue-constant}
@@ -1882,7 +2105,6 @@ well-founded and bounds every pointwise value. For $N\ge1$,
  \Lambda_N\le2\pi+2+2\log N.
 \]
 For $N=0$, $\lambda_0(x)=\Lambda_0=1$.
-
 
 Reference: \cite[Chapter 15]{atap}; its Theorem 15.2 gives the sharper constant.
 \end{theorem}
@@ -1991,7 +2213,6 @@ For $N\ge1$, $0\le j\le N$ and $\theta\in[0,\pi]$,
  N\left|\theta-\frac{j\pi}{N}\right|\,|\ell_j(\cos\theta)|
        \le\pi|\sin(N\theta)|.
 \]
-
 
 Reference: \cite[Chapter 15]{atap}; elementary trigonometric estimates.
 \end{theorem}
@@ -2172,6 +2393,20 @@ Reference: \cite[Chapter 8]{atap}.
 
 Complex coefficients use the same full constant convention as real coefficients. The contour formula uses $\mathcal I_{0,1}$, the integral around the unit circle from Definition~\ref{def:circle-integral-input}.
 
+\begin{readinggroup}{complex-coefficients}
+\begin{readingtext}
+\textbf{Complex Chebyshev coefficients.}
+For $n\in\mathbb N$ take $\mathcal I_n^{\mathbb C}$ to consist of
+functions $f:\mathbb R\to\mathbb C$ for which $fT_n$ is
+$\mu_T$-integrable. Keep pointwise values, taking real and imaginary
+parts pointwise and including real functions by scalar inclusion (\ref{def:complex-coefficient-input}).
+On this domain use the same full constant convention as over $\mathbb R$ (\ref{def:complex-coefficients})
+\[
+ a_n(f)=\frac{c_n}{\pi}\int fT_n\,d\mu_T,\qquad
+ c_0=1,\quad c_n=2\quad(n>0).
+\]
+\end{readingtext}
+
 \begin{definition}[Inputs for a fixed complex Chebyshev coefficient]
 \label{def:complex-coefficient-input}\uses{thm:complex-integrable-input,def:coefficient-input}
 \lean{Polynomial.Chebyshev.ComplexCoefficientInput, Polynomial.Chebyshev.ComplexCoefficientInput.ofL1, Polynomial.Chebyshev.ComplexCoefficientInput.ofContinuousOn, Polynomial.Chebyshev.ComplexCoefficientInput.ofReal, Polynomial.Chebyshev.ComplexCoefficientInput.re, Polynomial.Chebyshev.ComplexCoefficientInput.im}\leanok
@@ -2194,6 +2429,7 @@ for $n>0$.
 
 Reference: \cite[Chapters 3 and 8]{atap}.
 \end{definition}
+\end{readinggroup}
 
 \begin{definition}[Laurent integrand of continuous interval data]
 \label{def:joukowski-laurent-input}\uses{thm:joukowski-characterization,def:circle-integral-input}
@@ -2545,7 +2781,6 @@ Reference: \cite[Theorem 10.1]{atap}.
 The competitor-error set is nonempty and bounded below by zero. Thus
 $0\le E_N(f)\le\|f-p\|_\infty$ for every polynomial of degree at most $N$.
 
-
 Reference: \cite[Chapter 16]{atap}.
 \end{theorem}
 \begin{proof}
@@ -2626,7 +2861,6 @@ For $f\in C([-1,1],\mathbb C)$,
 \]
 For $N\ge1$, the proved logarithmic estimate also gives the factor
 $2\pi+3+2\log N$ in place of $1+\Lambda_N$.
-
 
 Reference: \cite[Theorem 15.1 and Chapter 16]{atap}.
 \end{theorem}
@@ -2717,7 +2951,6 @@ Reference: \cite[Theorem 10.1]{atap}.
 For a real error function $e$ on $[a,b]$, set
 $v_N(x)=e(x)(1,x,\ldots,x^N)\in\mathbb R^{N+1}$.
 
-
 Reference: \cite[Theorem 10.1]{atap}, convex-separation formulation.
 \end{definition}
 
@@ -2766,6 +2999,25 @@ A coefficient representation supports evaluation, differentiation, integration a
 
 A backward recurrence evaluates an expansion without forming every basis polynomial separately. The state has two entries because the basis satisfies a three-term recurrence.
 
+\begin{readinggroup}{clenshaw}
+\begin{readingtext}
+\textbf{Clenshaw evaluation.}
+Let $a,b,c$ be sequences in a ring. For $n$ coefficients starting at
+$k$, initialise $S_{0,k}=(0,0)$ and work backwards by the rule (\ref{def:clenshaw})
+\[
+ S_{n,k+1}=(u,v)\quad\Longrightarrow\quad
+ S_{n+1,k}=(c_k+b_kv,\ u+a_kv).
+\]
+Given $S_{n,0}=(u,v)$ the output is $up_0+vp_1$.
+The state is defined even over a noncommutative ring.
+
+In a commutative ring suppose $p_{k+2}=a_kp_{k+1}+b_kp_k$.
+Then $S_{n,k}=(u,v)$ represents
+$up_k+vp_{k+1}=\sum_{0\le i<n}c_{k+i}p_{k+i}$, including the empty sum (\ref{thm:clenshaw}).
+For $a_k=2x$, $b_k=-1$, $p_0=1$, $p_1=x$ this evaluates
+$\sum_{0\le i<n}c_iT_i(x)$ with the full constant coefficient (\ref{thm:chebyshev-clenshaw}).
+\end{readingtext}
+
 \begin{definition}[Backward Clenshaw state]
 \label{def:clenshaw}
 \lean{Polynomial.clenshawState, Polynomial.clenshaw}\leanok
@@ -2802,8 +3054,6 @@ References: \cite{clenshaw}; \cite[18.40(i)]{dlmf}.
 \leanok
 \end{proof}
 
-\rvnote{thm:clenshaw}{This is an exact-arithmetic theorem; no floating-point error or stability estimate is asserted.}
-
 \begin{theorem}[Chebyshev Clenshaw evaluation]
 \label{thm:chebyshev-clenshaw}\uses{thm:clenshaw,thm:chebyshev-recurrence,def:chebyshev-mathlib}
 \lean{Polynomial.Chebyshev.clenshawT, Polynomial.Chebyshev.clenshawT_eq_sum}\leanok
@@ -2818,6 +3068,9 @@ References: \cite{clenshaw}; \cite[3.11(ii)]{dlmf}.
 \begin{proof}
 \leanok
 \end{proof}
+\end{readinggroup}
+
+\rvnote{thm:clenshaw}{This is an exact-arithmetic theorem; no floating-point error or stability estimate is asserted.}
 
 \paragraph{Example (Julia).} The backward state can be compared with direct cosine summation at an interval point. Both evaluations use the full constant coefficient.
 
@@ -2978,6 +3231,25 @@ Write $S_a$ for the convergent Chebyshev series of Definition~\ref{def:complex-c
 
 The derivative is defined on the domain where it exists, as in Definition~\ref{def:open-domain-derivative-value}; geometric decay supplies that existence (Theorem~\ref{thm:chebyshev-series-derivative-input}).
 
+\begin{readinggroup}{differentiated-series}
+\begin{readingtext}
+\textbf{Differentiating a geometrically decaying series.}
+Suppose $|a_n|\le C\rho^{-n}$ for all $n$, where $\rho>1$.
+On $E_\rho$ one has (\ref{thm:chebyshev-series-differentiation})
+\[
+ S_a'(z)=\sum_{n\ge0}a_nT_n'(z)
+        =\sum_{n\ge0}(n+1)a_{n+1}C_n^{(1)}(z).
+\]
+For $1<r<\rho$, let $z\in E_r$ and suppose the circle of radius
+$\delta>0$ about $z$ lies in $E_r$. Then (\ref{thm:chebyshev-series-derivative-error})
+\[
+ \left|S_a'(z)-\sum_{n<N}a_nT_n'(z)\right|
+ \le\frac{C(r/\rho)^N}{\delta(1-r/\rho)} .
+\]
+One $\delta$ works throughout any given compact subset of $E_r$,
+in particular $[-1,1]$, giving uniform convergence there.
+\end{readingtext}
+
 \begin{theorem}[Chebyshev series differentiation into ultraspherical coefficients]
 \label{thm:chebyshev-series-differentiation}\uses{thm:chebyshev-series-higher-derivatives,thm:normal-series-differentiation}
 \lean{Polynomial.Chebyshev.hasSum_derivative_complexChebyshevSeries, Polynomial.Chebyshev.hasSum_gegenbauer_derivative_complexChebyshevSeries, Polynomial.Chebyshev.tendstoUniformlyOn_derivative_complexChebyshevSeries}\leanok
@@ -3012,6 +3284,22 @@ Reference: \cite[Theorem 21.1]{atap}.
 \begin{proof}
 \leanok
 \end{proof}
+\end{readinggroup}
+
+\begin{readinggroup}{anchored-integrals}
+\begin{readingtext}
+\textbf{Integrating from the left endpoint.}
+Write $A_n(x)=\int_{-1}^x T_n(t)\,dt$ on $[-1,1]$.
+Then $A_n(-1)=0$ and $|A_n(x)|\le2$.
+If $\sum_n|a_n|<\infty$ and $f=S_a$ on this interval, $f$ is integrable
+on each $[-1,x]$ and (\ref{thm:chebyshev-anchored-series-integral})
+\[
+ \int_{-1}^x f(t)\,dt=\sum_{n\ge0}a_nA_n(x).
+\]
+The error after $N$ terms is at most $2\sum_{n\ge N}|a_n|$ uniformly
+in $x$. For $|a_n|\le C\rho^{-n}$ with $\rho>1$, this is bounded by
+$2C\rho^{-N}/(1-\rho^{-1})$ (\ref{thm:chebyshev-anchored-series-error}).
+\end{readingtext}
 
 \begin{theorem}[Anchored integration of absolute Chebyshev expansions]
 \label{thm:chebyshev-anchored-series-integral}\uses{thm:absolute-series-coefficients,thm:T-coefficient-calculus}
@@ -3023,7 +3311,6 @@ $f$ is integrable on every $[-1,x]$, $x\in[-1,1]$, and
 \[
  \int_{-1}^x f(t)\,dt=\sum_{n\ge0}a_n A_n(x).
 \]
-
 
 Reference: \cite[Chapters 19 and 21]{atap}.
 \end{theorem}
@@ -3044,6 +3331,7 @@ Reference: \cite[Chapter 21]{atap}.
 \begin{proof}
 \leanok
 \end{proof}
+\end{readinggroup}
 
 \begin{supporting}[Derivative domains and normal convergence]
 
@@ -3245,7 +3533,6 @@ For arbitrary $a,b$ define $A$; for $a\ne b$ define its inverse coordinate $B$:
  B(x)=\frac{2x-a-b}{b-a}.
 \]
 
-
 References: Chebfun interval scaling \cite{chebfun}; \cite[3.11.12]{dlmf}.
 \end{definition}
 
@@ -3388,7 +3675,6 @@ $|F|\le M$ there, then
  \le\frac{8M}{\rho^N(\rho-1)}.
 \]
 
-
 Reference: \cite[Theorem 19.1 and proof of Theorem 19.3]{atap}.
 \end{theorem}
 \begin{proof}
@@ -3399,8 +3685,6 @@ Reference: \cite[Theorem 19.1 and proof of Theorem 19.3]{atap}.
 
 This is the interpolation-derived bound, not the stronger estimate of \cite[Theorem 19.3]{atap}.}
 
-\begin{supporting}[The order-zero rule]
-
 \begin{theorem}[Singleton quadrature]
 \label{thm:clenshaw-curtis-zero}\uses{def:clenshaw-curtis,thm:extrema-dct-definition}
 \lean{Polynomial.Chebyshev.clenshawCurtis_zero}\leanok
@@ -3409,8 +3693,6 @@ The order-zero rule integrates its constant interpolant: $\mathcal Q_0f=2f(1)$.
 \begin{proof}
 \leanok
 \end{proof}
-
-\end{supporting}
 
 \section{Nodal weights and positivity}\label{sec:textbook-cc-weights}
 
@@ -3779,6 +4061,21 @@ Reference: \cite[Table 18.3.1]{dlmf}.
 \leanok
 \end{proof}
 
+\begin{readinggroup}{polynomial-pairing}
+\begin{readingtext}
+\textbf{Moments and the polynomial inner product.}
+For a Borel measure $\mu$ on $\mathbb R$, a pair $p,q\in\mathbb R[X]$
+with $pq\in L^1(\mu)$ has the finite pairing
+$\langle p,q\rangle_\mu=\int pq\,d\mu$ (\ref{def:polynomial-integrable-pair}).
+
+Finite polynomial moments mean that every polynomial square is
+integrable (\ref{def:polynomial-moments}). Positive definiteness additionally requires
+$\int p^2\,d\mu>0$ for each nonzero polynomial $p$ (\ref{def:polynomial-positive}).
+Under these hypotheses $\mu$ is finite, all polynomial products are
+integrable and the pairing is an inner product on $\mathbb R[X]$ (\ref{thm:polynomial-inner}).
+The support may be unbounded or disconnected.
+\end{readingtext}
+
 \begin{definition}[Finite polynomial moments]
 \label{def:polynomial-moments}
 \lean{Polynomial.HasFiniteMoments}\leanok
@@ -3819,6 +4116,7 @@ References: \cite[18.2(i)]{dlmf}, \cite[Chapter 3]{szego}.
 \begin{proof}
 \leanok
 \end{proof}
+\end{readinggroup}
 
 \begin{theorem}[Polynomial moments on a finite interval]
 \label{thm:compact-polynomial-moments}\uses{def:polynomial-moments}
@@ -3904,7 +4202,6 @@ If $\mu$ has finite polynomial moments and a positive definite polynomial pairin
 for the same $\mu$ satisfy $Q_n=c_nP_n$, where
 \[c_n=\frac{\operatorname{lc}(Q_n)}{\operatorname{lc}(P_n)}\ne0.\]
 
-
 References: \cite[18.2(i)]{dlmf}, \cite[Chapter 3]{szego}.
 \end{theorem}
 \begin{proof}
@@ -3942,6 +4239,16 @@ References: \cite[18.2(i)]{dlmf}, \cite[Chapter 3]{szego}.
 
 Write $h_n$ for the squared integral norm. The recurrence coefficients express multiplication by $x$ in the polynomial basis; the finite kernel sums the corresponding normalized products.
 
+\begin{readinggroup}{polynomial-norms}
+\begin{readingtext}
+\textbf{Squared norms.}
+Let $\mathcal Q_\mu$ consist of real polynomials $p$ for which $p^2$
+is integrable with respect to the measure $\mu$ on $\mathbb R$ (\ref{def:integrable-polynomial-square}).
+For a degree-indexed sequence $P$ and any $n$ with $P_n\in\mathcal Q_\mu$,
+put $h_n=\int P_n(x)^2\,d\mu(x)$ (\ref{def:general-squared-norm}).
+This permits $h_n=0$ and requires no other moments.
+\end{readingtext}
+
 \begin{definition}[Integrable polynomial squares]
 \label{def:integrable-polynomial-square}
 \lean{Polynomial.Sequence.IntegrableSquare, Polynomial.Sequence.IntegrableSquare.of}\leanok
@@ -3959,6 +4266,24 @@ For a degree-indexed polynomial sequence $P$, a measure $\mu$, an index $n$,
 with $P_n\in\mathcal Q_\mu$, define $h_n=\int P_n(x)^2\,d\mu(x)$.
 Zero squared norms are permitted.
 \end{definition}
+\end{readinggroup}
+
+\begin{readinggroup}{recurrence-coefficients}
+\begin{readingtext}
+\textbf{Three-term recurrence coefficients.}
+For a degree-indexed polynomial sequence $P$, write
+$k_n=\operatorname{lc}(P_n)$ and set $A_n=k_n/k_{n+1}$.
+For the other two coefficients require $P_n^2$ integrable with
+$h_n=\int P_n^2\,d\mu\ne0$ (\ref{def:recurrence-coefficient-input}).
+The additional moment needed depends on the coefficient (\ref{def:general-recurrence-coefficients}).
+\[
+ B_n=\frac{\langle XP_n,P_n\rangle_\mu}{h_n}
+ \quad(xP_n^2\text{ integrable}),\qquad
+ C_n=A_n\frac{h_{n+1}}{h_n}
+ \quad(P_{n+1}^2\text{ integrable}).
+\]
+The backward coefficient allows $h_{n+1}=0$.
+\end{readingtext}
 
 \begin{definition}[Classical recurrence coefficient inputs]
 \label{def:recurrence-coefficient-input}\uses{def:general-squared-norm}
@@ -3982,6 +4307,7 @@ Write $k_n=\operatorname{lc}(P_n)$. For $B_n$ and $C_n$, respectively, use the d
 
 References: \cite[18.2(iv)]{dlmf}; \cite[Chapter 3]{szego}.
 \end{definition}
+\end{readinggroup}
 
 \begin{theorem}[Explicit recurrence and coefficient signs]
 \label{thm:general-coefficient-signs}\uses{thm:general-three-term,def:general-recurrence-coefficients,thm:general-squared-norm}
@@ -4000,6 +4326,17 @@ Reference: \cite[18.2(iv)]{dlmf}.
 \leanok
 \end{proof}
 
+\begin{readinggroup}{finite-kernel}
+\begin{readingtext}
+\textbf{The finite polynomial kernel.}
+For a polynomial sequence $P$ and a measure $\mu$, suppose
+$P_j^2$ is integrable and $h_j=\int P_j^2\,d\mu\ne0$ for $0\le j\le n$.
+No higher indices enter (\ref{def:finite-kernel-input}). For real $x,y$ define (\ref{def:general-kernel})
+\[
+ K_n(x,y)=\sum_{j=0}^n\frac{P_j(x)P_j(y)}{h_j}.
+\]
+\end{readingtext}
+
 \begin{definition}[Classical finite kernel inputs]
 \label{def:finite-kernel-input}\uses{def:general-squared-norm}
 \lean{Polynomial.Sequence.KernelInput, Polynomial.Sequence.KernelInput.of}\leanok
@@ -4014,6 +4351,7 @@ For a cutoff $n$ in the domain of Definition~\ref{def:finite-kernel-input} and a
 
 Reference: \cite[18.2.12]{dlmf}.
 \end{definition}
+\end{readinggroup}
 
 \begin{theorem}[Christoffel--Darboux]
 \label{thm:general-cd}\uses{thm:general-coefficient-signs,def:general-kernel}
@@ -4121,6 +4459,18 @@ Each denominator is a finite nonzero squared integral.
 
 The zeros are real and simple, and consecutive members interlace. These results do not require bounded or connected support.
 
+\begin{readinggroup}{general-zeros}
+\begin{readingtext}
+\textbf{Real zeros and separation.}
+Let $P$ be an orthogonal polynomial sequence for a measure with finite
+polynomial moments and positive definite polynomial pairing.
+Each $P_n$ has $n$ distinct real roots, even for unbounded or
+disconnected support (\ref{thm:general-real-zeros}). Between any two distinct roots of either
+$P_n$ or $P_{n+1}$ lies a root of the other (\ref{thm:general-separation}).
+For $n\ge1$, two roots of $P_{n+1}$ lie strictly outside the range of
+the roots of $P_n$, one on each side (\ref{thm:general-outer-roots}).
+\end{readingtext}
+
 \begin{theorem}[Real simple zeros]
 \label{thm:general-real-zeros}\uses{thm:general-cd-diag}
 \lean{Polynomial.Sequence.IsOrthogonal.natDegree_eq_one_of_mem_normalizedFactors, Polynomial.Sequence.IsOrthogonal.splits, Polynomial.Sequence.IsOrthogonal.card_roots, Polynomial.Sequence.IsOrthogonal.roots_nodup, Polynomial.Sequence.IsOrthogonal.separable}\leanok
@@ -4160,6 +4510,7 @@ References: \cite[Chapter 3]{szego}; \cite[18.2(vi)]{dlmf}.
 \begin{proof}
 \leanok
 \end{proof}
+\end{readinggroup}
 
 \begin{theorem}[Positive normalization and even-measure parity]
 \label{thm:even-positive-sequences}\uses{thm:general-existence,thm:general-uniqueness,thm:jacobi-coefficient-parity,thm:jacobi-weight-basic}
@@ -4197,6 +4548,25 @@ Reference: \cite[18.2(viii)]{dlmf}.
 \leanok
 \end{proof}
 
+\begin{readinggroup}{normalised-coefficients}
+\begin{readingtext}
+\textbf{Unit vectors and original coefficients.}
+For $\mathbb K=\mathbb R$ or $\mathbb C$, a real polynomial $p$ and
+a measure $\mu$, let $\mathcal A_{\mu,p}^{\mathbb K}$ consist of functions
+$f:\mathbb R\to\mathbb K$ with $p^2$ and $fp$ integrable and
+$\int p^2\,d\mu>0$. Retain pointwise representatives. These conditions
+concern only the chosen polynomial (\ref{def:integral-coefficient-input}).
+
+For a degree-indexed sequence $P$ and a measure with finite polynomial
+moments, take an index with $h_n>0$. The unit normalisation in $L^2$
+and the coefficient in the original normalisation are respectively (\ref{def:general-normalised-L2})
+\[
+ e_n=h_n^{-1/2}J_\mu P_n,\qquad
+ a_n(f)=h_n^{-1}\int fP_n\,d\mu
+ \quad(f\in\mathcal A_{\mu,P_n}^{\mathbb R}).
+\]
+\end{readingtext}
+
 \begin{definition}[Classical normalized coefficient inputs]
 \label{def:integral-coefficient-input}\uses{thm:L2-polynomial-product-integrable,thm:polynomial-inner}
 \lean{Polynomial.IntegralCoefficientInput, Polynomial.IntegralCoefficientInput.ofL2, Polynomial.IntegralCoefficientInput.ofPolynomial, Polynomial.IntegralCoefficientInput.ofReal, Polynomial.IntegralCoefficientInput.integrable}\leanok
@@ -4218,6 +4588,7 @@ For a degree-indexed sequence $P$ and a measure with finite polynomial moments, 
 
 Reference: \cite[18.2(viii)]{dlmf}.
 \end{definition}
+\end{readinggroup}
 
 \begin{theorem}[Hilbert basis from polynomial density]
 \label{thm:general-hilbert-basis}\uses{def:general-normalised-L2,thm:general-polynomial-L2-basic,thm:general-squared-norm,def:orthogonal-sequence}
@@ -4704,7 +5075,6 @@ For $\alpha,\beta>-1$, the Jacobi weight is integrable and the polynomials are o
 For $\alpha,\beta>-1$, the weight is integrable on $(-1,1)$ and every
 real-valued function continuous on $[-1,1]$ is $\mu_{\alpha,\beta}$-integrable.
 
-
 Reference: \cite[Table 18.3.1]{dlmf}.
 \end{theorem}
 \begin{proof}
@@ -4735,12 +5105,23 @@ and for $n\ge1$,
 \[h_n=\frac{2^{\alpha+\beta+1}\Gamma(n+\alpha+1)\Gamma(n+\beta+1)}
  {(2n+\alpha+\beta+1)\Gamma(n+\alpha+\beta+1)n!}.\]
 
-
 Reference: \cite[Table 18.3.1]{dlmf}.
 \end{theorem}
 \begin{proof}
 \leanok
 \end{proof}
+
+\begin{readinggroup}{jacobi-zeros}
+\begin{readingtext}
+\textbf{Jacobi zeros.}
+Let $\alpha,\beta>-1$ and write $P_n=P_n^{(\alpha,\beta)}$.
+The polynomial $P_n$ has $n$ distinct real zeros (\ref{thm:jacobi-real-zeros}).
+It is orthogonal to every polynomial of degree below $n$, and all
+its zeros lie in $(-1,1)$ (\ref{thm:jacobi-root-location}).
+Consecutive polynomials have no common zero. Between any two distinct
+zeros of either lies a zero of the other. For $n\ge1$, $P_{n+1}$
+has a zero strictly to each side of all the zeros of $P_n$ (\ref{thm:jacobi-interlacing}).
+\end{readingtext}
 
 \begin{theorem}[Real simple Jacobi zeros]
 \label{thm:jacobi-real-zeros}\uses{thm:jacobi-pairwise,thm:jacobi-positive,thm:general-real-zeros}
@@ -4774,6 +5155,7 @@ Reference: \cite[18.2(vi)]{dlmf}.
 \begin{proof}
 \leanok
 \end{proof}
+\end{readinggroup}
 
 \begin{supporting}[Weight properties and finite moments]
 
@@ -4810,6 +5192,20 @@ Reference: \cite[Table 18.3.1]{dlmf}.
 
 The integral coefficients retain the polynomial normalization used above. Every function in the weighted $L^2$ space admits the resulting norm-convergent expansion.
 
+\begin{readinggroup}{jacobi-coefficients}
+\begin{readingtext}
+\textbf{Jacobi coefficients.}
+Write $P_n=P_n^{(\alpha,\beta)}$ and $\mu=\mu_{\alpha,\beta}$.
+For $f\in\mathcal A_{\mu,P_n}^{\mathbb R}$ the coefficient in the
+original Jacobi normalisation is (\ref{def:jacobi-coefficients})
+\[
+ a_n(f)=\frac{1}{h_n}\int fP_n\,d\mu,\qquad h_n=\int P_n^2\,d\mu .
+\]
+The integrand in the numerator is integrable and $0<h_n<\infty$.
+For $\alpha,\beta>-1$ every $L^2(\mu)$ function is admissible
+at every index (\ref{thm:jacobi-coefficient-characterisation}).
+\end{readingtext}
+
 \begin{definition}[Jacobi coefficients]
 \label{def:jacobi-coefficients}\uses{thm:jacobi-positive,thm:jacobi-moments,thm:jacobi-sequence,def:integral-coefficient-input}
 \lean{Polynomial.jacobiCoefficient, Polynomial.IntegralCoefficientInput.ofJacobiL2}\leanok
@@ -4828,6 +5224,7 @@ and finite positive $h_n$. Under $\alpha,\beta>-1$, every $L^2(\mu_{\alpha,\beta
 \begin{proof}
 \leanok
 \end{proof}
+\end{readinggroup}
 
 The normalized polynomials are $P_n^{(\alpha,\beta)}/\sqrt{h_n}$, viewed as weighted $L^2$ classes. The map $J_\mu$ denotes polynomial evaluation followed by passage to this class (Definition~\ref{def:general-polynomial-L2}).
 
@@ -5064,7 +5461,6 @@ Reference: \cite[Table 18.9.1]{dlmf}.
 Let $R$ be a commutative $\Q$-algebra, let $\lambda\in R$, and let $n\in\N$. The Gegenbauer polynomial $y=C_n^{(\lambda)}(X)$ satisfies
 \[(1-X^2)y''-(2\lambda+1)Xy'+n(n+2\lambda)y=0.\]
 
-
 Reference: \cite[Table 18.8.1]{dlmf}.
 \end{theorem}
 \begin{proof}
@@ -5152,7 +5548,6 @@ Reference: \cite[18.5.10]{dlmf}.
 Let $R$ be a commutative $\Q$-algebra, let $\lambda\in R$, and let $m\in\N$. Then
 \[C_{2m}^{(\lambda)}(0)=(-1)^m\frac{(\lambda)_m}{m!},\qquad
 C_{2m+1}^{(\lambda)}(0)=0.\]
-
 
 Reference: \cite[Table 18.6.1]{dlmf}.
 \end{theorem}
@@ -5246,6 +5641,31 @@ Reference: \cite[5.2.8 and 15.2.1]{dlmf}.
 
 The weight is $(1-x^2)^{\lambda-1/2}$ on $(-1,1)$. Orthogonal expansions require $\lambda>-1/2$ and $\lambda\ne0$; the measure itself is still meaningful at zero.
 
+\begin{readinggroup}{gegenbauer-measure}
+\begin{readingtext}
+\textbf{The Gegenbauer measure.}
+For $\lambda\in\mathbb R$, let
+\[
+ w_\lambda=w_{\lambda-1/2,\lambda-1/2}
+\]
+be the symmetric Jacobi weight on $(-1,1)$, and put
+$\mu_\lambda=\mu_{w_\lambda}$ (\ref{def:gegenbauer-measure}).
+
+For $x\in(-1,1)$, we have
+\[
+ w_\lambda(x)=(1-x^2)^{\lambda-1/2}.
+\]
+A real-valued function $f$ is $\mu_\lambda$-integrable if and only if
+$w_\lambda f$ is Lebesgue-integrable on $(-1,1)$, in which case
+(\ref{thm:gegenbauer-measure-characterisation})
+\[
+ \int f\,d\mu_\lambda
+ =\int_{x\in(-1,1)}(1-x^2)^{\lambda-1/2}f(x)\,dx .
+\]
+
+For the classical weight, see \cite[Table 18.3.1]{dlmf}.
+\end{readingtext}
+
 \begin{definition}[Gegenbauer measure]
 \label{def:gegenbauer-measure}\uses{def:jacobi-measure}
 \lean{Polynomial.gegenbauerWeight, Polynomial.gegenbauerMeasure}\leanok
@@ -5270,6 +5690,7 @@ Reference: \cite[Table 18.3.1]{dlmf}.
 \begin{proof}
 \leanok
 \end{proof}
+\end{readinggroup}
 
 \begin{theorem}[Gegenbauer orthogonality]
 \label{thm:gegenbauer-orthogonal}\uses{thm:gegenbauer-moments,thm:gegenbauer-sequence,thm:jacobi-pairwise}
@@ -5301,6 +5722,20 @@ Reference: \cite[Table 18.3.1]{dlmf}.
 \leanok
 \end{proof}
 
+\begin{readinggroup}{gegenbauer-coefficients}
+\begin{readingtext}
+\textbf{Gegenbauer coefficients.}
+For $f\in\mathcal A_{\mu_\lambda,C_n^{(\lambda)}}^{\mathbb R}$
+use the original polynomial normalisation (\ref{def:gegenbauer-coefficients})
+\[
+ a_n(f)=\frac{1}{h_n}\int fC_n^{(\lambda)}\,d\mu_\lambda,\qquad
+ h_n=\int (C_n^{(\lambda)})^2\,d\mu_\lambda .
+\]
+The integrand in the numerator is integrable and $0<h_n<\infty$.
+For $\lambda>-1/2$ with $\lambda\ne0$, every $L^2(\mu_\lambda)$
+function is admissible at every index (\ref{thm:gegenbauer-coefficient-characterisation}).
+\end{readingtext}
+
 \begin{definition}[Gegenbauer coefficients]
 \label{def:gegenbauer-coefficients}\uses{thm:gegenbauer-moments,thm:gegenbauer-sequence,def:integral-coefficient-input}
 \lean{Polynomial.gegenbauerCoefficient, Polynomial.IntegralCoefficientInput.ofGegenbauerL2}\leanok
@@ -5319,6 +5754,7 @@ and finite positive $h_n$. Under $\lambda>-1/2$, $\lambda\ne0$, every $L^2(\mu_\
 \begin{proof}
 \leanok
 \end{proof}
+\end{readinggroup}
 
 Normalization means dividing $C_n^{(\lambda)}$ by $\sqrt{h_n}$; $J_\mu$ denotes its weighted $L^2$ class.
 
@@ -5347,6 +5783,17 @@ Reference: \cite[18.2(viii)]{dlmf}.
 \leanok
 \end{proof}
 
+\begin{readinggroup}{gegenbauer-zeros}
+\begin{readingtext}
+\textbf{Gegenbauer zeros.}
+For $\lambda>-1/2$ with $\lambda\ne0$, $C_n^{(\lambda)}$ is orthogonal
+to every polynomial of degree below $n$, and every real zero lies
+in $(-1,1)$ (\ref{thm:gegenbauer-root-location}).
+Consecutive members have no common zero. Between any two distinct real
+zeros of either lies a zero of the other. For $n\ge1$, two zeros of
+$C_{n+1}^{(\lambda)}$ strictly enclose all the zeros of $C_n^{(\lambda)}$ (\ref{thm:gegenbauer-interlacing}).
+\end{readingtext}
+
 \begin{theorem}[Gegenbauer root location]
 \label{thm:gegenbauer-root-location}\uses{thm:jacobi-root-location,thm:gegenbauer-orthogonal}
 \lean{Polynomial.integral_mul_gegenbauer_eq_zero_of_degree_lt, Polynomial.root_gegenbauer_mem_Ioo}\leanok
@@ -5372,6 +5819,7 @@ Reference: \cite[18.2(vi)]{dlmf}.
 \begin{proof}
 \leanok
 \end{proof}
+\end{readinggroup}
 
 \begin{supporting}[Measure bridges, norm transfer and normalization]
 
@@ -5569,7 +6017,6 @@ Reference: \cite[18.9.15]{dlmf}.
 Let $R$ be a commutative $\Q$-algebra and let $n\in\N$. The Legendre polynomials satisfy
 \[(1-X^2)P_n''-2XP_n'+n(n+1)P_n=0\]
 
-
 Reference: \cite[Table 18.8.1]{dlmf}.
 \end{theorem}
 \begin{proof}
@@ -5598,6 +6045,15 @@ Reference: \cite[Table 18.3.1]{dlmf}.
 \leanok
 \end{proof}
 
+\begin{readinggroup}{legendre-zeros}
+\begin{readingtext}
+\textbf{Legendre zeros.}
+Every real zero of the Legendre polynomial $P_n$ lies in $(-1,1)$ (\ref{thm:legendre-root-location}).
+Consecutive members have no common zero, and between any two distinct
+zeros of either lies a zero of the other. For $n\ge1$, two zeros of
+$P_{n+1}$ strictly enclose all the zeros of $P_n$ (\ref{thm:legendre-interlacing}).
+\end{readingtext}
+
 \begin{theorem}[Legendre root location]
 \label{thm:legendre-root-location}\uses{thm:legendre-low-degree}
 \lean{Polynomial.root_legendre_mem_Ioo}\leanok
@@ -5619,6 +6075,7 @@ Reference: \cite[18.2(vi)]{dlmf}.
 \begin{proof}
 \leanok
 \end{proof}
+\end{readinggroup}
 
 \begin{definition}[Legendre coefficients]
 \label{def:legendre-coefficients}\uses{def:legendre-measure,def:legendre,def:integral-coefficient-input}
@@ -5641,8 +6098,7 @@ Reference: \cite[18.2(viii)]{dlmf}.
 \leanok
 \end{proof}
 
-\begin{supporting}[Coefficient maps, shifted polynomials and Legendre structure]
-
+\begin{supporting}[Shifted, differentiated and hypergeometric forms]
 \begin{theorem}[Legendre polynomials under coefficient maps]
 \label{thm:legendre-maps}\uses{def:legendre}
 \lean{Polynomial.map_legendre, Polynomial.map_legendre_rat}\leanok
@@ -5710,6 +6166,9 @@ Reference: \cite[18.7.10]{dlmf}, with the reflected orientation $x\mapsto1-x$.
 \mathlibok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Orthogonality and positivity]
 \begin{theorem}[Finite Legendre moments]
 \label{thm:legendre-moments}\uses{def:legendre-measure,def:polynomial-moments}
 \lean{Polynomial.hasFiniteMoments_legendreMeasure}\leanok
@@ -5756,6 +6215,9 @@ The measure $\mu_L$ is finite and $\int p^2\,d\mu_L>0$ for every nonzero real po
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Recurrence, kernel and zeros]
 \begin{theorem}[Legendre recurrence coefficients]
 \label{thm:legendre-recurrence-coefficients}\uses{thm:legendre-norm,thm:legendre-positive,def:general-recurrence-coefficients,thm:general-squared-norm}
 \lean{Polynomial.squaredNorm_legendreSequence, Polynomial.recurrenceA_legendreSequence, Polynomial.recurrenceB_legendreSequence, Polynomial.recurrenceC_legendreSequence}\leanok
@@ -5791,6 +6253,9 @@ Reference: \cite[18.2(vi)]{dlmf}.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Normalised expansion details]
 \begin{definition}[Normalised Legendre classes]
 \label{def:legendre-normalised}\uses{def:general-polynomial-L2,thm:legendre-moments,def:legendre}
 \lean{Polynomial.normalizedLegendre}\leanok
@@ -6392,8 +6857,7 @@ Reference: \cite[18.9.15]{dlmf}, iterated.
 \leanok
 \end{proof}
 
-\begin{supporting}[Projection constructions, kernel estimates and growth proofs]
-
+\begin{supporting}[Scalar normalisations]
 \begin{theorem}[Scalar normalization and kernel-vector formulas]
 \label{thm:scalar-normalization-characterisation}\uses{def:scalar-orthogonal-coefficients}
 \lean{Polynomial.Sequence.normalizedToL2Scalar_eq, Polynomial.Sequence.kernelVectorScalar_apply}\leanok
@@ -6443,6 +6907,9 @@ viewed in $\C$.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Projection and competitors]
 \begin{definition}[Complex Chebyshev truncation in a weighted space]
 \label{def:complex-chebyshev-competitor}\uses{def:scalar-orthogonal-coefficients,def:complex-coefficients}
 \lean{Polynomial.complexChebyshevToL2}\leanok
@@ -6520,6 +6987,9 @@ $x\in[-1,1]$,
 
 \rvnote{thm:analytic-kernel-error}{A growth estimate on the kernel is still needed to infer uniform convergence.}
 
+\end{supporting}
+
+\begin{supporting}[Endpoint and kernel growth]
 \begin{theorem}[Elementary Gamma and rising-factorial growth bounds]
 \label{thm:gamma-polynomial-growth}\uses{thm:gamma-function}
 \lean{Real.Gamma_add_nat_eq_ascPochhammer_mul, Real.Gamma_nat_add_le_factorial_mul_pow, Real.factorial_le_Gamma_nat_add, Real.ascPochhammer_div_factorial_le_polynomial}\leanok
@@ -6583,6 +7053,9 @@ uniformly for $x\in[-1,1]$.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Reproduction and differentiation]
 \begin{theorem}[Scalar orthogonality and kernel reproduction]
 \label{thm:scalar-orthogonal-projection}\uses{thm:kernel-evaluation-bound,thm:scalar-normalization-characterisation,thm:gegenbauer-sequence,thm:gegenbauer-moments}
 \lean{inner_ofReal_compLp, norm_ofReal_compLp, Polynomial.inner_polynomialToL2Scalar_left, Polynomial.Sequence.IsOrthogonal.orthonormal_normalizedToL2Scalar, Polynomial.Sequence.polynomialToL2Scalar_mem_span, Polynomial.Sequence.inner_normalizedToL2Scalar_smul, Polynomial.Sequence.inner_kernelVectorScalar, Polynomial.Sequence.IsOrthogonal.norm_kernelVectorScalar, Polynomial.Sequence.IsOrthogonal.inner_kernelVectorScalar_polynomialToL2Scalar, Polynomial.integralCoefficientScalar_jacobiSequence, Polynomial.integralCoefficientScalar_gegenbauerSequence}\leanok
@@ -6650,6 +7123,22 @@ Gaussian quadrature combines orthogonality with interpolation. The spectral desc
 
 Integrating the cardinal polynomials gives an interpolatory rule. Choosing the zeros of an orthogonal polynomial as nodes raises its exactness from degree below $n$ to degree below $2n$.
 
+\begin{readinggroup}{quadrature-weights}
+\begin{readingtext}
+\textbf{Interpolatory and Gaussian weights.}
+Let $\mu$ be a measure on $\mathbb R$ and let $v$ be a family of real
+nodes with finite index set $s$. For an index $i$, assume
+$v_i\ne v_j$ whenever $j\in s\setminus\{i\}$. Form (\ref{def:quadrature-input})
+\[
+ \ell_i(X)=\prod_{j\in s\setminus\{i\}}\frac{X-v_j}{v_i-v_j}.
+\]
+If this individual polynomial is integrable, its weight is
+$w_i=\int\ell_i\,d\mu$ (\ref{def:quadrature-weights}).
+For Gaussian weights take the distinct real roots of $P_n$ as $s$
+and use $v_x=x$, without ordering the roots. The same product also
+defines a weight off the root set whenever it is integrable.
+\end{readingtext}
+
 \begin{definition}[Classical quadrature inputs]
 \label{def:quadrature-input}\uses{def:lagrange-basis}
 \lean{Lagrange.QuadratureInput}\leanok
@@ -6674,6 +7163,7 @@ node map has no vanishing denominator at any real point.
 
 Reference: \cite[3.5(iv)--(v)]{dlmf}.
 \end{definition}
+\end{readinggroup}
 
 \begin{theorem}[Interpolatory quadrature exactness]
 \label{thm:interpolatory-quadrature}\uses{def:quadrature-weights,thm:lagrange-interpolation,thm:quadrature-input}
@@ -6689,6 +7179,30 @@ Reference: \cite[3.5(iv)]{dlmf}.
 \begin{proof}
 \leanok
 \end{proof}
+
+\begin{readinggroup}{gaussian-quadrature}
+\begin{readingtext}
+\textbf{Gaussian quadrature.}
+Let $\mu$ be a measure on $\mathbb R$ with finite polynomial moments and
+positive definite polynomial pairing, and let $P$ be an orthogonal polynomial
+sequence for $\mu$. For $n\in\mathbb N$, the polynomial $P_n$ has $n$ distinct
+real roots. Write $s_n$ for their set and $w_x$ for the Gaussian weight
+at $x\in s_n$. The support of $\mu$ may be unbounded or disconnected.
+
+\textbf{Exactness.} For every polynomial $p$ of degree less than $2n$,
+including the zero polynomial (Theorem~\ref{thm:general-gauss-exact}),
+\[
+ \int p\,d\mu=\sum_{x\in s_n}w_xp(x).
+\]
+
+\textbf{Weights.} Each weight is positive. In terms of the Lagrange basis
+polynomial $\ell_x$ at $x\in s_n$ (Theorem~\ref{thm:general-gauss-positive}),
+\[
+ w_x=\int\ell_x^2\,d\mu>0.
+\]
+For $n\ge1$, the weights sum to the total mass
+$\sum_{x\in s_n}w_x=\mu(\mathbb R)$ (Theorem~\ref{thm:general-gauss-mass}).
+\end{readingtext}
 
 \begin{theorem}[General Gaussian quadrature exactness]
 \label{thm:general-gauss-exact}\uses{thm:interpolatory-quadrature,thm:general-real-zeros}
@@ -6733,6 +7247,8 @@ Reference: \cite[3.5(v)]{dlmf}.
 \begin{proof}
 \leanok
 \end{proof}
+
+\end{readinggroup}
 
 \begin{supporting}[Quadrature-weight domains and formulas]
 
@@ -6884,7 +7400,6 @@ For a real polynomial sequence, a measure and a finite size $n$, the matrix doma
  (J_n)_{ij}=\frac{\int xP_j(x)P_i(x)\,d\mu(x)}{\sqrt{h_i}\sqrt{h_j}}.
 \]
 
-
 Reference: \cite[3.5(vi)]{dlmf}.
 \end{definition}
 
@@ -6906,6 +7421,19 @@ Reference: \cite[3.5(vi)]{dlmf}.
 \leanok
 \end{proof}
 
+\begin{readinggroup}{gaussian-evaluation}
+\begin{readingtext}
+\textbf{Gaussian evaluation vectors.}
+For a point $x$ the vector of length $n$ has coordinates (\ref{def:gauss-vector-input}, \ref{def:gauss-vector})
+\[
+ u_i(x)=\frac{\sqrt{w_x}\,P_i(x)}{\sqrt{h_i}},\qquad 0\le i<n .
+\]
+For each such $i$, require the normalised nodal product $\ell_x$
+to be integrable with $w_x=\int\ell_x\,d\mu\ge0$ and $P_i^2$
+to be integrable with $h_i=\int P_i^2\,d\mu>0$.
+The point may lie off the node set. At $n=0$ there are no conditions.
+\end{readingtext}
+
 \begin{definition}[Classical Gaussian evaluation-vector inputs]
 \label{def:gauss-vector-input}\uses{def:general-squared-norm,def:quadrature-weights}
 \lean{Polynomial.Sequence.GaussEigenvectorInput}\leanok
@@ -6923,6 +7451,7 @@ On the domain of Definition~\ref{def:gauss-vector-input}, define $u_i(x)=\sqrt{w
 $i<n$. The square roots have nonnegative arguments and their denominators
 are positive. Reference: \cite[3.5(vi)]{dlmf}.
 \end{definition}
+\end{readinggroup}
 
 \begin{theorem}[Golub--Welsch nodes and weights]
 \label{thm:golub-welsch}\uses{thm:normalized-jacobi-spectrum,thm:gauss-evaluation-vector,thm:hessenberg-eigenvector}
@@ -7076,6 +7605,8 @@ supported coefficients the action involves only finite sums. Bandwidth
 records which entries vanish. Analytic extensions to convergent series or
 $\ell^2$ require the additional hypotheses stated later.
 
+\section{Finite actions and coordinate bases}\label{sec:operators-finite-actions-and-coordinate-bases}
+
 \begin{supporting}[Reference details: Polynomial maps and basis matrices]
 \begin{definition}[Polynomial maps and basis matrices]
 \label{def:polynomial-linear-maps}
@@ -7088,7 +7619,6 @@ This construction allows infinite index sets.
 Reference: \cite[\S2]{olver-townsend}.
 \end{definition}
 \end{supporting}
-
 
 \begin{definition}[Operators between polynomial bases]
 \label{def:operators}\uses{def:polynomial-linear-maps}
@@ -7114,7 +7644,6 @@ has bandwidths $(\ell',u')$.
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Exact finite coefficient action]
 \label{thm:operator-coefficients}\uses{def:operators}
@@ -7155,7 +7684,7 @@ Matrix entries depend on the choice and normalisation of each basis.
 The following definitions fix the Chebyshev, Jacobi and Gegenbauer coordinates
 used below.
 
-\begin{supporting}[Reference details: Chebyshev polynomial coordinate basis and related results]
+\begin{supporting}[Coordinate bases and multiplication]
 \begin{definition}[Chebyshev polynomial coordinate basis]
 \label{def:chebyshev-polynomial-basis}
 \lean{Polynomial.chebyshevBasis}\leanok
@@ -7219,6 +7748,7 @@ Reference: \cite[18.2(iv)]{dlmf}.
 \end{proof}
 \end{supporting}
 
+\section{Polynomial functional calculus}\label{sec:operators-polynomial-functional-calculus}
 
 \begin{theorem}[Multiplication as polynomial functional calculus]
 \label{thm:polynomial-functional-calculus}\uses{thm:operator-coefficients}
@@ -7230,7 +7760,6 @@ $M[p]=p(J_b)$, and reconstruct $p\,b^{-1}(v)$ for every finitely supported
 coefficient vector $v$. Here $p(J)$ is the evaluation of $p$ at $J$ in the
 algebra of linear endomorphisms.
 
-
 Reference: \cite[Sections 2--3]{olver-townsend}.
 \end{theorem}
 \begin{proof}
@@ -7238,7 +7767,6 @@ Reference: \cite[Sections 2--3]{olver-townsend}.
 \end{proof}
 
 \rvnote{thm:polynomial-functional-calculus}{No finite-section matrix functional calculus is asserted.}
-
 
 \begin{theorem}[Operator Clenshaw]
 \label{thm:operator-clenshaw}\uses{thm:polynomial-functional-calculus,def:chebyshev-mathlib,thm:chebyshev-recurrence,thm:clenshaw}
@@ -7254,7 +7782,6 @@ values $1_A,J$. The result is
 In particular it computes the exact multiplication operator, or its coefficient
 map in any polynomial basis. The full constant coefficient is retained.
 
-
 References: \cite{clenshaw}; \cite[Sections 2--3]{olver-townsend}.
 \end{theorem}
 \begin{proof}
@@ -7268,7 +7795,9 @@ No commutativity of the entire endomorphism algebra is required: the proof trans
 For convergent expansions the same matrices act on infinite coefficient
 sequences, provided the reconstruction converges absolutely.
 
-\begin{supporting}[Reference details: Coefficient maps on infinite sequences and related results]
+\section{Infinite rows and reconstruction}\label{sec:operators-infinite-rows-and-reconstruction}
+
+\begin{supporting}[Infinite rows and convergence]
 \begin{definition}[Coefficient maps on infinite sequences]
 \label{def:series-coefficient-map}
 \lean{Module.Basis.SeriesCoefficientInput, Module.Basis.seriesCoefficientMap}\leanok
@@ -7291,8 +7820,6 @@ converges unconditionally to $\beta_i$.
 \leanok
 \end{proof}
 \end{supporting}
-
-
 
 \begin{theorem}[Absolutely convergent matrix reconstruction]
 \label{thm:series-matrix-reconstruction}\uses{def:series-coefficient-map,thm:regrouped-coefficient-input,def:regrouped-coefficients}
@@ -7317,7 +7844,6 @@ Each inner sum is finite.
 \end{proof}
 
 \rvnote{thm:series-matrix-reconstruction}{Weighted convergence alone does not assert convergence of a coefficient row whose output mode vanishes at $z$.}
-
 
 \begin{supporting}[Supporting results: finite rows of banded series maps]
 \begin{theorem}[Finite rows and compatibility with finite coefficients]
@@ -7349,6 +7875,8 @@ method \cite{olver-townsend}, used by ApproxFun \cite{approxfun-jl}. The
 identities with denominators cleared hold over every commutative
 $\Q$-algebra. Divided entries and bandwidths require nonvanishing denominators;
 these conditions hold in the real orthogonality ranges.
+
+\section{Jacobi multiplication}\label{sec:banded-jacobi-multiplication}
 
 \begin{theorem}[Jacobi multiplication matrix]
 \label{thm:jacobi-multiplication-matrix}\uses{def:operators,thm:jacobi-recurrence,thm:coordinate-basis-vectors}
@@ -7426,6 +7954,7 @@ Reference: \cite[18.9.17]{dlmf}, with its degree shifted by one.
 \end{proof}
 \end{supporting}
 
+\section{Gegenbauer shifts and bandwidth}\label{sec:banded-gegenbauer-shifts-and-bandwidth}
 
 \begin{theorem}[Gegenbauer multiplication matrix]
 \label{thm:gegenbauer-multiplication-matrix}\uses{def:operators,thm:coordinate-basis-vectors}
@@ -7504,7 +8033,7 @@ Reference: \cite[Sections 2--3]{olver-townsend}.
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Finite Gegenbauer recurrence domain and related results]
+\begin{supporting}[Finite evaluation in Gegenbauer and Jacobi bases]
 \begin{definition}[Finite Gegenbauer recurrence domain]
 \label{def:gegenbauer-clenshaw-input}
 \lean{Polynomial.GegenbauerClenshawInput}\leanok
@@ -7620,12 +8149,13 @@ References: \cite{clenshaw}; \cite[18.9.1--2]{dlmf}.
 \end{proof}
 \end{supporting}
 
-
 Chebyshev expansions enter the ultraspherical bases through $C^{(1)}=U$.
 Conversion $T\to C^{(1)}$ has bandwidth $(0,2)$, and the $k$th derivative maps
 $T$ to $C^{(k)}$ with a single nonzero diagonal $k$ places above the main one.
 Multiplication in the $T$ basis has a Toeplitz-plus-Hankel form. The entry
 formula below includes the adjustments required by the full constant term.
+
+\section{Chebyshev input and differentiation}\label{sec:banded-chebyshev-input-and-differentiation}
 
 \begin{theorem}[Entry into the ultraspherical bases]
 \label{thm:chebyshev-gegenbauer-entry}\uses{thm:gegenbauer-recurrence,def:chebyshev-mathlib}
@@ -7660,7 +8190,6 @@ Reference: \cite[18.5.11\_1 and 18.5.11\_3]{dlmf}.
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Chebyshev-to-ultraspherical conversion matrix]
 \label{thm:chebyshev-ultraspherical-conversion-matrix}\uses{thm:chebyshev-gegenbauer-entry,def:operators,thm:chebyshev-recurrence,thm:coordinate-basis-vectors}
@@ -7718,6 +8247,8 @@ References: \cite[Section 2.2, equation (2.7)]{olver-townsend}; \cite[18.18.21]{
 \leanok
 \end{proof}
 
+\section{A common target basis}\label{sec:banded-a-common-target-basis}
+
 \begin{definition}[Integer ultraspherical basis ladder]
 \label{def:ultraspherical-ladder}\uses{def:chebyshev-polynomial-basis,def:gegenbauer-polynomial-basis}
 \lean{Polynomial.ultrasphericalBasis}\leanok
@@ -7738,7 +8269,6 @@ $B_{k+1}$ is $C_j^{(k+1)}$.
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Common-target ultraspherical conversion and differentiation]
 \label{thm:ultraspherical-ladder}\uses{thm:chebyshev-ultraspherical-conversion-matrix,thm:chebyshev-ultraspherical-derivative-matrix,thm:gegenbauer-conversion-matrix,thm:conversion-composition-support,thm:ultraspherical-ladder-vectors}
@@ -7773,7 +8303,6 @@ so this additional row convergence is automatic.
 
 Banded classical operators: see Theorems~\ref{thm:operator-coefficients}, \ref{thm:jacobi-multiplication-matrix}, \ref{thm:classical-derivative-matrices}, \ref{thm:jacobi-conversion-matrices}, \ref{thm:gegenbauer-multiplication-matrix} and~\ref{thm:gegenbauer-conversion-matrix}.
 
-
 A differential equation combines these maps. Each differentiated term first
 lands in its own basis; conversion brings the terms to a common target so
 that their coefficient matrices can be added.
@@ -7790,6 +8319,8 @@ conditions add a few dense rows. This chapter proves the exact algebra of that
 assembly and the truncation errors for analytic data. Solver convergence is
 separate: Chapter~\ref{chap:solvers} treats first-order problems with polynomial
 coefficients, assuming invertibility of the infinite preconditioned operator.
+
+\section{Polynomial assembly and boundary rows}\label{sec:odes-polynomial-assembly-and-boundary-rows}
 
 \begin{definition}[Polynomial differential operator]
 \label{def:polynomial-differential-operator}\uses{def:polynomial-linear-maps}
@@ -7904,7 +8435,13 @@ Higher derivatives of Chebyshev series land in $C^{(k)}$ with geometric errors,
 and truncating a represented solution leaves geometrically small residual and
 boundary defects.
 
-\begin{supporting}[Reference details: Classical derivatives of normally convergent polynomial series and related results]
+For the distinction between a derivative at one point and a derivative
+chain on an open set, see Definitions~\ref{def:open-domain-pointwise-derivative}
+and~\ref{def:open-domain-derivative-jet}.
+
+\section{Differential action on functions}\label{sec:odes-differential-action-on-functions}
+
+\begin{supporting}[Classical derivatives of normally convergent polynomial series]
 \begin{theorem}[Classical derivatives of normally convergent polynomial series]
 \label{thm:normal-series-classical-domain}\uses{thm:open-domain-analytic-derivatives}
 \lean{Polynomial.analyticOnOpen_of_hasSum_polynomial, Polynomial.exists_iteratedDerivInput_of_polynomialSeries}\leanok
@@ -7915,6 +8452,8 @@ represented by this series is analytic. For every $m\ge0$, the sum belongs to $\
 \begin{proof}
 \leanok
 \end{proof}
+
+\end{supporting}
 
 \begin{definition}[Differential action on complex functions]
 \label{def:function-differential-operator}\uses{def:open-domain-derivative-jet}
@@ -7927,6 +8466,7 @@ only exist at $z$; no value is assigned at points without the required jet.
 Reference: \cite[Section 3]{olver-townsend}.
 \end{definition}
 
+\begin{supporting}[Classical differential-action characterisation]
 \begin{theorem}[Classical differential-action characterisation]
 \label{thm:function-differential-operator}\uses{def:function-differential-operator,thm:open-domain-derivative-jet,thm:open-domain-analytic-derivatives,thm:normal-series-higher-derivatives,thm:polynomial-differential-operator}
 \lean{Polynomial.differentialOperatorOnFunctions_ofIterated, Polynomial.iteratedDerivInputOnOpen, Polynomial.iteratedDerivInputOnOpen_val, Polynomial.differentialOperatorOnFunctions_eval}\leanok
@@ -7938,8 +8478,6 @@ $\mathcal Lp(z)=(Lp)(z)$, where $L$ is polynomial differential assembly.
 \leanok
 \end{proof}
 \end{supporting}
-
-
 
 \begin{theorem}[Consistency of analytic and coefficient differential operators]
 \label{thm:series-differential-operator}\uses{thm:series-matrix-reconstruction,thm:function-differential-operator}
@@ -7962,7 +8500,9 @@ This includes bases over a ring $R$ evaluated through $\sigma:R\to\mathbb C$.
 No ODE solvability assertion is made.
 }
 
-\begin{supporting}[Reference details: Higher Chebyshev derivatives in ultraspherical bases and related results]
+\section{Series and residual estimates}\label{sec:odes-series-and-residual-estimates}
+
+\begin{supporting}[Differentiated series estimates]
 \begin{theorem}[Higher Chebyshev derivatives in ultraspherical bases]
 \label{thm:chebyshev-series-higher-derivatives}\uses{thm:normal-series-higher-derivatives,thm:chebyshev-gegenbauer-entry,def:chebyshev-series-derivative-input,thm:open-domain-derivative-value}
 \lean{Polynomial.Chebyshev.norm_chebyshev_term_le_geometric, Polynomial.Chebyshev.hasSum_iterated_derivative_complexChebyshevSeries, Polynomial.Chebyshev.hasSum_gegenbauer_iterated_derivative_series}\leanok
@@ -8009,7 +8549,6 @@ including for the order-zero multiplication operator.
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Analytic ultraspherical residual assembly]
 \label{thm:analytic-ultraspherical-residual}\uses{thm:series-differential-operator,thm:ultraspherical-series-row-input}
@@ -8110,7 +8649,7 @@ uniquely solvable, and convergence of the preconditioned coefficients in $\ell^2
 implies uniform convergence of the reconstructed function, including the
 endpoints. For $p=0$ we prove invertibility.
 
-\begin{supporting}[Reference details: Inversion on invertible indices and related results]
+\begin{supporting}[Invertible cutoffs and limits]
 \begin{definition}[Inversion on invertible indices]
 \label{def:invertible-index}
 \lean{Ring.InvertibleIndex, Ring.inverseAt}\leanok
@@ -8150,7 +8689,6 @@ In a complete normed ring, if $A_i\to U$ along $\mathcal F$ and $U$ is a unit, t
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Stable finite sections of an invertible compact perturbation]
 \label{thm:compact-finite-section-convergence}\uses{thm:compact-projection-approximation,thm:invertible-index-filter}
@@ -8203,7 +8741,7 @@ Reference: \cite[Section 4.2]{olver-townsend}.
 This is a first-order specialization; higher-order solver convergence is not asserted here.
 }
 
-\begin{supporting}[Reference details: Invertibility of the bordered derivative and related results]
+\begin{supporting}[A boundary example with proved invertibility]
 \begin{theorem}[Invertibility of the bordered derivative]
 \label{thm:first-order-derivative-invertibility}\uses{thm:first-order-compact-preconditioner}
 \lean{Polynomial.Chebyshev.firstOrderBoundaryCorrection_sq, Polynomial.Chebyshev.isUnit_firstOrderDerivative}\leanok
@@ -8222,7 +8760,6 @@ define $v=(I+K_B)^{-1}(c,f_0,f_1,\ldots)$, using the inverse of the
 invertible bordered derivative. The reconstructed solution has coefficients $Rv$.
 \end{definition}
 \end{supporting}
-
 
 \begin{theorem}[A boundary problem with proved invertibility]
 \label{thm:first-order-derivative-solve}\uses{thm:first-order-reconstruction,thm:chebyshev-series-differentiation,def:first-order-derivative-solution,thm:compact-finite-section-convergence}
@@ -8318,7 +8855,6 @@ facts give a compact remainder after right preconditioning. Boundary rows must
 be bounded in the chosen coefficient norm; invertibility of the infinite
 bordered operator remains an assumption.
 
-\begin{supporting}[Weighted spaces and coefficient operators]
 \begin{definition}[Degree-weighted coefficient space]
 \label{def:degree-weighted-l2}
 \lean{lp.degreeWeightedL2Submodule, lp.DegreeWeightedL2, lp.degreeWeightedL2Equiv, lp.degreeWeightedL2Isometry}\leanok
@@ -8328,6 +8864,7 @@ $\|v\|_s=\|((n+1)^s v_n)_n\|_{\ell^2}$.
 Write $U_sv=((n+1)^sv_n)_n$.
 \end{definition}
 
+\begin{supporting}[Weighted coefficient space and coordinates]
 \begin{theorem}[Weighted coefficient-space structure]
 \label{thm:degree-weighted-l2}\uses{def:degree-weighted-l2}
 \lean{lp.norm_degreeWeightedL2, lp.completeSpace_degreeWeightedL2}\leanok
@@ -8359,6 +8896,9 @@ is compact on $W_s$. Moreover $(L^Nv)_n=v_{n+N}$ and $R^NL^N=I-P_N$.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Conversion and polynomial agreement]
 \begin{definition}[Positive-level coefficient operators]
 \label{def:positive-ultraspherical-operators}\uses{thm:lp-compact-diagonal}
 \lean{Polynomial.Chebyshev.positiveConversionDiagonal, Polynomial.Chebyshev.positiveConversionScaling, Polynomial.Chebyshev.boundedPositiveConversion, Polynomial.Chebyshev.positiveMulXUp, Polynomial.Chebyshev.positiveMulXDown, Polynomial.Chebyshev.boundedPositiveMulX, Polynomial.Chebyshev.boundedPositivePolynomialMultiplier}\leanok
@@ -8424,6 +8964,8 @@ Every conversion $S_{j\to N}$ with $1\le j<N$ is compact on $W_s$.
 \leanok
 \end{proof}
 
+\end{supporting}
+
 \begin{definition}[Higher-order right preconditioning]
 \label{def:weighted-ultraspherical-preconditioner}\uses{def:degree-weighted-operators}
 \lean{Polynomial.Chebyshev.weightedFirstOrderPreconditioner, Polynomial.Chebyshev.ultrasphericalDerivativeScale, Polynomial.Chebyshev.weightedUltrasphericalPreconditioner, Polynomial.Chebyshev.weightedPreconditionedDerivative}\leanok
@@ -8433,6 +8975,7 @@ For $j\ge0$, define the preconditioned order-$(j+1)$ derivative by
 $E_{N,j+1}=(c_j/c_k)L^{j+1}$.
 \end{definition}
 
+\begin{supporting}[Preconditioned polynomial derivatives]
 \begin{theorem}[Preconditioned polynomial derivatives]
 \label{thm:weighted-ultraspherical-preconditioner}\uses{def:weighted-ultraspherical-preconditioner,thm:chebyshev-ultraspherical-derivative-matrix,thm:degree-weighted-operators,thm:ultraspherical-ladder-vectors,def:weighted-polynomial-coordinates}
 \lean{Polynomial.Chebyshev.ultrasphericalDerivativeScale_ne_zero, Polynomial.Chebyshev.isCompactOperator_weightedUltrasphericalPreconditioner, Polynomial.Chebyshev.weightedPreconditionedDerivative_top, Polynomial.ultraspherical_derivative_coordinate, Polynomial.Chebyshev.weightedPreconditionedDerivative_coefficient}\leanok
@@ -8449,6 +8992,8 @@ finitely many modes below degree $N$. These modes are annihilated by the
 highest derivative; the chosen normalization also makes every positive
 lower derivative a scalar multiple of a shift.
 
+\end{supporting}
+
 \begin{definition}[Bounded boundary rows]
 \label{def:weighted-boundary-rows}\uses{def:degree-weighted-operators}
 \lean{lp.degreeWeightedBoundaryCorrection, lp.degreeWeightedBorderedRemainder}\leanok
@@ -8457,6 +9002,7 @@ $K_{N,B,A}=P_N(B-I)+R^N A$. The first $N$ coordinates of $Bv$ specify
 the boundary data; coordinates of $Bv$ with index at least $N$ are unused.
 \end{definition}
 
+\begin{supporting}[Bordering a compact interior remainder]
 \begin{theorem}[Bordering a compact interior remainder]
 \label{thm:weighted-boundary-rows}\uses{def:weighted-boundary-rows,thm:degree-weighted-operators}
 \lean{lp.isCompactOperator_degreeWeightedBoundaryCorrection, lp.isCompactOperator_degreeWeightedBorderedRemainder, lp.degreeWeightedBorderedRemainder_rows}\leanok
@@ -8496,7 +9042,7 @@ Reference: \cite[Section 4.1]{olver-townsend}.
 \leanok
 \end{proof}
 
-\begin{supporting}[Finite-section estimates and reconstruction]
+\begin{supporting}[Weighted errors and reconstruction]
 \begin{theorem}[Finite systems in weighted coefficient space]
 \label{thm:weighted-finite-systems}\uses{thm:degree-weighted-operators,thm:compact-finite-section-convergence}
 \lean{lp.degreeWeightedProjection_idempotent, lp.degreeWeightedProjection_eq_self_iff, lp.degreeWeightedProjection_eq_iff, lp.eventually_existsUnique_degreeWeighted_system, lp.eventually_degreeWeighted_system_error_le, lp.tendsto_degreeWeighted_system_solution, lp.degreeWeighted_system_filter_neBot}\leanok
@@ -8533,14 +9079,14 @@ $\mathcal F_N(v_m)\to\mathcal F_N(v)$ uniformly on $[-1,1]$.
 \leanok
 \end{proof}
 
+\end{supporting}
+
 \begin{definition}[Higher-order finite solves]
 \label{def:higher-order-ultraspherical-solves}\uses{thm:compact-finite-section-convergence,def:higher-order-ultraspherical-system}
 \lean{Polynomial.Chebyshev.weightedUltrasphericalFiniteSection, Polynomial.Chebyshev.weightedUltrasphericalFiniteSolution}\leanok
 For the preceding polynomial differential system, let $T_n=I+P_nK$.
 At a cutoff $n$ for which $T_n$ is invertible, define $v_n=T_n^{-1}P_nf$.
 \end{definition}
-
-\end{supporting}
 
 \begin{theorem}[Higher-order ultraspherical finite-section convergence]
 \label{thm:higher-order-ultraspherical-convergence}\uses{def:higher-order-ultraspherical-solves,thm:weighted-finite-systems,thm:weighted-ultraspherical-reconstruction,thm:higher-order-ultraspherical-compact}
@@ -8757,9 +9303,7 @@ to $\R$ by inclusion. The measure need not be finite.
 Reference: \cite[Section 3]{pgso}.
 \end{definition}
 
-
-
-\begin{supporting}[Reference details: Semiclassical density characterisation and related results]
+\begin{supporting}[Weight and measure]
 \begin{theorem}[Semiclassical density characterisation]
 \label{thm:semiclassical-jacobi-weight-characterisation}
 \uses{def:semiclassical-jacobi-measure}
@@ -8769,8 +9313,6 @@ At every $x\in(0,1)$, $w(x)=x^\alpha(1-x)^\beta(t-x)^\gamma$, with all three pow
 \begin{proof}
 \leanok
 \end{proof}
-
-
 
 \begin{theorem}[Semiclassical integral characterisation]
 \label{thm:semiclassical-jacobi-measure-characterisation}
@@ -8795,6 +9337,16 @@ Reference: \cite[Section 3]{pgso}.
 \end{proof}
 \end{supporting}
 
+\begin{readinggroup}{semiclassical-orthonormal}
+\begin{readingtext}
+\textbf{Semiclassical Jacobi coordinates.}
+For $t>1$, $\alpha,\beta>-1$ and $\gamma\in\mathbb R$, take
+$d\mu=x^\alpha(1-x)^\beta(t-x)^\gamma\,dx$ on $(0,1)$.
+Choose a degree-indexed orthonormal sequence $(Q_n)$ for this measure
+with positive leading coefficients (\ref{def:semiclassical-jacobi-sequence}).
+Thus distinct members are orthogonal and $\int Q_n^2\,d\mu=1$ for
+every $n$ (\ref{thm:semiclassical-jacobi-orthonormality}).
+\end{readingtext}
 
 \begin{definition}[Positive orthonormal semiclassical Jacobi coordinates]
 \label{def:semiclassical-jacobi-sequence}\uses{thm:semiclassical-jacobi-measure,thm:even-positive-sequences}
@@ -8819,8 +9371,9 @@ Reference: \cite[Section 3]{pgso}.
 \begin{proof}
 \leanok
 \end{proof}
+\end{readinggroup}
 
-\begin{supporting}[Reference details: Semiclassical Jacobi polynomial basis and related results]
+\begin{supporting}[Basis and pairing details]
 \begin{definition}[Semiclassical Jacobi polynomial basis]
 \label{def:semiclassical-jacobi-basis}\uses{thm:semiclassical-jacobi-orthonormality}
 \lean{Polynomial.semiclassicalJacobiBasis}\leanok
@@ -8844,7 +9397,6 @@ Reference: \cite[Section 3]{pgso}.
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Semiclassical Jacobi parameter raising]
 \label{thm:semiclassical-jacobi-shifts}\uses{def:semiclassical-jacobi-measure}
@@ -8891,7 +9443,6 @@ These polynomials form a Pearson pair.
 \end{proof}
 
 \rvnote{thm:semiclassical-jacobi-pearson}{This is a Pearson pair; no claim of minimal semiclassical class is made.}
-
 
 \begin{theorem}[Sparse semiclassical differentiation]
 \label{thm:semiclassical-differentiation}\uses{thm:semiclassical-jacobi-pearson,thm:semiclassical-jacobi-sequence-basic,thm:operator-coefficients}
@@ -8947,7 +9498,6 @@ Reference: \cite[Section 3.4]{pgso}.
 \leanok
 \end{proof}
 \end{supporting}
-
 
 One-dimensional families also give separated bases in several variables.
 The next chapter treats product domains, triangles and disks. On the annulus,
@@ -9052,7 +9602,6 @@ Reference: \cite[Sections 3.1, 3.2 and 3.5]{pgso}.
 \leanok
 \end{proof}
 
-
 \chapter{Classical orthogonal polynomials in several variables}\label{chap:multivariate}
 \rvsummary{Classical orthogonal polynomials on squares, triangles and disks, built by separation of variables.}
 
@@ -9076,7 +9625,7 @@ The polynomial integral is positive definite when every polynomial square
 is integrable and every nonzero polynomial has strictly positive squared integral.
 \end{definition}
 
-\begin{supporting}[Reference details: Characterisation of positive multivariate polynomial integrals and related results]
+\begin{supporting}[Moment and pairing conditions]
 \begin{theorem}[Characterisation of positive multivariate polynomial integrals]
 \label{thm:multivariate-positive-characterisation}\uses{def:multivariate-positive}
 \lean{MvPolynomial.HasPositiveDefiniteIntegral.hasFiniteMoments,MvPolynomial.HasPositiveDefiniteIntegral.integral_sq_pos}\leanok
@@ -9124,7 +9673,6 @@ and positive-definite polynomial integral. Equip the polynomial space with the i
 \end{definition}
 \end{supporting}
 
-
 \begin{supporting}[Supporting results: total-degree spaces]
 \begin{definition}[Finite total-degree spaces]
 \label{def:mathlib-total-degree}
@@ -9164,7 +9712,6 @@ Finite polynomial moments are preserved under finite products. Orthogonal coordi
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Coordinate multiplication on tensor bases]
 \label{thm:tensor-product-operators}\uses{thm:orthogonal-moments,thm:tensor-product-bases,thm:general-tridiagonal}
@@ -9280,7 +9827,7 @@ Reference: \cite[Section 2.4]{dunkl-xu}.
 This measure has finite polynomial moments and a strictly positive polynomial pairing, supplying the hypotheses of the general Gram/Cholesky construction.
 }
 
-\begin{supporting}[Reference details: Classical Proriol multiplication entry and related results]
+\begin{supporting}[Multiplication and parameter shifts]
 \begin{definition}[Classical Proriol multiplication entry]
 \label{def:proriol-multiplication-entry}\uses{def:multivariate-integrable-pair,def:proriol-triangle,thm:proriol-triangle-measure}
 \lean{MvPolynomial.ProriolMultiplicationInput, MvPolynomial.proriolMultiplicationEntry}\leanok
@@ -9307,7 +9854,6 @@ indices and either coordinate.
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Sparse Proriol coordinate multiplication]
 \label{thm:proriol-triangle-multiplication}\uses{thm:proriol-multiplication-entry,thm:proriol-triangle-bases,thm:general-tridiagonal}
@@ -9338,7 +9884,6 @@ This holds for every polynomial integral and Gram pairing; $\deg u\le a+b+c$.
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[Sparse outer-parameter modification on the triangle]
 \label{thm:proriol-alpha-conversion}\uses{thm:proriol-triangle-bases}
 \lean{MvPolynomial.integral_proriolMeasure_alpha_add_nat, MvPolynomial.integralInner_proriolMeasure_alpha_add_nat, MvPolynomial.proriol_alpha_connection_eq_zero}\leanok
@@ -9367,9 +9912,6 @@ The statement concerns actual coordinates in every complete finite degree space.
 \end{proof}
 
 \begin{supporting}[Supporting results: affine Jacobi measures and the triangle measure]
-
-
-
 
 \begin{definition}[Classical affine Jacobi density]
 \label{def:unit-jacobi-weight}
@@ -9465,7 +10007,6 @@ The definition uses no division or square roots.
 }
 \end{supporting}
 
-
 \begin{definition}[Cartesian Dunkl--Xu polynomials]
 \label{def:dunkl-xu-polynomials}\uses{def:disk-polynomial-lift,def:jacobi}
 \lean{MvPolynomial.dunklXuDisk}\leanok
@@ -9492,7 +10033,7 @@ Reference: \cite[Section 2.3]{dunkl-xu}.
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Measurability domain of the product measure and related results]
+\begin{supporting}[Product measures and Cartesian coordinates on the disk]
 \begin{definition}[Measurability domain of the product measure]
 \label{def:product-measure-input}
 \lean{MeasureTheory.ProductMeasureInput,MeasureTheory.ProductMeasureInput.ofSFinite}\leanok
@@ -9582,7 +10123,6 @@ $\int_{\iota^{-1}(E)}(1-x^2)^l h(x)\,d\eta(x)$ as a nonnegative integral.
 \end{proof}
 \end{supporting}
 
-
 \begin{definition}[Cartesian disk measure]
 \label{def:disk-measure}\uses{def:product-measure-input,thm:jacobi-weight-basic}
 \lean{MvPolynomial.diskCoordinates, MvPolynomial.cartesianDiskMeasure, MvPolynomial.dunklXuDiskMeasure}\leanok
@@ -9595,7 +10135,7 @@ $\mu_{\beta+1/2,\beta+1/2}$ and $\mu_{\beta,\beta}$ in this construction.
 The disk orthogonality range is $\beta>-1$.
 \end{definition}
 
-\begin{supporting}[Reference details: Characterisation of the Cartesian chart and pushforward and related results]
+\begin{supporting}[The Jacobian and integration over slices]
 \begin{theorem}[Characterisation of the Cartesian chart and pushforward]
 \label{thm:disk-coordinate-characterisation}\uses{def:disk-measure,thm:integrable-input}
 \lean{MvPolynomial.continuous_diskCoordinates,MvPolynomial.diskCoordinates_sq_nonneg,MvPolynomial.cartesianDiskMeasure_integral}\leanok
@@ -9703,7 +10243,6 @@ Integrability and finiteness of moments are given by Theorem~\ref{thm:disk-integ
 }
 \end{supporting}
 
-
 \begin{theorem}[Disk orthogonality and product norms]
 \label{thm:disk-orthogonality}\uses{thm:jacobi-symmetric-measure-shift,thm:jacobi-positive,thm:cartesian-disk-bases,def:dunkl-xu-polynomials,thm:jacobi-pairwise}
 \lean{MvPolynomial.integral_mul_dunklXuDisk_eq_zero, MvPolynomial.integral_sq_dunklXuDisk, MvPolynomial.integral_sq_dunklXuDisk_pos}\leanok
@@ -9732,7 +10271,7 @@ polynomial has strictly positive squared integral for $\beta>-1$.
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Classical Dunkl--Xu polynomial norm and related results]
+\begin{supporting}[Disk norms and normalisation]
 \begin{definition}[Classical Dunkl--Xu polynomial norm]
 \label{def:dunkl-xu-norm}\uses{def:disk-measure,def:dunkl-xu-polynomials}
 \lean{MvPolynomial.dunklXuNorm}\leanok
@@ -9758,7 +10297,6 @@ Whenever $(D_{n,k}^{\beta})^2$ is $\mu_\beta$-integrable,
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[Normalized disk bases]
 \label{thm:disk-normalization}\uses{thm:disk-basis,def:dunkl-xu-norm}
 \lean{MvPolynomial.normalizedDunklXuBasis, MvPolynomial.integralInner_normalizedDunklXuBasis, MvPolynomial.normalizedDunklXuBasis_repr, MvPolynomial.normalizedDunklXuBasis_repr_eq_integralInner, MvPolynomial.normalizedDunklXuDegreeBasis}\leanok
@@ -9775,7 +10313,14 @@ The next results describe how raising the disk weight changes coordinates:
 they give the support of the conversion matrix and the values and signs of
 its coefficients.
 
-\begin{supporting}[Reference details: Disk measure raising and related results]
+For a single parameter shift, the raising coefficients are in
+Definitions~\ref{def:symmetric-domain-raise-a} and~\ref{def:symmetric-domain-raise-b} and the lowering coefficients in
+Definitions~\ref{def:symmetric-domain-lower-a} and~\ref{def:symmetric-domain-lower-b}.
+For a double shift see Definitions~\ref{def:symmetric-domain-double-a}, \ref{def:symmetric-domain-double-b} and~\ref{def:symmetric-domain-double-c}.
+The Cartesian disk coefficients are in Definitions~\ref{def:symmetric-domain-disk-a},
+\ref{def:symmetric-domain-disk-b}, \ref{def:symmetric-domain-disk-c} and~\ref{def:symmetric-domain-disk-d}.
+
+\begin{supporting}[Raising coefficients for one shift]
 \begin{theorem}[Disk measure raising]
 \label{thm:disk-measure-raising}\uses{thm:jacobi-disk-outer-shift,thm:cartesian-separated-modification,thm:disk-integrability}
 \lean{MvPolynomial.diskBoundary, MvPolynomial.integral_dunklXuDiskMeasure_add_one, MvPolynomial.integralInner_dunklXuDiskMeasure_add_one}\leanok
@@ -9831,6 +10376,9 @@ Every $\beta>-1$ lies in this domain for every natural index.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Lowering coefficients]
 \begin{definition}[Symmetric degree-plus-two lowering coefficient]
 \label{def:symmetric-domain-lower-a}
 \lean{Polynomial.JacobiSymmetricLowerInput, Polynomial.jacobiSymmetricLowerA}\leanok
@@ -9870,6 +10418,9 @@ The domain is the same as that of the degree-plus-two lowering coefficient.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Double raising coefficients A to C]
 \begin{definition}[Double symmetric raising coefficient A]
 \label{def:symmetric-domain-double-a}\uses{def:symmetric-domain-raise-a}
 \lean{Polynomial.JacobiSymmetricDoubleRaiseAInput, Polynomial.jacobiSymmetricDoubleRaiseA}\leanok
@@ -9918,6 +10469,9 @@ Every $\beta>-1$ lies in this domain for every natural index.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Disk coefficients A to D]
 \begin{definition}[Cartesian disk raising coefficient A]
 \label{def:symmetric-domain-disk-a}\uses{def:symmetric-domain-raise-a}
 \lean{MvPolynomial.DunklXuDiskRaiseAInput, MvPolynomial.dunklXuDiskRaiseA}\leanok
@@ -9983,7 +10537,6 @@ Every $\beta>-1$ lies in this domain for every natural index.
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[Four-term Dunkl--Xu parameter raising]
 \label{thm:dunkl-xu-raising}\uses{thm:jacobi-symmetric-coefficients,thm:disk-basis,thm:symmetric-domain-disk-a,thm:symmetric-domain-disk-b,thm:symmetric-domain-disk-c,thm:symmetric-domain-disk-d,thm:jacobi-symmetric-conversion}
 \lean{MvPolynomial.dunklXuDisk_raise, MvPolynomial.exists_dunklXuDisk_raise, MvPolynomial.dunklXuBasis_raise_repr_eq_zero, MvPolynomial.dunklXuBasis_raise_repr_self_pos}\leanok
@@ -10010,7 +10563,7 @@ References: \cite[Section 2.3]{dunkl-xu}; the Cartesian disk raising operator in
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Explicit disk raising coefficients and signs and related results]
+\begin{supporting}[Signs in the disk formula and the polar measure]
 \begin{theorem}[Explicit disk raising coefficients and signs]
 \label{thm:dunkl-xu-raising-coefficients}\uses{thm:symmetric-domain-disk-a,thm:jacobi-symmetric-coefficients,thm:symmetric-domain-disk-b,thm:symmetric-domain-disk-c,thm:symmetric-domain-disk-d}
 \lean{MvPolynomial.dunklXuDiskRaiseA_pos, MvPolynomial.dunklXuDiskRaiseB_nonpos, MvPolynomial.dunklXuDiskRaiseB_neg, MvPolynomial.dunklXuDiskRaiseC_pos, MvPolynomial.dunklXuDiskRaiseD_neg}\leanok
@@ -10065,14 +10618,13 @@ If $a,b>-1$, every continuous real-valued function on $\mathbb R^2$ is integrabl
 \end{proof}
 \end{supporting}
 
-
 \begin{definition}[Standard weighted disk measure]
 \label{def:zernike-measure}\uses{def:zernike-product-measure}
 \lean{MvPolynomial.zernikeMeasure}\leanok
 For real $a,b$, define $\omega_{a,b}=2^{-(a+b+2)}\omega^{\rm aux}_{a,b}$.
 \end{definition}
 
-\begin{supporting}[Formal details: Finite moments of the weighted disk measure and related results]
+\begin{supporting}[Integrability in polar coordinates]
 \begin{theorem}[Finite moments of the weighted disk measure]
 \label{thm:zernike-measure-characterisation}\uses{def:zernike-measure,thm:zernike-product-measure}
 \lean{MvPolynomial.hasFiniteMoments_zernikeMeasure}\leanok
@@ -10130,7 +10682,6 @@ The function $R_{a,b,p}$ is integrable on $(0,1)$, including admissible endpoint
 \end{proof}
 \end{supporting}
 
-
 \begin{definition}[Real Zernike polynomials]
 \label{def:zernike-real}\uses{def:unit-jacobi-measure}
 \lean{MvPolynomial.diskHarmonics, MvPolynomial.zernikeCos, MvPolynomial.zernikeSin, MvPolynomial.zernike}\leanok
@@ -10172,7 +10723,7 @@ For $a=0$, \cite[18.37.1]{dlmf} combines these real modes into a complex mode an
 divides by $P_k^{(b,m)}(1)$; these raw real polynomials do not include that
 endpoint-normalizing factor. Positive $L^2$ normalization is a separate operation.
 
-\begin{supporting}[Reference details: Classical Zernike polynomial norm and related results]
+\begin{supporting}[Zernike modes and norms]
 \begin{definition}[Classical Zernike polynomial norm]
 \label{def:zernike-norm}\uses{def:zernike-measure,def:zernike-real}
 \lean{MvPolynomial.zernikeNorm}\leanok
@@ -10197,7 +10748,6 @@ Whenever $(Z_{n,j}^{a,b})^2$ is $\omega_{a,b}$-integrable,
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Zernike families on disks]
 \label{thm:zernike-polynomials}\uses{thm:measure-conversion-cholesky,thm:zernike-real-basic,thm:mathlib-total-degree-finite,def:zernike-norm,thm:zernike-measure-characterisation,thm:unit-jacobi-measure,thm:jacobi-growth-constants}
@@ -10224,7 +10774,7 @@ Reference: \cite[18.37(i)]{dlmf}.
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Classical real-mode Zernike normalization and related results]
+\begin{supporting}[Normalisation and transfer identities]
 \begin{definition}[Classical real-mode Zernike normalization]
 \label{def:zernike-mode-normalization}\uses{def:zernike-measure,def:zernike-real}
 \lean{MvPolynomial.ZernikeModeNormInput, MvPolynomial.ZernikeModeNormalizationInput, MvPolynomial.zernikeModeNorm, MvPolynomial.normalizedZernikeMode}\leanok
@@ -10244,9 +10794,6 @@ norm; its normalized polynomial has squared integral one.
 \leanok
 \end{proof}
 \end{supporting}
-
-
-
 
 \begin{supporting}[Supporting results: parity lifts, symmetric Jacobi conversions, radial measure]
 
@@ -10362,13 +10909,13 @@ functions and Cartesian gradient classes on the annulus.
 
 \section{Geometry, measure and bases}\label{sec:annular-geometry}
 
-\begin{supporting}[Reference details: Nondegenerate annular parameter and related results]
 \begin{definition}[Nondegenerate annular parameter]
 \label{def:annulus-parameter}
 \lean{Polynomial.annulusParameter}\leanok
 For $q\in\mathbb R\setminus\{1\}$, define $t(q)=(1-q)^{-1}$.
 \end{definition}
 
+\begin{supporting}[Geometry, parameter range and weight]
 \begin{theorem}[Annular parameter identities]
 \label{thm:annulus-parameter}\uses{def:annulus-parameter}
 \lean{Polynomial.annulusParameter_ne_zero, Polynomial.annulusParameter_mul, Polynomial.one_lt_annulusParameter}\leanok
@@ -10409,7 +10956,6 @@ For $0<q<1$ and $a,b>-1$, every continuous real-valued function on $\mathbb R^2$
 \end{proof}
 \end{supporting}
 
-
 \begin{definition}[Standard weighted annular measure]
 \label{def:zernike-annulus-measure}\uses{def:zernike-annulus-product-measure}
 \lean{MvPolynomial.zernikeAnnulusMeasure}\leanok
@@ -10426,7 +10972,6 @@ For $0<q<1$ and $a,b>-1$, all polynomial moments of $\omega_{q,a,b}$ are finite.
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Annular radial reduction to the semiclassical hierarchy]
 \label{thm:zernike-annulus-radial}\uses{thm:semiclassical-jacobi-orthonormality,thm:annulus-parameter}
@@ -10452,7 +10997,7 @@ Reference: \cite[Section 4]{pgso}.
 \leanok
 \end{proof}
 
-\begin{supporting}[Formal details: Annular squared-radius integrand and related results]
+\begin{supporting}[Integration in the squared radius]
 \begin{definition}[Annular squared-radius integrand]
 \label{def:zernike-annulus-radial-input}\uses{thm:zernike-annulus-radial,thm:zernike-annulus-product-measure,def:zernike-angular-input}
 \lean{MvPolynomial.zernikeAnnulusSquaredRadiusInput}\leanok
@@ -10468,7 +11013,6 @@ The function $B_{q,a,b,p}$ is integrable on $(q,1)$, including admissible singul
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Annular measure and complete real polynomial bases]
 \label{thm:zernike-annulus-basis}\uses{def:zernike-annulus-radial-input,thm:zernike-annulus-measure-characterisation,thm:zernike-real-basic,thm:mathlib-total-degree-finite,thm:measure-conversion-cholesky}
@@ -10509,7 +11053,7 @@ and their $L^2$ classes, not only to polynomial integrands.
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Annular polynomial lift and related results]
+\begin{supporting}[Lifting radial polynomials]
 \begin{definition}[Annular polynomial lift]
 \label{def:annulus-lift}\uses{def:zernike-real,def:annulus-parameter}
 \lean{MvPolynomial.annulusLift}\leanok
@@ -10530,7 +11074,6 @@ which is the annular mode with radial index $n$ and angular harmonic $H_m$.
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \section{Sparse operators and boundary conditions}\label{sec:annular-operators}
 
@@ -10566,7 +11109,6 @@ and frequency. Column $k$ has support only in radial rows $k-1,k-2,k-3$;
 negative rows are absent. Acting on finite coefficients and then reconstructing
 the Cartesian polynomial agrees exactly with applying the Cartesian Laplacian.
 
-
 Reference: \cite[Proposition 4.5, equation (4.13)]{pgso}.
 \end{theorem}
 \begin{proof}
@@ -10583,7 +11125,7 @@ give the best approximation in energy. Completing the polynomials in that energy
 turns this into convergence of the actual coefficient solves, within each angular
 sector.
 
-\begin{supporting}[Reference details: Nondegenerate annular Dirichlet weight and related results]
+\begin{supporting}[Conversion, Laplacian and Dirichlet weight]
 \begin{definition}[Nondegenerate annular Dirichlet weight]
 \label{def:annular-dirichlet-weight}
 \lean{Polynomial.annularDirichletWeight}\leanok
@@ -10619,7 +11161,6 @@ $A_{t,\gamma}p=L_{t,\gamma}(W_tp)$, where $L_{t,\gamma}$ is the radial Laplacian
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Annular Dirichlet energy identity]
 \label{thm:annular-dirichlet-form}\uses{thm:annular-dirichlet-operator}
@@ -10660,7 +11201,7 @@ The mass pairing is strictly positive on nonzero polynomials.
 These support bounds do not assert that every permitted entry is nonzero.
 }
 
-\begin{supporting}[Reference details: Boundary-vanishing annular lift and related results]
+\begin{supporting}[Energy, matrices and boundary values]
 \begin{definition}[Boundary-vanishing annular lift]
 \label{def:annulus-dirichlet-lift}\uses{def:annulus-lift,def:polynomial-linear-maps}
 \lean{MvPolynomial.annulusBoundaryWeight, MvPolynomial.annulusDirichletLift}\leanok
@@ -10676,7 +11217,6 @@ Every lifted polynomial $B_qL_mp$ vanishes at each real point satisfying $x^2+y^
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Exact boundary-vanishing Cartesian annular operators]
 \label{thm:zernike-annulus-dirichlet}\uses{def:annulus-dirichlet-lift,thm:annular-dirichlet-operator}
@@ -10795,10 +11335,8 @@ Energy-orthogonal polynomial vectors satisfy the exact Pythagorean identity.
 \end{proof}
 \end{supporting}
 
-
 \section{Energy convergence and physical realization}\label{sec:annular-energy}
 
-\begin{supporting}[Reference details: Annular radial energy completion and related results]
 \begin{definition}[Annular radial energy completion]
 \label{def:annular-energy-completion}\uses{thm:annular-polynomial-best}
 \lean{Polynomial.SemiclassicalJacobiEnergy.PolynomialSpace, Polynomial.SemiclassicalJacobiEnergy.innerCore, Polynomial.SemiclassicalJacobiEnergy.Space, Polynomial.SemiclassicalJacobiEnergy.embed}\leanok
@@ -10809,6 +11347,7 @@ completion, with the canonical isometric polynomial embedding $\iota$. For an
 annular angular sector, set $\gamma=m$.
 \end{definition}
 
+\begin{supporting}[Energy norm, pairing and density]
 \begin{theorem}[Energy norm, pairing and density]
 \label{thm:annular-energy-completion-basic}\uses{def:annular-energy-completion}
 \lean{Polynomial.SemiclassicalJacobiEnergy.norm_sq_eq_energy, Polynomial.SemiclassicalJacobiEnergy.inner_embed, Polynomial.SemiclassicalJacobiEnergy.denseRange_embed}\leanok
@@ -10820,7 +11359,6 @@ $H_{t,\gamma}$.
 \leanok
 \end{proof}
 \end{supporting}
-
 
 The planar Sobolev identification follows after assembling the angular sectors;
 see Theorem~\ref{thm:annular-sobolev-identification}.
@@ -10860,7 +11398,7 @@ Theorem~\ref{thm:annular-dirichlet-matrices} in each
 retained sector yields the orthogonal projection onto the joint trial space, and
 these solves converge as the retained sectors and radial degrees grow together.
 
-\begin{supporting}[Reference details: Annular sector energy scale and related results]
+\begin{supporting}[Angular sum and joint convergence]
 \begin{definition}[Annular sector energy scale]
 \label{def:annulus-energy-scale}\uses{def:annulus-parameter}
 \lean{MvPolynomial.annulusEnergyScale}\leanok
@@ -10897,6 +11435,8 @@ Pairings between distinct real angular sectors vanish.
 \leanok
 \end{proof}
 
+\end{supporting}
+
 \begin{definition}[Completed angular annular energy space]
 \label{def:annular-angular-energy}\uses{def:annular-energy-completion,def:annulus-energy-scale}
 \lean{MvPolynomial.AnnularEnergy.Sector, MvPolynomial.AnnularEnergy.Space, MvPolynomial.AnnularEnergy.polynomialEmbed}\leanok
@@ -10905,6 +11445,7 @@ and nonzero sine sectors $s$. A physical polynomial $BL_{m(s)}p$ embeds into
 sector $s$ as $\sqrt{\kappa_{m(s)}}\,p$.
 \end{definition}
 
+\begin{supporting}[Pairing, orthogonality and density]
 \begin{theorem}[Pairing, orthogonality and density]
 \label{thm:annular-angular-energy-basic}\uses{def:annular-angular-energy,thm:annular-energy-convergence,thm:annulus-energy-scale,thm:annular-physical-energy,thm:hilbert-sum-galerkin}
 \lean{MvPolynomial.AnnularEnergy.inner_polynomialEmbed, MvPolynomial.AnnularEnergy.inner_polynomialEmbed_eq_zero, MvPolynomial.AnnularEnergy.trialSpace_closure_iSup}\leanok
@@ -10918,7 +11459,6 @@ $\mathcal H_q$.
 \leanok
 \end{proof}
 \end{supporting}
-
 
 The following theorem gives convergence of the assembled radial solves as
 both angular and radial resolution increase.
@@ -10945,7 +11485,6 @@ in Definition~\ref{def:annular-angular-energy}.
 
 \rvnote{thm:annular-angular-convergence}{No regularity rate or boundedness of arbitrary physical forcing as an energy load is asserted.}
 
-
 Green's identity identifies the energy with the Cartesian Dirichlet integral
 $\int\nabla U\cdot\nabla V\,dA$ of boundary-weighted lifts, sector by sector.
 A weighted derivative embeds the completed radial energy isometrically into
@@ -10953,7 +11492,7 @@ an $L^2$ space, where the derivatives of the computed solutions converge.
 Theorem~\ref{thm:annular-sobolev-identification} below identifies the completed
 planar space with physical $H^1_0$ functions.
 
-\begin{supporting}[Reference details: Polynomial boundary flux and Green identity on an annulus and related results]
+\begin{supporting}[Green identity and derivatives]
 \begin{theorem}[Polynomial boundary flux and Green identity on an annulus]
 \label{thm:annular-polynomial-green}\uses{thm:annular-physical-energy,thm:annulus-lift}
 \lean{MvPolynomial.eq_top_of_annulusLift_mem, MvPolynomial.diskLaplacian_mul, MvPolynomial.integral_diskLaplacian_diskRadialLift, MvPolynomial.integral_diskLaplacian_boundary_sq, MvPolynomial.integralInner_annulus_boundary_laplacian_symm, MvPolynomial.integralInner_annulus_gradient_eq_neg_laplacian}\leanok
@@ -11031,6 +11570,9 @@ on the annulus from each abstract energy vector. The following maps give this
 reconstruction and the load functional. Injectivity ensures that distinct
 energy vectors represent distinct function classes.
 
+\end{supporting}
+
+\begin{supporting}[Physical forcing and synthesis]
 \begin{theorem}[Physical $L^2$ realization and body forcing in a completed sector]
 \label{thm:annular-radial-L2}\uses{thm:annular-poincare,thm:multivariate-polynomial-L2,thm:annular-energy-convergence,def:annular-angular-energy,thm:annulus-energy-scale}
 \lean{MvPolynomial.AnnularEnergy.PhysicalL2, MvPolynomial.AnnularEnergy.norm_radialPolynomialL2_le, MvPolynomial.AnnularEnergy.radialL2, MvPolynomial.AnnularEnergy.radialL2_polynomialEmbed, MvPolynomial.AnnularEnergy.norm_radialL2_le, MvPolynomial.AnnularEnergy.radialBodyLoad, MvPolynomial.AnnularEnergy.radialBodyLoad_polynomialEmbed, MvPolynomial.AnnularEnergy.norm_radialBodyLoad_le, MvPolynomial.AnnularEnergy.radialPoissonLoad, MvPolynomial.AnnularEnergy.radialPoisson_solution_weak, MvPolynomial.AnnularEnergy.tendsto_radialL2_coefficients}\leanok
@@ -11116,6 +11658,9 @@ trial space.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Gradients and weak derivatives]
 \begin{theorem}[Completed Cartesian gradient in each annular sector]
 \label{thm:annular-sector-gradient}\uses{thm:annular-radial-L2,thm:mathlib-isometry-completion,thm:mathlib-hilbert-sums,thm:annular-cartesian-energy}
 \lean{MvPolynomial.AnnularEnergy.GradientL2, MvPolynomial.AnnularEnergy.polynomialGradient, MvPolynomial.AnnularEnergy.polynomialGradient_apply, MvPolynomial.AnnularEnergy.inner_polynomialGradient, MvPolynomial.AnnularEnergy.inner_radialPolynomialGradient, MvPolynomial.AnnularEnergy.inner_normalizedPolynomialGradient, MvPolynomial.AnnularEnergy.sectorGradient, MvPolynomial.AnnularEnergy.sectorGradient_polynomialEmbed}\leanok
@@ -11164,10 +11709,9 @@ as physical functions and Cartesian gradient classes.
 \end{proof}
 \end{supporting}
 
-
 \section{Weak derivatives and the physical Dirichlet problem}\label{sec:annular-sobolev}
 
-\begin{supporting}[Reference details: The open annular domain and smooth tests and related results]
+\begin{supporting}[Weak derivatives and approximation near the boundary]
 \begin{definition}[The open annular domain and smooth tests]
 \label{def:annular-smooth-tests}\uses{thm:annular-area-measure,thm:annular-radial-L2}
 \lean{MvPolynomial.AnnularEnergy.domain, MvPolynomial.AnnularEnergy.test_memLp, MvPolynomial.AnnularEnergy.physicalTestL2}\leanok
@@ -11193,7 +11737,6 @@ with a polynomial is the ordinary integral of their product.
 \begin{proof}
 \leanok
 \end{proof}
-
 
 \begin{definition}[Smooth annular cutoff trials]
 \label{def:annular-cutoff-trials}\uses{thm:smooth-boundary-factor,def:annular-smooth-tests,thm:polynomial-test-calculus}
@@ -11230,7 +11773,6 @@ cutoff trials satisfy
 \leanok
 \end{proof}
 
-
 \begin{theorem}[Annular energy vectors have zero Sobolev boundary values]
 \label{thm:annular-sobolev-inclusion}\uses{thm:annular-cutoff-convergence,thm:annular-full-gradient,thm:l2-graph-measure-congr}
 \lean{MvPolynomial.AnnularEnergy.areaGraphEquiv, MvPolynomial.AnnularEnergy.physicalTestGradient, MvPolynomial.AnnularEnergy.areaGraphEquiv_testGraph, MvPolynomial.AnnularEnergy.tendsto_cutoffTest_gradient_L2, MvPolynomial.AnnularEnergy.polynomialGraph_mem_dirichlet, MvPolynomial.AnnularEnergy.functionGradient_mem_dirichlet}\leanok
@@ -11250,7 +11792,6 @@ for every Cartesian polynomial $p$, and every completed energy vector satisfies
 \begin{proof}
 \leanok
 \end{proof}
-
 
 \begin{theorem}[Cartesian polynomial trials in the completed energy graph]
 \label{thm:annular-polynomial-graph}\uses{thm:annular-full-gradient}
@@ -11284,7 +11825,6 @@ to the image of $x\mapsto(Tx,Gx)$ on $\mathcal H_q$.
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Identification with the annular zero-boundary Sobolev space]
 \label{thm:annular-sobolev-identification}\uses{thm:annular-polynomial-density}
@@ -11347,9 +11887,7 @@ $g=(A_q(g_p,0))_f$. Then the pulled-back load is precisely
 \leanok
 \end{proof}
 
-\begin{supporting}[Supporting results: the zero-boundary Sobolev graph]
-
-
+\begin{supporting}[Approximation and measure transport]
 \begin{theorem}[Uniform polynomial approximation on compact planar sets]
 \label{thm:multivariate-uniform-approximation}
 \lean{MvPolynomial.exists_polynomial_near_on_compact}\leanok
@@ -11397,7 +11935,6 @@ $1$ when $ar>2$.
 \leanok
 \end{proof}
 
-
 \begin{theorem}[Transport of function/gradient pairs across equal measures]
 \label{thm:l2-graph-measure-congr}\uses{thm:mathlib-hilbert-sums}
 \lean{MeasureTheory.L2.graphMeasureCongr, MeasureTheory.L2.graphMeasureCongr_toLp, MeasureTheory.L2.graphMeasureCongr_inner_fst, MeasureTheory.L2.graphMeasureCongr_inner_snd}\leanok
@@ -11413,6 +11950,8 @@ Scalar and gradient inner products are preserved separately.
 \begin{proof}
 \leanok
 \end{proof}
+
+\end{supporting}
 
 \begin{definition}[The zero-boundary Sobolev graph]
 \label{def:dirichlet-sobolev-graph}
@@ -11431,6 +11970,7 @@ The closure uses the product maximum norm. Elements are represented by
 function/gradient pairs.
 \end{definition}
 
+\begin{supporting}[Zero-boundary graph and Poincar\'e bound]
 \begin{theorem}[Cartesian polynomial calculus against smooth tests]
 \label{thm:polynomial-test-calculus}\uses{thm:dirichlet-graph-weak-derivatives}
 \lean{MvPolynomial.contDiff_eval, MvPolynomial.fderiv_eval_single, MvPolynomial.integral_eval_mul_testDerivative}\leanok
@@ -11483,7 +12023,6 @@ $\int uEu\,dA=-\int u^2\,dA$.
 \end{proof}
 
 \rvnote{thm:annular-poincare}{The constant is independent of degree, angular frequency, and $q$; sharpness is not asserted.}
-
 
 \begin{theorem}[Multivariate polynomial evaluation in $L^2$]
 \label{thm:multivariate-polynomial-L2}\uses{def:multivariate-moments}
@@ -11610,7 +12149,9 @@ In an ordered polynomial basis, measure conversion can be computed by factoring
 a Gram matrix. Degree-block bandwidth describes which blocks vanish. Sparsity
 within a block requires further structure, studied in the following chapters.
 
-\begin{supporting}[Reference details: Flags and triangular conversion and related results]
+\section{Triangular factors and block support}\label{sec:multivariate-modification-triangular-factors-and-block-support}
+
+\begin{supporting}[Triangular factors and block bandwidth]
 \begin{theorem}[Flags and triangular conversion]
 \label{thm:conversion-flags}\uses{def:mathlib-total-degree,def:polynomial-linear-maps}
 \lean{Module.Basis.toMatrix_blockTriangular_of_mem_span, Module.Basis.toMatrix_isUpperTriangular_of_mem_span}\leanok
@@ -11634,7 +12175,6 @@ Gram matrices agreeing on this section consequently agree there too.
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Finite Gram matrices and Cholesky measure conversion]
 \label{thm:measure-conversion-cholesky}\uses{def:multivariate-degree-spaces,thm:positive-gram-factor}
@@ -11670,7 +12210,7 @@ This asserts degree-block bandwidth, without an assertion about sparsity inside 
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Exact conversion intertwines multiplication and related results]
+\begin{supporting}[Padding and factor support]
 \begin{theorem}[Exact conversion intertwines multiplication]
 \label{thm:multivariate-intertwining}\uses{thm:operator-coefficients}
 \lean{MvPolynomial.coefficientMap_mul_intertwining}\leanok
@@ -11700,7 +12240,6 @@ There is no assertion that applying a polynomial to an unpadded multiplication s
 }
 \end{supporting}
 
-
 \begin{theorem}[Degree-block bandwidth of Cholesky factors]
 \label{thm:structured-measure-modification}\uses{thm:polynomial-density-gram}
 \lean{Matrix.IsUpperTriangular.eq_zero_of_transpose_mul_self_degree_band, MvPolynomial.gram_factor_eq_zero_of_degree}\leanok
@@ -11719,6 +12258,8 @@ Reference: \cite[Lemma 2.8 and Section 5]{gutleb-olver-slevinsky}.
 \leanok
 \end{proof}
 
+\section{Tensor products, triangles and disks}\label{sec:multivariate-modification-tensor-products-triangles-and-disks}
+
 \begin{theorem}[Separated tensor measure conversion]
 \label{thm:tensor-product-modification}\uses{thm:polynomial-density-gram,thm:univariate-modification-support,thm:tensor-product-bases}
 \lean{MvPolynomial.tensorProductPolynomial_mul, MvPolynomial.integralInner_tensorProductModification, MvPolynomial.integralInner_tensorProductModification_eq_zero_of_gap}\leanok
@@ -11728,7 +12269,7 @@ For $\sigma$-finite factor measures and a nonnegative separated polynomial densi
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Classical Proriol polynomial norm and related results]
+\begin{supporting}[Tensor conversion and Proriol norms]
 \begin{definition}[Classical Proriol polynomial norm]
 \label{def:proriol-norm}\uses{thm:proriol-triangle-measure,def:proriol-triangle}
 \lean{MvPolynomial.proriolNorm}\leanok
@@ -11753,7 +12294,6 @@ Whenever $(P_{n,k}^{\alpha,\beta,\gamma})^2$ is $\omega_{\alpha,\beta,\gamma}$-i
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Canonical Proriol Cholesky factors]
 \label{thm:proriol-cholesky}\uses{thm:proriol-all-shift-support,thm:canonical-polynomial-gram-factor,thm:ordered-cartesian-even-sector,def:proriol-norm}
@@ -11810,7 +12350,9 @@ Separation of variables reduces parts of the conversion problem to
 one-dimensional polynomial families. The results specify the scale function
 and basis ordering on which the connection support depends.
 
-\begin{supporting}[Reference details: Vertical coefficient truncation and related results]
+\section{Truncation and the outer measure}\label{sec:koornwinder-truncation-and-the-outer-measure}
+
+\begin{supporting}[Vertical truncation and lift]
 \begin{definition}[Vertical coefficient truncation]
 \label{def:vertical-truncation}
 \lean{MvPolynomial.verticalTruncation}\leanok
@@ -11859,6 +12401,8 @@ Definition~\ref{def:disk-polynomial-lift}.
 \leanok
 \end{proof}
 
+\end{supporting}
+
 \begin{definition}[Degree-dependent outer measure]
 \label{def:koornwinder-outer-measure}\uses{def:polynomial-density-measure}
 \lean{Polynomial.koornwinderOuterMeasure}\leanok
@@ -11869,6 +12413,7 @@ polynomial density measure $a^k\,d\eta$, transported to real coordinates.
 For even $k$, the source domain is all of $\mathbb R$.
 \end{definition}
 
+\begin{supporting}[Degree-dependent outer measure characterization]
 \begin{theorem}[Degree-dependent outer measure characterization]
 \label{thm:koornwinder-outer-measure}\uses{def:koornwinder-outer-measure,thm:polynomial-density-measure}
 \lean{Polynomial.koornwinderOuterMeasure_apply, Polynomial.koornwinderOuterMeasure_zero}\leanok
@@ -11880,6 +12425,8 @@ and applying this construction recovers that measure.
 \begin{proof}
 \leanok
 \end{proof}
+
+\end{supporting}
 
 \begin{definition}[Separated pushforward measures]
 \label{def:koornwinder-measure}\uses{def:product-measure-input}
@@ -11905,6 +12452,7 @@ coordinate pushforward recovers the original measure.
 Theorem~\ref{thm:koornwinder-moments} assumes $\rho$ continuous with $\rho^2=a$ almost everywhere for $\mu$.
 }
 
+\begin{supporting}[Outer and pushforward measures]
 \begin{theorem}[Characterisation of separated pushforward measures]
 \label{thm:koornwinder-measure-characterisation}\uses{def:koornwinder-measure,thm:integrable-input,thm:polynomial-inner}
 \lean{MvPolynomial.KoornwinderMeasureInput.ofContinuous,MvPolynomial.KoornwinderMeasureInput.ofMoments,MvPolynomial.koornwinderMeasure_apply,MvPolynomial.koornwinderMeasure_integral}\leanok
@@ -11937,6 +12485,7 @@ the polynomial $a$.
 \end{proof}
 \end{supporting}
 
+\section{Separated bases and total degree}\label{sec:koornwinder-separated-bases-and-total-degree}
 
 \begin{definition}[Generalised Koornwinder systems]
 \label{def:koornwinder-system}\uses{def:koornwinder-measure,thm:univariate-modification-support,thm:scaled-lift-basic,def:koornwinder-outer-measure}
@@ -11956,8 +12505,7 @@ The label $n$ is the separated index.
 
 \rvnote{def:koornwinder-system}{The separated label $n$ is not asserted to equal total degree in these general cases.}
 
-
-\begin{supporting}[Reference details: Separated evaluation of a Koornwinder system and related results]
+\begin{supporting}[Separated systems and total degree]
 \begin{theorem}[Separated evaluation of a Koornwinder system]
 \label{thm:koornwinder-system-characterisation}\uses{def:koornwinder-system}
 \lean{MvPolynomial.KoornwinderSystem.eval_polynomial}\leanok
@@ -11985,7 +12533,6 @@ In particular this holds for a polynomial scale $\rho=c$ with $a=c^2$.
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Orthonormality of separated systems]
 \label{thm:koornwinder-orthonormality}\uses{thm:koornwinder-system-characterisation,def:multivariate-integrable-pair,thm:koornwinder-measure-characterisation}
@@ -12016,7 +12563,6 @@ This statement does not identify $V_N$ with a total-degree space.
 }
 \end{supporting}
 
-
 \begin{theorem}[Ordinary systems span total-degree spaces]
 \label{thm:koornwinder-ordinary-spans}\uses{thm:koornwinder-separated-spans,thm:mathlib-total-degree-finite}
 \lean{MvPolynomial.separatedIndexEquiv, MvPolynomial.KoornwinderSystem.sectionSpan_eq_restrictTotalDegree, MvPolynomial.totalDegree_polynomialScaleKoornwinderSystem_lift, MvPolynomial.totalDegree_sqrtScaleKoornwinderSystem_lift}\leanok
@@ -12029,7 +12575,9 @@ quadratic scales with even inner measure.
 \leanok
 \end{proof}
 
-\begin{supporting}[Formal details: Polynomial density within an outer domain and related results]
+\section{Polynomial modifications and connection factors}\label{sec:koornwinder-polynomial-modifications-and-connection-factors}
+
+\begin{supporting}[Outer modifications]
 \begin{definition}[Polynomial density within an outer domain]
 \label{def:subtype-polynomial-density-measure}
 \lean{Polynomial.subtypeDensityMeasure}\leanok
@@ -12049,7 +12597,6 @@ nonnegative integral $\int_{\iota^{-1}(E)}p(x)\,d\eta(x)$.
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[Type 1 outer modifications]
 \label{thm:koornwinder-type1}\uses{thm:koornwinder-separated-spans,thm:separated-outer-expansion,def:subtype-polynomial-density-measure}
 \lean{MvPolynomial.KoornwinderSystem.outerModification, MvPolynomial.KoornwinderSystem.sectionSpan_eq_of_lift_eq, MvPolynomial.KoornwinderSystem.connectionEntry_eq_zero_of_outer_modification}\leanok
@@ -12065,7 +12612,6 @@ $0\le n-m\le\deg u$. No degree restriction on the scale is needed.
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Separated modification polynomial and related results]
 \begin{definition}[Separated modification polynomial]
 \label{def:koornwinder-modification-polynomial}\uses{def:scaled-koornwinder-lift}
 \lean{MvPolynomial.koornwinderModificationPolynomial}\leanok
@@ -12076,6 +12622,7 @@ For real polynomials $b,h,g$, a positive integer $s$ and $\ell\in\N$, define
 Reference: \cite[\S2.6.1]{dunkl-xu}.
 \end{definition}
 
+\begin{supporting}[Separated polynomial modifications]
 \begin{theorem}[Zero-step product as coefficient truncation]
 \label{thm:koornwinder-zero-step}\uses{thm:vertical-truncation,thm:disk-polynomial-lift}
 \lean{MvPolynomial.eval_zeroStepKoornwinderModification, MvPolynomial.totalDegree_zeroStepKoornwinderModification_le}\leanok
@@ -12105,7 +12652,6 @@ the square-root factor is $\alpha a(x)+\beta y^2$.
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Type 2 connection support]
 \label{thm:koornwinder-type2-support}\uses{thm:koornwinder-system-moments,thm:koornwinder-system-characterisation,def:multivariate-integrable-pair,def:subtype-polynomial-density-measure,thm:multivariate-moments-basic}
@@ -12164,6 +12710,8 @@ coordinate conversions. Their containing offset supports add by Minkowski sum.
 No additional sparsity or construction-cost assertion is implied.
 }
 
+\section{Coordinate action on the disk}\label{sec:koornwinder-coordinate-action-on-the-disk}
+
 \begin{supporting}[Reference details: Coordinate multiplication support]
 \begin{theorem}[Coordinate multiplication support]
 \label{thm:koornwinder-multiplication-support}\uses{thm:koornwinder-system-moments,def:multivariate-integrable-pair,thm:koornwinder-system-characterisation,thm:multivariate-moments-basic,thm:general-tridiagonal}
@@ -12184,7 +12732,6 @@ asserting completeness in the entire polynomial algebra.
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Exact coordinate action for ordinary systems]
 \label{thm:koornwinder-operators}\uses{thm:koornwinder-ordinary-spans,thm:koornwinder-multiplication-support}
@@ -12217,7 +12764,12 @@ The classification depends on the polynomial family and on whether a bandwidth
 bound must hold uniformly; sparsity for one example alone does not establish
 such a bound.
 
-\begin{supporting}[Reference details: Canonical finite Gram factor and support and related results]
+For uniform bandwidth see Theorem~\ref{thm:uniform-quadratic-classification}.
+The varying-measure obstruction is Theorem~\ref{thm:quadratic-varying-measure-obstruction}.
+
+\section{Separation and elimination}\label{sec:disk-sparsity-separation-and-elimination}
+
+\begin{supporting}[Separation test]
 \begin{theorem}[Canonical finite Gram factor and support]
 \label{thm:canonical-polynomial-gram-factor}\uses{thm:conversion-composition-support,thm:measure-conversion-cholesky}
 \lean{MvPolynomial.integralGramFactor, MvPolynomial.integralGramFactor_spec, MvPolynomial.integralGramFactor_eq, MvPolynomial.integralGramFactor_hasOffsetSupport_iff}\leanok
@@ -12247,7 +12799,6 @@ This characterizes product separation; it does not assert a converse from sparse
 }
 \end{supporting}
 
-
 \begin{theorem}[Quadratic disk density separation]
 \label{thm:quadratic-disk-separation}\uses{thm:product-separation-test}
 \lean{Polynomial.quadraticDiskPullback_isProductSeparated_iff, Polynomial.quadraticDiskPullback_rectangle_minor, Polynomial.not_isProductSeparated_one_add_disk_y_sq, Polynomial.quadraticDisk_nonneg_iff}\leanok
@@ -12261,7 +12812,7 @@ In particular, positivity does not imply product separation: $1+y^2$ is an examp
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Elimination zeros force vanishing minors and related results]
+\begin{supporting}[Elimination and finite inverse paths]
 \begin{theorem}[Elimination zeros force vanishing minors]
 \label{thm:elimination-minor-obstruction}
 \lean{Matrix.lowerTriangular_mul_submatrix, Matrix.det_submatrix_eq_zero_of_lower_factorization}\leanok
@@ -12369,6 +12920,9 @@ Continuity of the selected factors is not required.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Deformation and admissibility]
 \begin{definition}[Classical deformation branch]
 \label{def:disk-deformation-branch}
 \lean{Polynomial.diskDeformation}\leanok
@@ -12432,6 +12986,9 @@ The integral identity needs only finiteness and support, and also holds at $\del
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Even transport and Gram pullback]
 \begin{definition}[Nondegenerate even-polynomial transport]
 \label{def:even-disk-transport}
 \lean{Polynomial.evenDiskTransport}\leanok
@@ -12514,6 +13071,9 @@ where $\sigma,\sigma_\delta$ are the corresponding Cartesian disk measures.
 This identifies the even-even quadratic Gram entries as an affine function of $\delta$; it does not assert nonvanishing of Cholesky entries.
 }
 
+\end{supporting}
+
+\begin{supporting}[Signs and exact zeros]
 \begin{theorem}[Leading-degree pairing and double Jacobi raising]
 \label{thm:double-jacobi-pairing}\uses{thm:jacobi-symmetric-coefficients,thm:jacobi-pairwise,thm:jacobi-positive,thm:symmetric-domain-double-c,thm:symmetric-domain-double-a,thm:symmetric-domain-double-b,thm:orthogonal-lower-degree,thm:jacobi-symmetric-conversion}
 \lean{Polynomial.Sequence.IsOrthogonal.integralInner_eq_leadingCoeff_div_mul, Polynomial.Sequence.IsOrthogonal.integralInner_pos_of_degree_eq, Polynomial.jacobi_symmetric_double_raise, Polynomial.jacobiSymmetricDoubleRaiseA_pos, Polynomial.jacobiSymmetricDoubleRaiseB_neg, Polynomial.jacobiSymmetricDoubleRaiseC_pos, Polynomial.integralInner_jacobi_double_raise, Polynomial.integralInner_jacobi_double_raise_top_pos, Polynomial.integralInner_jacobi_double_raise_middle_neg, Polynomial.integralInner_jacobi_double_raise_bottom_pos}\leanok
@@ -12541,6 +13101,9 @@ In the normalized basis, the perturbation $Cy^2-B(1-x^2)$ has symmetric multipli
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Paths, the distant entry and parity]
 \begin{theorem}[Boundary-to-boundary maximal paths]
 \label{thm:maximal-sandwich-paths}\uses{thm:maximal-level-paths}
 \lean{Matrix.sum_mul_pow_mul_eq_zero_of_level_gap, Matrix.sum_mul_pow_mul_eq_maximalStep, Matrix.sum_mul_pow_mul_sign_conjugate, Matrix.sum_mul_pow_mul_pos_of_positive_path}\leanok
@@ -12593,6 +13156,7 @@ An upper triangular real factor with nonzero diagonal preserves every sector dec
 \end{proof}
 \end{supporting}
 
+\section{Reflection sectors and varying measures}\label{sec:disk-sparsity-reflection-sectors-and-varying-measures}
 
 \begin{theorem}[Reflection sectors of Cartesian disk quadratics]
 \label{thm:cartesian-quadratic-parity}\uses{thm:gram-factor-sectors,thm:canonical-polynomial-gram-factor,thm:polynomial-density-gram,thm:disk-polynomial-lift,thm:cartesian-disk-system-moments}
@@ -12604,7 +13168,7 @@ For even admissible outer and inner factor measures, the Cartesian polynomial in
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Actual quadratic Gram pencil and full-factor implication and related results]
+\begin{supporting}[Reflection sectors and ordering]
 \begin{theorem}[Actual quadratic Gram pencil and full-factor implication]
 \label{thm:deformed-quadratic-pencil}\uses{thm:disk-quadratic-cholesky-path,thm:gram-factor-sectors,thm:polynomial-density-gram,thm:dunkl-xu-cartesian-normalization,thm:deformed-disk-gram}
 \lean{MvPolynomial.integral_quadratic_deformed_eq_dunklXu_pencil, MvPolynomial.integralInner_deformed_quadratic_eq_evenGramPencil, MvPolynomial.eventually_dunklXu_full_factor_entry_ne_zero}\leanok
@@ -12642,6 +13206,9 @@ The conclusion holds for any complete ordered source basis with the stated secto
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Varying measures and separated connections]
 \begin{definition}[Multivariate polynomial density measure]
 \label{def:multivariate-polynomial-density-measure}
 \lean{MvPolynomial.polynomialDensityMeasure}\leanok
@@ -12682,6 +13249,8 @@ on $\{A+Bx^2+Cy^2\ge0\}$.
 \leanok
 \end{proof}
 
+\end{supporting}
+
 \begin{theorem}[Varying-measure quadratic obstruction in every degree]
 \label{thm:quadratic-varying-measure-obstruction}\uses{thm:canonical-quadratic-distant-entry,thm:ordered-cartesian-even-sector,thm:deformed-quadratic-disk-measure}
 \lean{MvPolynomial.dunklXuDeformedDegreeBasis, MvPolynomial.dunklXuDeformedQuadraticMeasure_admissible, MvPolynomial.exists_integralGramFactor_quadratic_distant_entry}\leanok
@@ -12695,6 +13264,7 @@ Fix $\beta>-1$ and a diagonal quadratic $A+Bx^2+Cy^2$ with $A\ge0$, $A+B>0$, $A+
 The chosen measure may depend on $r$; this does not assert unbounded fill for the original uniform disk or for one fixed deformation.
 }
 
+\begin{supporting}[Canonical factors of ordered separated connections]
 \begin{theorem}[Canonical factors of ordered separated connections]
 \label{thm:ordered-separated-canonical}\uses{thm:ordered-cartesian-even-sector,thm:canonical-polynomial-gram-factor,thm:polynomial-density-gram,thm:cartesian-connection-support}
 \lean{MvPolynomial.CartesianDiskSystem.orderedConnectionMatrix, MvPolynomial.CartesianDiskSystem.integralGram_eq_orderedConnectionMatrix_transpose_mul, MvPolynomial.CartesianDiskSystem.orderedConnectionMatrix_isUpperTriangular, MvPolynomial.CartesianDiskSystem.orderedConnectionMatrix_diag_pos, MvPolynomial.CartesianDiskSystem.integralGramFactor_eq_orderedConnectionMatrix, MvPolynomial.CartesianDiskSystem.integralGramFactor_eq_zero_of_separated_inner_gap}\leanok
@@ -12705,6 +13275,7 @@ For factor measures $\mu,\nu$ supported in $[-1,1]$, in total-degree/inner-index
 \end{proof}
 \end{supporting}
 
+\section{Uniform bandwidth and exceptional parameters}\label{sec:disk-sparsity-uniform-bandwidth-and-exceptional-parameters}
 
 \begin{definition}[Uniform Cartesian inner bandwidth]
 \label{def:uniform-cartesian-inner-bandwidth}\uses{thm:ordered-cartesian-even-sector,thm:canonical-polynomial-gram-factor,def:multivariate-polynomial-density-measure}
@@ -12721,7 +13292,7 @@ For a nonzero diagonal quadratic $u=A+Bx^2+Cy^2$ nonnegative on the disk, unifor
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Polynomial matrix pencil and adjugate numerator and related results]
+\begin{supporting}[Inversion of the Gram pencil and exceptional parameters]
 \begin{definition}[Polynomial matrix pencil and adjugate numerator]
 \label{def:matrix-polynomial-pencil}
 \lean{Matrix.polynomialPencil, Matrix.inversePencilNumerator}\leanok
@@ -12786,7 +13357,6 @@ At an invertible interior-pencil parameter, a nonzero inverse sandwich forces th
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[One fixed deformation with arbitrarily large inner gaps]
 \label{thm:fixed-quadratic-obstruction}\uses{thm:cofinite-quadratic-factors}
 \lean{Real.exists_Ioo_forall_of_eventually_cofinite, MvPolynomial.exists_fixed_deformation_integralGramFactor_all_distant_entries}\leanok
@@ -12805,6 +13375,8 @@ The parameter is not specified numerically, and this does not assert the result 
 We identify the separated construction with the normalized Dunkl--Xu basis.
 The connection support and degree-padding results determine which finite
 matrix sections give the exact coefficients.
+
+\section{Ordered Cartesian bases}\label{sec:disk-connections-ordered-cartesian-bases}
 
 \begin{definition}[General Cartesian disk systems]
 \label{def:cartesian-disk-system}\uses{def:disk-polynomial-lift,def:disk-outer-measure,def:orthogonal-sequence}
@@ -12857,9 +13429,8 @@ inner factor is needed for this conclusion.
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[Cartesian orthonormal degree bases]
-\label{thm:cartesian-disk-bases}\uses{thm:measure-conversion-cholesky,thm:disk-polynomial-lift,thm:cartesian-disk-system-moments,thm:mathlib-total-degree-finite}
+\label{thm:cartesian-disk-bases}\uses{thm:measure-conversion-cholesky,thm:disk-polynomial-lift,thm:cartesian-disk-system-moments,thm:mathlib-total-degree-finite,thm:univariate-modification-support}
 \lean{MvPolynomial.integralInner_cartesianDiskPolynomial, MvPolynomial.CartesianDiskSystem.integralInner_polynomial_eq_zero, MvPolynomial.CartesianDiskSystem.integralInner_polynomial_self, MvPolynomial.CartesianDiskSystem.degreeBasis, MvPolynomial.CartesianDiskSystem.integralGram_degreeBasis, MvPolynomial.CartesianDiskSystem.hasPositiveDefiniteIntegral}\leanok
 Assume also that the inner measure $\nu$ is supported in $[-1,1]$.
 The Cartesian polynomials are orthonormal and form a basis of every complete
@@ -12869,6 +13440,8 @@ algebra. No Jacobi formula is assumed for the one-dimensional factors.
 \begin{proof}
 \leanok
 \end{proof}
+
+\section{Connection support and finite factors}\label{sec:disk-connections-connection-support-and-finite-factors}
 
 \begin{theorem}[Separated polynomial disk modifications]
 \label{thm:cartesian-separated-modification}\uses{thm:disk-polynomial-lift,thm:cartesian-disk-system-moments,def:disk-outer-modification,def:subtype-polynomial-density-measure,def:multivariate-integrable-pair,thm:multivariate-moments-basic,thm:cartesian-disk-system-existence}
@@ -12983,7 +13556,6 @@ polynomial through its degree cutoff.
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[Two extra blocks for quadratic-product leading sections]
 \label{thm:quadratic-product-padding}\uses{thm:polynomial-integral-projection,thm:disk-modification-lu}
 \lean{MvPolynomial.compressedMul, MvPolynomial.compressedMul_sq_apply_eq, MvPolynomial.compressedCoordinateQuadratic, MvPolynomial.integralInner_compressed_quadratic_product, MvPolynomial.dunklXu_quadratic_product_padding}\leanok
@@ -13002,8 +13574,6 @@ This applies to both preceding quartic modifications.
 It does not assert exactness of the entire quartic output in the padded space.
 }
 
-
-
 \part{Integral operators and spectral equations}\label{part:integral-operators}
 \rvsummary{Volterra and one-dimensional power-law operators, from formulas to convergent finite solves.}
 \chapter{Volterra operators and second-kind equations}\label{chap:volterra}
@@ -13012,6 +13582,8 @@ Proriol polynomials on the triangle represent Volterra kernels. We first
 compute their action on coefficients, then construct operators on function
 spaces and prove convergence of finite solves. The coordinate spaces and
 assumptions are stated in each solve theorem.
+
+\section{Polynomial assembly and triangle extension}\label{sec:volterra-polynomial-assembly-and-triangle-extension}
 
 \begin{theorem}[Proriol marginal integration]
 \label{thm:proriol-volterra-marginal}\uses{thm:jacobi-values,thm:unit-jacobi-measure-characterisation,thm:jacobi-pairwise,thm:unit-jacobi-weight,thm:integrable-input,thm:proriol-triangle-basic}
@@ -13058,7 +13630,6 @@ and output reflection give exactly
 This assembly is linear in the input and in the kernel. The formula holds
 for all real $x$, including the collapsed interval at zero.
 
-
 Reference: \cite[Sections 3.1--3.2]{gutleb-olver}.
 \end{theorem}
 \begin{proof}
@@ -13069,7 +13640,7 @@ Reference: \cite[Sections 3.1--3.2]{gutleb-olver}.
 The bounded integral operator and its polynomial coefficient realization are given in Theorems~\ref{thm:volterra-l2} and~\ref{thm:volterra-l2-proriol}.
 }
 
-\begin{supporting}[Reference details: Finite Proriol marginal coefficient operator and related results]
+\begin{supporting}[Lowering and Proriol extension in polynomial assembly]
 \begin{theorem}[Finite Proriol marginal coefficient operator]
 \label{thm:proriol-marginal-coefficients}\uses{thm:proriol-volterra-marginal}
 \lean{MvPolynomial.proriolVolterraSynthesis,MvPolynomial.proriolMarginalCoefficients,MvPolynomial.proriolMarginalCoefficients_single,MvPolynomial.proriolMarginalCoefficients_entry,MvPolynomial.proriolMarginalPolynomial,MvPolynomial.eval_proriolMarginalPolynomial}\leanok
@@ -13148,8 +13719,6 @@ $x,y$. The coordinates are unique, independent of any admissible cutoff $N$,
 and additive and homogeneous in $p$. Applying the existing marginal coefficient
 operator, including its endpoint factor, gives exactly
 $\int_0^{1-x}p(y)\,dy$.
-
-
 
 Reference: \cite[Section 3.1]{gutleb-olver}.
 \end{theorem}
@@ -13268,7 +13837,6 @@ Reference: \cite[Section 3.1]{gutleb-olver}.
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[Closed-form Jacobi-to-Proriol extension]
 \label{thm:proriol-extension-closed-form}\uses{thm:proriol-extension-degree-block,thm:volterra-jacobi-diagonal}
 \lean{Polynomial.integral_shiftedJacobi_one_zero_mul,Polynomial.integral_shiftedJacobi_one_zero_mul_zero_zero,Polynomial.integral_mul_shiftedJacobi_zero_zero,MvPolynomial.eval_proriol_outer_one,MvPolynomial.proriolExtensionCoefficients_shiftedJacobi_same_degree,MvPolynomial.proriolExtensionCoefficients_shiftedJacobi_apply}\leanok
@@ -13287,6 +13855,8 @@ Reference: \cite[Section 3.1]{gutleb-olver}.
 \begin{proof}
 \leanok
 \end{proof}
+
+\section{Finite sections and evaluation}\label{sec:volterra-finite-sections-and-evaluation}
 
 \begin{definition}[Finite Volterra coefficient assembly]
 \label{def:volterra-coefficient-assembly}\uses{thm:proriol-extension-coordinates}
@@ -13330,7 +13900,6 @@ Reference: \cite[Sections 3.1--3.2]{gutleb-olver}.
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[Volterra bandwidth and exact rectangular sections]
 \label{thm:volterra-coefficient-bandwidth}\uses{thm:volterra-coefficient-exact,thm:proriol-extension-degree-block}
 \lean{MvPolynomial.triangleReflect_proriolVolterraSynthesis_single,MvPolynomial.integralInner_reflect_proriolVolterraSynthesis,MvPolynomial.proriolKernelMap_entry_eq_zero,MvPolynomial.volterraProriolCoefficients_entry_eq_zero,MvPolynomial.volterraProriolSection,MvPolynomial.volterraProriolSection_eq_zero,MvPolynomial.volterraProriolSection_mulVec,MvPolynomial.volterraProriolCoefficients_cutoff}\leanok
@@ -13349,7 +13918,6 @@ Reference: \cite[Sections 3.1--3.2]{gutleb-olver}.
 
 \rvnote{thm:volterra-coefficient-bandwidth}{No same-size truncation of intermediate multiplication operators is asserted.}
 
-
 \begin{theorem}[Operator Clenshaw for polynomial Volterra kernels]
 \label{thm:volterra-operator-clenshaw}\uses{thm:operator-clenshaw,thm:volterra-coefficient-assembly}
 \lean{MvPolynomial.proriolKernelMap_aeval,MvPolynomial.proriolKernelMap_X_commute,MvPolynomial.proriolKernelMap_clenshaw,MvPolynomial.volterraProriolCoefficients_clenshaw}\leanok
@@ -13367,6 +13935,7 @@ References: \cite{clenshaw}; \cite[Sections 3.1--3.2]{gutleb-olver}.
 \leanok
 \end{proof}
 
+\section{Physical integration and coefficient agreement}\label{sec:volterra-physical-integration-and-coefficient-agreement}
 
 \begin{definition}[The physical Volterra triangle]
 \label{def:volterra-triangle}
@@ -13375,7 +13944,6 @@ The physical Volterra triangle is
 $\Delta=\{(x,y)\in\mathbb R^2:0\le y\le x\le1\}$.
 \end{definition}
 
-\begin{supporting}[Formal details: Integrable Volterra row pairs and related results]
 \begin{definition}[Integrable Volterra row pairs]
 \label{def:volterra-integral-input}
 \lean{Real.VolterraIntegralInput}\leanok
@@ -13385,6 +13953,7 @@ whose product is Lebesgue integrable there. Neither factor is required to be
 separately integrable, and no endpoint values are part of the input.
 \end{definition}
 
+\begin{supporting}[Constructing integrable Volterra rows]
 \begin{theorem}[Constructing integrable Volterra rows]
 \label{thm:volterra-integral-input}\uses{def:volterra-integral-input,def:volterra-triangle}
 \lean{Real.VolterraIntegralInput.ofKernel,Real.intervalIntegrable_volterra,Real.VolterraIntegralInput.ofContinuous,MvPolynomial.intervalIntegrable_polynomialKernel_mul,Real.VolterraIntegralInput.ofPolynomial,Real.intervalIntegrable_continuousVolterra_mul_row,Real.VolterraIntegralInput.ofContinuousKernel,MvPolynomial.intervalIntegrable_polynomialKernel_mul_on,Real.VolterraIntegralInput.ofIntegrableOnPolynomial,Real.intervalIntegrable_locallyIntegrable,Real.intervalIntegrable_of_integrableOn_Icc,Real.intervalIntegrable_absolutelyContinuousKernel_mul,Real.VolterraIntegralInput.ofAbsolutelyContinuous}\leanok
@@ -13406,7 +13975,6 @@ and $f$ is integrable on that interval.
 \end{proof}
 \end{supporting}
 
-
 \begin{definition}[Classical Volterra integration]
 \label{def:volterra-continuous-kernel}\uses{def:volterra-integral-input}
 \lean{Real.volterraIntegral}\leanok
@@ -13422,7 +13990,7 @@ For the row $k(y)=K(x,y)$ this is denoted $V_Kf(x)$.
 The integral exists by the input's product-integrability condition.
 \end{definition}
 
-\begin{supporting}[Reference details: Orientation and the zero-length row and related results]
+\begin{supporting}[Orientation, approximation and integrability on the triangle]
 \begin{theorem}[Orientation and the zero-length row]
 \label{thm:volterra-integral-value}\uses{def:volterra-continuous-kernel}
 \lean{Real.volterraIntegral_of_nonneg,Real.volterraIntegral_of_neg,Real.volterraIntegral_zero}\leanok
@@ -13484,7 +14052,6 @@ Reference: \cite[Sections 3.1--3.2]{gutleb-olver}.
 
 \rvnote{thm:volterra-finite-approximation}{These are operator-action approximation results; no coefficient-norm or inverse-solver convergence is asserted.}
 
-
 \begin{theorem}[Shifted Jacobi Hilbert bases]
 \label{thm:unit-jacobi-completeness}\uses{thm:unit-jacobi-measure,thm:general-hilbert-basis,thm:jacobi-positive,thm:compact-polynomial-dense,thm:unit-jacobi-measure-characterisation,thm:unit-jacobi-weight}
 \lean{Polynomial.hasPositiveDefiniteIntegral_unitJacobiMeasure,Polynomial.hilbertBasisShiftedJacobi,Polynomial.hilbertBasisShiftedJacobi_apply,Polynomial.unitJacobiMeasure_zero_zero}\leanok
@@ -13528,7 +14095,6 @@ For every kernel $K$ continuous on $\Delta$ and $x\in[0,1]$, the product $y\maps
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[Volterra realization on physical L² functions]
 \label{thm:volterra-l2}\uses{thm:bounded-kernel-l2,thm:volterra-l2-input,def:volterra-continuous-kernel}
 \lean{Real.volterraL2Kernel,Real.measurable_volterraL2Kernel,Real.norm_volterraL2Kernel_le,Real.volterraL2Operator,Real.norm_volterraL2Operator_le,Real.inner_volterraL2Operator,Real.integrable_volterraL2_pair,Real.integral_volterraL2Kernel,Real.inner_volterraL2Operator_eq_integral}\leanok
@@ -13552,7 +14118,9 @@ For $x\in[0,1]$, the row integral against $\mu$ is $2V_Kf(x)$.
 For $x\in[0,1]$, the row integral against $\mu$ is $2V_Kf(x)$, explaining the factor $1/2$ in the operator construction.
 }
 
-\begin{supporting}[Reference details: Volterra coefficient-section convergence and related results]
+\section{Compactness and inversion}\label{sec:volterra-compactness-and-inversion}
+
+\begin{supporting}[Physical and coefficient operators, compactness and finite sections]
 \begin{theorem}[Volterra coefficient-section convergence]
 \label{thm:volterra-l2-coefficients}\uses{thm:volterra-l2,thm:hilbert-coordinate-operator,thm:l2-finite-sections,thm:volterra-finite-approximation}
 \lean{Real.volterraL2CoefficientOperator,Real.norm_volterraL2CoefficientOperator_le,Real.volterraL2CoefficientOperator_repr,Real.tendsto_volterraL2CoefficientOperator_finiteSections,Real.exists_volterraL2_bound}\leanok
@@ -13663,7 +14231,6 @@ $x\mapsto r_x$ is continuous on the closed unit interval in $L^2$ norm.
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[Compact Volterra operators and norm-convergent sections]
 \label{thm:volterra-compact-sections}\uses{thm:volterra-l2-rows,thm:continuous-l2-rows-compact,thm:volterra-l2-coefficients}
 \lean{Real.isCompactOperator_volterraL2Operator,Real.isCompactOperator_volterraL2CoefficientOperator,Real.tendsto_volterraL2CoefficientOperator_sections_norm}\leanok
@@ -13690,7 +14257,6 @@ No assumption $\|T\|<1$ is required.
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[Factorial Volterra iterates and second-kind invertibility]
 \label{thm:volterra-factorial-inverse}\uses{thm:volterra-l2-rows,thm:factorial-operator-resolvent}
 \lean{Real.volterraL2Operator_ae_bound_of_power,Real.volterraL2Operator_pow_succ_ae_le,Real.norm_volterraL2Operator_pow_succ_le,Real.summable_pow_volterraL2Operator,Real.isUnit_one_sub_volterraL2Operator,Real.existsUnique_volterraL2_solution}\leanok
@@ -13709,7 +14275,7 @@ $u-T_Ku=f$ has exactly one $L^2(\mu)$ solution for each $f$.
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Invertibility in normalized Volterra coordinates and related results]
+\begin{supporting}[Iteration, inversion and stability of lifted sections]
 \begin{theorem}[Invertibility in normalized Volterra coordinates]
 \label{thm:volterra-coefficient-invertible}\uses{thm:volterra-factorial-inverse,thm:volterra-l2-coefficients}
 \lean{Real.isUnit_one_sub_volterraL2CoefficientOperator}\leanok
@@ -13753,6 +14319,7 @@ For every $u\in\ell^2$, $B_{K,N}u=u-P_NA_Ku$.
 \end{proof}
 \end{supporting}
 
+\section{Stability and continuous kernels}\label{sec:volterra-stability-and-continuous-kernels}
 
 \begin{theorem}[Stable normalized finite-section Volterra solves]
 \label{thm:volterra-finite-section-solves}\uses{def:volterra-coefficient-section,def:volterra-coefficient-inverse,thm:volterra-compact-sections}
@@ -13778,7 +14345,7 @@ Legendre coordinates of the physical output.
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Algebraic and normalized shifted Jacobi coordinates and related results]
+\begin{supporting}[Continuous kernels and perturbations of the data]
 \begin{theorem}[Algebraic and normalized shifted Jacobi coordinates]
 \label{thm:unit-jacobi-coordinates}\uses{thm:unit-jacobi-completeness}
 \lean{Polynomial.shiftedJacobiBasis,Polynomial.shiftedJacobiBasis_apply,Polynomial.linearCombination_shiftedJacobi_repr,Polynomial.normalizedShiftedJacobi,Polynomial.polynomialToL2_normalizedShiftedJacobi}\leanok
@@ -13916,7 +14483,6 @@ $(I-G_{p_n,n})v_n=(f_i)_{i<n}$.
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[Convergent assembled Proriol solves for continuous kernels]
 \label{thm:volterra-proriol-matrix-solves}\uses{thm:volterra-approximate-solves,thm:volterra-proriol-matrix-solution}
 \lean{MvPolynomial.eventually_existsUnique_approximateProriolMatrix_solution,MvPolynomial.eventually_volterraProriolMatrixSolution_spec,MvPolynomial.tendsto_volterraProriolMatrixSolution,MvPolynomial.eventually_norm_volterraProriolMatrixSolution_error_le,MvPolynomial.exists_volterraPolynomialKernel_sequence}\leanok
@@ -13949,6 +14515,14 @@ representations. It covers exact polynomial formulas and approximation
 results, with separate treatment of the compactness range and its critical
 boundary. Equilibrium minimization is outside its scope.
 
+For the sharp common-space thresholds see
+Theorems~\ref{thm:power-law-l2-classification} and~\ref{thm:power-law-compactness-classification}.
+The two-weight estimate has its own hypotheses in Theorem~\ref{thm:power-law-two-weight-l2}.
+For small coupling and a residual bound see
+Theorems~\ref{thm:power-law-small-coupling} and~\ref{thm:power-law-residual-certificates}.
+
+\section{The integral and its two pieces}\label{sec:power-law-the-integral-and-its-two-pieces}
+
 \begin{supporting}[Supporting results: integrals of real powers]
 \begin{theorem}[Integrability and integral of a real power]
 \label{thm:mathlib-power-integral}
@@ -13977,7 +14551,8 @@ The parameter and input domain allow every existing weighted integral,
 without assigning a kernel value on the diagonal.
 Reference: \cite[Section 2]{gutleb-carrillo-olver}.
 \end{definition}
-\begin{supporting}[Reference details: Characterisation of the power-law integral and related results]
+
+\begin{supporting}[Integral, left and right pieces]
 \begin{theorem}[Characterisation of the power-law integral]
 \label{thm:power-law-integral}\uses{def:power-law-integral}
 \lean{Real.powerLawDomain_base_pos,Real.powerLawIntegral_spec}\leanok
@@ -14029,7 +14604,6 @@ and $R_\alpha f(x)$ equals the displayed integral.
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[Power-law decomposition and constant input]
 \label{thm:power-law-basic}\uses{thm:mathlib-power-integral,thm:power-law-integral,thm:power-law-left,thm:power-law-right}
 \lean{Real.PowerLawInput.one,Real.PowerLawLeftInput.one,Real.PowerLawRightInput.one,Real.PowerLawInput.ofContinuous,Real.PowerLawInput.ofContinuous_apply,Real.PowerLawInput.left,Real.PowerLawInput.right,Real.PowerLawInput.reflect,Real.powerLawIntegral_eq_left_add_right,Real.powerLawIntegral_one,Real.powerLawLeft_one,Real.powerLawRight_one,Real.powerLawIntegral_neg}\leanok
@@ -14055,7 +14629,9 @@ Reference: \cite[Section 2]{gutleb-carrillo-olver}.
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Gegenbauer-weighted functions for power-law integration and related results]
+\section{Weighted inputs and approximation}\label{sec:power-law-weighted-inputs-and-approximation}
+
+\begin{supporting}[Weighted inputs and first mode]
 \begin{definition}[Gegenbauer-weighted functions for power-law integration]
 \label{def:power-law-gegenbauer-inputs}\uses{thm:power-law-basic,def:gegenbauer,thm:jacobi-integrable,def:gegenbauer-measure,thm:jacobi-weight-characterisation}
 \lean{Real.PowerLawEndpointParameters,Real.PowerLawInput.gegenbauerContinuous,Real.PowerLawInput.gegenbauerWeight,Real.PowerLawInput.gegenbauerMode,Real.PowerLawInput.gegenbauerEndpoint}\leanok
@@ -14099,7 +14675,6 @@ $\alpha+\lambda>-1/2$, the right-endpoint integrand is integrable and
        \Gamma(\lambda+1/2)}{\Gamma(\alpha+2\lambda+1)}.
 \]
 
-
 References: the Jacobi Beta integral, \cite[5.12.1]{dlmf}, and the weighted operator
 convention of \cite[Section 2]{gutleb-carrillo-olver}.
 \end{theorem}
@@ -14108,7 +14683,6 @@ convention of \cite[Section 2]{gutleb-carrillo-olver}.
 \end{proof}
 
 \rvnote{thm:power-law-gegenbauer-endpoints}{The endpoint condition concerns the combined weight and kernel exponent. Interior integrability has different hypotheses; see Theorem~\ref{thm:power-law-weighted-interior}.}
-
 
 \begin{theorem}[Weighted interior power-law integrability]
 \label{thm:power-law-weighted-interior}\uses{def:power-law-gegenbauer-inputs}
@@ -14157,6 +14731,9 @@ Reference: \cite[Lemma 2.3]{gutleb-carrillo-olver}.
 The degree-zero hypergeometric formula is Theorem~\ref{thm:power-law-hypergeometric-symmetric}.
 }
 
+\end{supporting}
+
+\begin{supporting}[M\"obius substitution]
 \begin{definition}[Classical power-law Möbius map]
 \label{def:power-law-mobius}
 \lean{Real.PowerLawMobiusDomain,Real.powerLawMobius,Real.PowerLawMobiusDomain.ofInterval}\leanok
@@ -14248,6 +14825,9 @@ Reference: the degree-zero operator in \cite[Section 2]{gutleb-carrillo-olver}.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Degree zero and Gauss transformations]
 \begin{theorem}[Degree-zero power-law hypergeometric evaluation]
 \label{thm:power-law-hypergeometric-split}\uses{thm:hypergeometric-euler-integral,def:power-law-gegenbauer-inputs,thm:gegenbauer-measure-characterisation}
 \lean{Real.powerLawLeft_gegenbauerWeight_hypergeometricOn,Real.powerLawRight_gegenbauerWeight_hypergeometricOn,Real.powerLawIntegral_gegenbauerWeight_hypergeometricOn}\leanok
@@ -14274,8 +14854,6 @@ References: \cite[Section 2]{gutleb-carrillo-olver}; \cite[15.6.1]{dlmf}.
 \begin{proof}
 \leanok
 \end{proof}
-
-
 
 \begin{theorem}[Even quadratic Gauss transformation]
 \label{thm:hypergeometric-even-quadratic}\uses{thm:hypergeometric-calculus, thm:gamma-function, thm:open-domain-analytic}
@@ -14342,6 +14920,9 @@ Apply the even quadratic transformation to the two-value formula.
 The Beta integral at $x=0$ fixes the normalization.
 }
 
+\end{supporting}
+
+\begin{supporting}[Interior and closed-interval approximation]
 \begin{theorem}[Weighted power-law stability and interior mass bounds]
 \label{thm:power-law-stability}\uses{thm:power-law-hypergeometric-symmetric,thm:power-law-gegenbauer-inputs}
 \lean{Real.abs_powerLawIntegral_le_weightedMass,Real.abs_powerLawIntegral_sub_le_weightedMass,Real.abs_powerLawIntegral_gegenbauerContinuous_sub_le,Real.continuous_powerLawIntegral_weightedMass,Real.exists_powerLawIntegral_weightedMass_bound}\leanok
@@ -14411,6 +14992,8 @@ $x\in[-1,1]$.
 \leanok
 \end{proof}
 
+\end{supporting}
+
 \begin{theorem}[Closed-interval weighted power-law stability]
 \label{thm:power-law-closed-stability}\uses{thm:power-law-closed-inputs}
 \lean{Real.abs_powerLawIntegral_le_weightedMassClosed,Real.abs_powerLawIntegral_sub_le_weightedMassClosed,Real.abs_powerLawIntegral_gegenbauerContinuousClosed_sub_le}\leanok
@@ -14436,6 +15019,7 @@ inputs with $|u-v|\le\varepsilon w_\lambda$ satisfy the same difference bound.
 These are sufficient endpoint hypotheses; no necessity or singular asymptotic statement is included here.
 }
 
+\begin{supporting}[Uniform power-law mass bounds and closed-interval convergence]
 \begin{theorem}[Uniform power-law mass bounds and closed-interval convergence]
 \label{thm:power-law-closed-mass}\uses{thm:power-law-closed-stability}
 \lean{Real.powerLawIntegral_weightedMassClosed_le_of_nonneg,Real.powerLawIntegral_weightedMassClosed_le_unweighted,Real.powerLawIntegral_weightedMassClosed_le_of_half_le,Real.exists_powerLawIntegral_weightedMassClosed_bound,Real.tendstoUniformly_powerLaw_gegenbauerContinuousClosed}\leanok
@@ -14461,7 +15045,11 @@ to uniform convergence of their weighted integral outputs on all of $[-1,1]$.
 
 \rvnote{thm:power-law-closed-mass}{The singular-kernel, singular-weight regime is treated in Theorem~\ref{thm:power-law-singular-mass}.}
 
+\end{supporting}
 
+\section{Boundedness on a common space}\label{sec:power-law-boundedness-on-a-common-space}
+
+\begin{supporting}[Common-space kernel and Schur bounds]
 \begin{theorem}[Schur operators from dominated marginals]
 \label{thm:schur-l2-marginals}
 \lean{MeasureTheory.dominatedL2Pullback,MeasureTheory.dominatedL2Pullback_ae,MeasureTheory.norm_dominatedL2Pullback_le,MeasureTheory.schurL2Operator,MeasureTheory.norm_schurL2Operator_le,MeasureTheory.inner_schurL2Operator,MeasureTheory.integrable_schurL2_pair,MeasureTheory.map_fst_withDensity_prod,MeasureTheory.map_snd_withDensity_prod}\leanok
@@ -14575,6 +15163,9 @@ Its identification with the integral is stated in weak form.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Coefficient transport and strict range]
 \begin{theorem}[Extension of the compatible polynomial operator]
 \label{thm:power-law-l2-compatible}\uses{thm:power-law-compatible-operator,thm:general-polynomial-L2-basic,thm:power-law-l2-characterisation}
 \lean{Real.powerLawL2Operator_polynomial_compatibleOn}\leanok
@@ -14586,7 +15177,6 @@ polynomial operator applied to $p$. Thus the analytic and algebraic operators ag
 \begin{proof}
 \leanok
 \end{proof}
-
 
 \begin{theorem}[Strong convergence of finite sections on $\ell^2$]
 \label{thm:l2-finite-sections}\uses{thm:mathlib-hilbert-sums}
@@ -14696,7 +15286,6 @@ $\alpha>-1$, $\lambda>-1/2$, $\alpha+\lambda>-1/2$.
 
 \rvnote{thm:power-law-singular-mass}{No claim about the critical or more singular ranges is made.}
 
-
 \rvnote{thm:power-law-singular-mass}{
 The constant is not claimed sharp.
 }
@@ -14718,7 +15307,9 @@ boundedness thresholds.
 \leanok
 \end{proof}
 
+\end{supporting}
 
+\begin{supporting}[Density changes and weighted Schur test]
 \begin{theorem}[Binomial specialization of the Gauss function]
 \label{thm:hypergeometric-cancellation}\uses{thm:hypergeometric-calculus,thm:gamma-function}
 \lean{Real.ordinaryHypergeometricOn_cancel,Real.ordinaryHypergeometricOn_cancel_of_pos}\leanok
@@ -14804,6 +15395,11 @@ Neither $h\in L^2(\mu)$ nor finiteness of $h^2\mu$ is required.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\section{The critical line and necessity}\label{sec:power-law-the-critical-line-and-necessity}
+
+\begin{supporting}[Critical auxiliary weight and constant]
 \begin{definition}[Critical Schur auxiliary weight]
 \label{def:power-law-schur-weight}\uses{def:gegenbauer-measure}
 \lean{Real.powerLawSchurWeight}\leanok
@@ -14864,6 +15460,9 @@ The auxiliary weight is positive throughout the support domain of every Gegenbau
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Critical boundedness and convergence]
 \begin{definition}[Tilted critical power-law kernel measure]
 \label{def:power-law-schur-measure}\uses{def:power-law-kernel-measure}
 \lean{Real.powerLawSchurMeasure}\leanok
@@ -14906,6 +15505,8 @@ This identity for all $f,g$ uniquely determines the bounded operator $T$.
 \leanok
 \end{proof}
 
+\end{supporting}
+
 \begin{theorem}[Critical same-space power-law boundedness]
 \label{thm:power-law-critical-l2}\uses{thm:power-law-endpoint-l2,thm:power-law-critical-operator}
 \lean{Real.norm_criticalPowerLawL2Operator_leOn,Real.inner_criticalPowerLawL2Operator_hasPowerLawIntegral,Real.exists_powerLawL2Operator_of_le_endpointOn}\leanok
@@ -14934,7 +15535,7 @@ $\alpha+\lambda\ge-1/2$.
 No sharp operator norm or uniform endpoint convergence is asserted here.
 }
 
-
+\begin{supporting}[Critical power-law coefficient and finite-section convergence]
 \begin{theorem}[Critical power-law coefficient and finite-section convergence]
 \label{thm:power-law-critical-coefficients}\uses{thm:power-law-critical-l2}
 \lean{Real.criticalPowerLawCoefficientOperator,Real.norm_criticalPowerLawCoefficientOperator,Real.norm_criticalPowerLawCoefficientOperator_le,Real.criticalPowerLawCoefficientOperator_repr,Real.criticalPowerLawCoefficientOperator_singleOn,Real.tendsto_criticalPowerLawCoefficientOperator_finiteSections,Real.tendsto_criticalPowerLawL2Operator_gegenbauer_sums}\leanok
@@ -14962,6 +15563,9 @@ the underlying $L^2$ boundedness theorem includes $\lambda=0$.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Weak tests and obstruction]
 \begin{definition}[Classical weak L² kernel data]
 \label{def:weak-l2-kernel}\uses{def:product-measure-input}
 \lean{MeasureTheory.L2WeakKernel,MeasureTheory.L2WeakKernel.productInput}\leanok
@@ -15005,7 +15609,6 @@ For measurable $A,B$, the rectangle integral exists and
 \leanok
 \end{proof}
 
-
 \begin{definition}[Domain of classical weak power-law realizations]
 \label{def:power-law-weak-realization}\uses{def:power-law-kernel-measure}
 \lean{Real.PowerLawWeakRealization}\leanok
@@ -15029,6 +15632,8 @@ of $T$ in that domain.
 \begin{proof}
 \leanok
 \end{proof}
+
+\end{supporting}
 
 \begin{theorem}[Endpoint obstruction to power-law boundedness]
 \label{thm:power-law-endpoint-obstruction}\uses{thm:kernel-rectangle-test,thm:gegenbauer-moments,thm:power-law-weak-realization,thm:weak-l2-kernel,thm:power-law-kernel-measure,thm:gegenbauer-measure-characterisation}
@@ -15057,8 +15662,6 @@ no bounded same-space $L^2$ operator has the stated weak power-law kernel.
 \begin{proof}
 \leanok
 \end{proof}
-\end{supporting}
-
 
 \begin{theorem}[Exact same-space power-law boundedness criterion]
 \label{thm:power-law-l2-classification}\uses{thm:power-law-critical-l2,thm:power-law-endpoint-obstruction}
@@ -15078,8 +15681,8 @@ it is not a two-weight mapping criterion or an inverse-solver theorem.
 \leanok
 \end{proof}
 
+\section{Normalised coordinates and two weights}\label{sec:power-law-normalised-coordinates-and-two-weights}
 
-\begin{supporting}[Reference details: Normalized coordinates including the Chebyshev limit and related results]
 \begin{definition}[Normalized coordinates including the Chebyshev limit]
 \label{def:power-law-full-basis}\uses{thm:T-basis,thm:classical-jacobi-measures,thm:gegenbauer-basis}
 \lean{Polynomial.gegenbauerMeasure_zero,Polynomial.hilbertBasisChebyshevGegenbauerZero,Polynomial.powerLawHilbertBasis,Polynomial.powerLawHilbertBasis_zero,Polynomial.powerLawHilbertBasis_of_ne_zero}\leanok
@@ -15094,6 +15697,7 @@ isometry by $U$.
 This is a case distinction in the choice of coordinates, not an assertion of continuity in $\lambda$.
 }
 
+\begin{supporting}[Normalised coordinates and the Chebyshev case]
 \begin{definition}[Classical full-range power-law realization]
 \label{def:power-law-full-realization}\uses{thm:power-law-l2-classification}
 \lean{Real.boundedPowerLawL2Operator}\leanok
@@ -15135,7 +15739,6 @@ weighted Schur construction.
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[Full-range coefficient convergence, including Chebyshev T]
 \label{thm:power-law-full-coefficients}\uses{def:power-law-full-basis,thm:power-law-full-realization,thm:power-law-critical-coefficients}
 \lean{Real.boundedPowerLawCoefficientOperator,Real.norm_boundedPowerLawCoefficientOperator,Real.norm_boundedPowerLawCoefficientOperator_le_critical,Real.boundedPowerLawCoefficientOperator_repr,Real.boundedPowerLawCoefficientOperator_singleOn,Real.tendsto_boundedPowerLawCoefficientOperator_finiteSections,Real.boundedPowerLawCoefficientOperator_eq_massOn,Real.boundedPowerLawCoefficientOperator_eq_critical,Real.norm_boundedPowerLawCoefficientOperator_le_massOn}\leanok
@@ -15162,7 +15765,7 @@ bandwidth assertion or inverse-solver convergence is claimed.
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Classical two-weight Schur operator and related results]
+\begin{supporting}[Sufficient two-weight estimates]
 \begin{definition}[Classical two-weight Schur operator]
 \label{def:two-weight-schur-l2}\uses{def:division-weight-l2,thm:schur-l2-marginals}
 \lean{MeasureTheory.twoWeightSchurL2Operator}\leanok
@@ -15229,7 +15832,6 @@ equals $\langle g,Tf\rangle$.
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[Sufficient two-weight power-law bounds]
 \label{thm:power-law-two-weight-l2}\uses{thm:power-law-endpoint-l2,thm:power-law-two-weight-characterisation}
 \lean{Real.twoWeightPowerLawKernelMeasure_fst_leOn,Real.twoWeightPowerLawKernelMeasure_snd_leOn,Real.norm_twoWeightPowerLawL2Operator_leOn,Real.twoWeightPowerLawL2Operator_hasPowerLawIntegral,Real.exists_twoWeightPowerLawL2Operator_of_endpointOn}\leanok
@@ -15259,7 +15861,7 @@ $\alpha+\lambda>-1/2$ and $\alpha+\tau>-1/2$.
 These are sufficient conditions, not a sharp two-weight classification.
 }
 
-\begin{supporting}[Reference details: Two-weight coefficient map and related results]
+\begin{supporting}[Two-weight coefficient maps and finite sections]
 \begin{definition}[Two-weight coefficient map]
 \label{def:power-law-two-weight-coefficients}\uses{def:power-law-two-weight-l2,thm:hilbert-coordinate-map,def:power-law-full-basis}
 \lean{Real.twoWeightPowerLawCoefficientOperator}\leanok
@@ -15302,6 +15904,7 @@ No additional bandwidth or inverse-solver convergence is asserted.
 }
 \end{supporting}
 
+\section{Compactness and second-kind equations}\label{sec:power-law-compactness-and-second-kind-equations}
 
 \begin{theorem}[Self-adjoint weighted power-law operators]
 \label{thm:power-law-self-adjoint}\uses{thm:power-law-full-coefficients}
@@ -15320,7 +15923,7 @@ $\lambda=0$, where the normalized basis is Chebyshev $T$.
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Domination of weak kernels controls operator norms and related results]
+\begin{supporting}[Self-adjointness and strict compactness]
 \begin{theorem}[Domination of weak kernels controls operator norms]
 \label{thm:dominated-weak-kernel}
 \lean{MeasureTheory.norm_le_of_dominated_weak_kernel}\leanok
@@ -15427,7 +16030,6 @@ No assertion of compactness on the critical boundary is made here.
 }
 \end{supporting}
 
-
 \begin{theorem}[Conditional second-kind power-law solves]
 \label{thm:power-law-second-kind-solves}\uses{thm:power-law-compact-sections,thm:compact-finite-section-convergence,thm:l2-finite-matrices}
 \lean{Real.isUnit_one_sub_smul_powerLawCoefficientOperator_iff,Real.isUnit_one_sub_smul_powerLawCoefficientOperator_of_norm_lt_one,Real.existsUnique_powerLawL2_solution,Real.powerLawCoefficientSection,Real.invertible_powerLawCoefficientSection_filter_neBot,Real.eventually_stable_powerLawCoefficientSectionOn,Real.eventually_existsUnique_powerLaw_projected_solution,Real.eventually_existsUnique_powerLaw_matrix_solution,Real.eventually_norm_powerLawCoefficientSection_error_leOn,Real.tendsto_powerLawCoefficientSection_solutionOn}\leanok
@@ -15460,7 +16062,6 @@ optimisation problems.
 
 \rvnote{thm:power-law-second-kind-solves}{Invertibility is an explicit hypothesis: no claim is made for every coupling $c$.}
 
-
 \begin{supporting}[Reference details: Vanishing multipliers and compact operators]
 \begin{theorem}[Vanishing multipliers and compact operators]
 \label{thm:vanishing-l2-multipliers}\uses{thm:bounded-kernel-l2,thm:l2-dominated-convergence,thm:compact-projection-approximation,def:weak-l2-kernel}
@@ -15477,7 +16078,6 @@ output by $q(x)$ gives integrable weak pairings with kernel $q(x)k(x,y)$.
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Sharp common-space power-law compactness threshold]
 \label{thm:power-law-compactness-classification}\uses{thm:vanishing-l2-multipliers,thm:power-law-compact-sections}
@@ -15497,7 +16097,7 @@ line $\alpha+\lambda=-1/2$ is noncompact.
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Small-norm finite sections without compactness and related results]
+\begin{supporting}[Small coupling and residual bounds]
 \begin{theorem}[Small-norm finite sections without compactness]
 \label{thm:small-norm-finite-sections}\uses{thm:compact-finite-section-convergence}
 \lean{ContinuousLinearMap.norm_inverse_one_sub_le,ContinuousLinearMap.isUnit_liftedFiniteSection_of_norm_lt_one,ContinuousLinearMap.norm_inverse_liftedFiniteSection_le,ContinuousLinearMap.norm_liftedFiniteSection_error_le_of_norm_lt_one,ContinuousLinearMap.tendsto_liftedFiniteSection_solution_of_norm_lt_one}\leanok
@@ -15534,7 +16134,6 @@ The residual here is the full-space residual, not merely its finite projection.
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[All-resolution power-law solves at small coupling]
 \label{thm:power-law-small-coupling}\uses{thm:small-norm-finite-sections,thm:power-law-second-kind-solves}
@@ -15579,7 +16178,9 @@ can be replaced by $(1-q)^{-1}$. The residual is the full residual, including un
 Unresolved residual coordinates are included; these theorems do not assert a computable numerical bound without a certified bound for the full residual and the inverse norm.
 }
 
-\begin{supporting}[Reference details: Gegenbauer lowering and weighted derivative and related results]
+\section{Recurrence and differentiation}\label{sec:power-law-recurrence-and-differentiation}
+
+\begin{supporting}[Exact recurrence]
 \begin{theorem}[Gegenbauer lowering and weighted derivative]
 \label{thm:gegenbauer-weighted-derivative}\uses{thm:gegenbauer-ode,thm:gegenbauer-value-one,thm:open-domain-derivative,thm:jacobi-weight-calculus,def:gegenbauer-measure}
 \lean{Polynomial.gegenbauer_euler_derivative,Polynomial.gegenbauer_lowering,Polynomial.gegenbauerWeight_add_one,Polynomial.hasDerivAt_gegenbauerWeight_add_one,Polynomial.hasDerivAt_gegenbauerWeight_mul_derivative}\leanok
@@ -15639,6 +16240,9 @@ Reference: \cite[Lemma 2.2 and Theorem 2.4]{gutleb-carrillo-olver}.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Differentiation under convolution]
 \begin{definition}[Continuously differentiable convolution kernels]
 \label{def:c1-convolution-kernel}
 \lean{Real.C1ConvolutionKernel}\leanok
@@ -15679,6 +16283,9 @@ Integrable endpoint singularities of $f$ are allowed.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Differentiation of power kernels]
 \begin{definition}[Nonnegative-exponent power kernels]
 \label{def:abs-power-kernel}
 \lean{Real.absPowerKernel}\leanok
@@ -15732,7 +16339,6 @@ $f|_{D_x}$ retains the values $f(y)$ at every $y\in D_x$, and
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[Differentiation of power-law integrals]
 \label{thm:power-law-differentiation}\uses{def:c1-power-kernel,thm:power-law-l1-input,def:open-domain-derivative,thm:power-law-gegenbauer-inputs,thm:gegenbauer-moments}
 \lean{Real.hasDerivAt_powerLawIntegralOn,Real.powerLawIntegral_gegenbauer_one_hasDerivOn}\leanok
@@ -15755,7 +16361,9 @@ Reference: \cite[Section 2]{gutleb-carrillo-olver}.
 The proof uses dominated differentiation for a smooth convolution kernel; it allows integrable endpoint-singular weights.
 }
 
-\begin{supporting}[Reference details: Classical initial power-law polynomial and related results]
+\section{Polynomial outputs and bandwidth}\label{sec:power-law-polynomial-outputs-and-bandwidth}
+
+\begin{supporting}[Compatible polynomial outputs]
 \begin{definition}[Classical initial power-law polynomial]
 \label{def:power-law-initial-polynomial}\uses{def:gamma-function,thm:hypergeometric-polynomial}
 \lean{Real.PowerLawInitialData,Real.powerLawGegenbauerInitialPolynomial}\leanok
@@ -15812,7 +16420,6 @@ there $(m+1)(m+2)(m+2\lambda+\alpha+2)>0$ for every $m\ge0$.
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[Polynomial outputs for compatible power laws]
 \label{thm:power-law-compatible-polynomials}\uses{thm:power-law-hypergeometric-symmetric,thm:power-law-differentiation,thm:power-law-mode-recurrence,thm:power-law-recurrence}
 \lean{Real.eval_powerLawGegenbauerInitialPolynomial,Real.eval_powerLawGegenbauerPolynomial}\leanok
@@ -15828,7 +16435,7 @@ Reference: \cite[Lemma 2.7 and Theorem 2.4]{gutleb-carrillo-olver}.
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Classical polynomial power-law functional and related results]
+\begin{supporting}[Exact coefficient bandwidth]
 \begin{definition}[Classical polynomial power-law functional]
 \label{def:power-law-polynomial-functional}\uses{def:power-law-gegenbauer-inputs}
 \lean{Real.PowerLawInput.gegenbauerPolynomial,Real.powerLawPolynomial}\leanok
@@ -15876,7 +16483,6 @@ For every admissible finite column, the coefficient at degree $j>n+2k$ is zero.
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[Exact compatible coefficient operator and bandwidth]
 \label{thm:power-law-compatible-operator}\uses{thm:power-law-compatible-polynomials,thm:gegenbauer-orthogonal,def:operators,thm:general-coordinates,thm:orthogonal-lower-degree,thm:power-law-polynomial-operator,thm:power-law-polynomial-functional,thm:power-law-kernel-measure}
 \lean{Real.eval_powerLawGegenbauerOperator,Real.integralInner_powerLawGegenbauerOperator_comm,Real.powerLawGegenbauerCoefficients_eq_zero_of_gap,Real.powerLawGegenbauerCoefficients_isBanded}\leanok
@@ -15892,23 +16498,13 @@ Reference: \cite[Section 2]{gutleb-carrillo-olver}.
 \leanok
 \end{proof}
 
-
-
-
-
-
-
-
-
-
-
-
-
 \chapter{Toeplitz operators and finite sections}\label{chap:toeplitz}
 \rvsummary{Symbols, compact defects and stability of finite sections.}
 The first-kind Volterra analysis uses the Toeplitz and finite-section results
 collected here. Convergence requires stability in addition to a formula for
 the matrix; the theorems state the needed assumptions.
+
+\section{Shifts and polynomial symbols}\label{sec:toeplitz-shifts-and-polynomial-symbols}
 
 \begin{supporting}[Reference details: Unilateral shifts on real and complex $\ell^2$]
 \begin{theorem}[Unilateral shifts on real and complex $\ell^2$]
@@ -15930,7 +16526,6 @@ Toeplitz Matrices}, Chapter 1.
 The construction uses square summability and $\|u\|^2=\sum_n\|u_n\|^2$.
 }
 \end{supporting}
-
 
 \begin{theorem}[Bounded Toeplitz operators]
 \label{thm:toeplitz-bounded}\uses{thm:toeplitz-shifts}
@@ -15967,8 +16562,6 @@ $I-V_1V_{-1}$ is compact.
 This does not assert multiplicativity of the symbol map or a general finite-section stability theorem.
 }
 
-
-
 \begin{theorem}[Finite-rank Laurent product defects]
 \label{thm:toeplitz-product}\uses{thm:toeplitz-laurent}
 \lean{lp.forwardShiftL2_pow_apply,lp.forwardShiftL2_pow_apply_of_lt,lp.backwardShiftL2_pow_apply,lp.laurentShiftL2_apply_of_le,lp.laurentShiftL2_single_entry,lp.laurentShiftL2_mul_sub_apply_eq_zero,lp.finiteCoordinateRange,lp.initialL2Projection_comp_eq_of_mem_finiteCoordinateRange,lp.isCompactOperator_of_mem_finiteCoordinateRange,lp.finiteDimensional_range_of_mem_finiteCoordinateRange,lp.laurentToeplitz_mul_sub_mem_finiteCoordinateRange,lp.finiteDimensional_range_laurentToeplitz_mul_sub,lp.isCompactOperator_laurentToeplitz_mul_sub}\leanok
@@ -15982,6 +16575,7 @@ linear subspace; an initial coordinate projection fixes every such operator.
 \leanok
 \end{proof}
 
+\section{Continuous symbols modulo compact operators}\label{sec:toeplitz-continuous-symbols-modulo-compact-operators}
 
 \begin{theorem}[Continuous-symbol Toeplitz operators]
 \label{thm:toeplitz-continuous}\uses{thm:toeplitz-bounded,thm:bounded-kernel-l2,thm:mathlib-orthogonal-synthesis}
@@ -15998,9 +16592,7 @@ convergence.
 \leanok
 \end{proof}
 
-
-
-\begin{supporting}[Reference details: Laurent symbols on a circle and related results]
+\begin{supporting}[Continuous symbols modulo compact operators]
 \begin{definition}[Laurent symbols on a circle]
 \label{def:laurent-symbol}
 \lean{AddCircle.laurentSymbol}\leanok
@@ -16028,8 +16620,6 @@ for every $n\ge0$.
 \end{proof}
 \end{supporting}
 
-
-
 \begin{theorem}[Continuous symbols modulo compact operators]
 \label{thm:toeplitz-symbol-product}\uses{thm:toeplitz-product,thm:toeplitz-continuous,thm:laurent-symbol-algebra}
 \lean{AddCircle.continuousToeplitz_fourier,AddCircle.continuousToeplitz_laurentSymbol,AddCircle.norm_laurentToeplitz_le_symbol,AddCircle.denseRange_laurentSymbol,AddCircle.isCompactOperator_continuousToeplitz_mul_sub,AddCircle.continuousToeplitz_one,AddCircle.isCompactOperator_add_sub_continuousToeplitz,AddCircle.isCompactOperator_mul_sub_continuousToeplitz,AddCircle.isCompactOperator_pow_sub_continuousToeplitz}\leanok
@@ -16043,8 +16633,9 @@ $A^n-T_{f^n}$. The constant-one symbol gives the identity.
 \leanok
 \end{proof}
 
+\section{Stability of finite sections}\label{sec:toeplitz-stability-of-finite-sections}
 
-\begin{supporting}[Reference details: Stability under compact perturbations and related results]
+\begin{supporting}[Stability and coercive sections]
 \begin{theorem}[Stability under compact perturbations]
 \label{thm:stable-compact-perturbation}\uses{thm:compact-projection-approximation}
 \lean{ContinuousLinearMap.tendsto_apply_of_strongly_tendsto_of_tendsto,ContinuousLinearMap.tendsto_inverse_apply_of_strongly_tendsto,ContinuousLinearMap.tendsto_compact_comp_of_strongly_tendsto,ContinuousLinearMap.tendsto_inverse_comp_compact_of_strongly_tendsto,ContinuousLinearMap.tendsto_comp_of_strongly_tendsto_of_tendsto_compact,ContinuousLinearMap.eventually_isUnit_add_compact_of_stable,ContinuousLinearMap.tendsto_inverse_add_compact_apply_of_stable,ContinuousLinearMap.eventually_norm_inverse_add_compact_le_of_stable}\leanok
@@ -16062,7 +16653,6 @@ An eventual inverse bound is $(\|(I+B^{-1}K)^{-1}\|+1)C$.
 \leanok
 \end{proof}
 
-
 \begin{theorem}[Coercive orthogonal sections]
 \label{thm:coercive-sections}
 \lean{ContinuousLinearMap.coerciveFiniteSection,ContinuousLinearMap.inner_coerciveFiniteSection,ContinuousLinearMap.re_inner_coerciveFiniteSection_le,ContinuousLinearMap.isUnit_of_re_inner_le,ContinuousLinearMap.isUnit_coerciveFiniteSection,ContinuousLinearMap.norm_inverse_le_of_re_inner_le,ContinuousLinearMap.norm_inverse_coerciveFiniteSection_le}\leanok
@@ -16077,7 +16667,6 @@ inverse bound.
 \begin{proof}
 \leanok
 \end{proof}
-
 
 \begin{theorem}[Convergence of coercive-plus-compact sections]
 \label{thm:coercive-compact-sections}\uses{thm:coercive-sections,thm:stable-compact-perturbation,thm:compact-l2-sections}
@@ -16094,7 +16683,6 @@ $P_Nu=u$, $P_N(A+K)u=P_Nf$.
 \leanok
 \end{proof}
 
-
 \begin{theorem}[Positive-real-part symbols]
 \label{thm:toeplitz-positive}\uses{thm:toeplitz-continuous}
 \lean{AddCircle.re_inner_continuousSymbolMultiplier_le,AddCircle.re_inner_continuousToeplitz_le,AddCircle.isUnit_continuousToeplitz_of_re_pos}\leanok
@@ -16106,8 +16694,6 @@ For $a>0$, $T_f$ is invertible.
 \leanok
 \end{proof}
 \end{supporting}
-
-
 
 \begin{theorem}[Stable continuous Toeplitz-plus-compact sections]
 \label{thm:toeplitz-stable-sections}\uses{thm:toeplitz-positive,thm:coercive-compact-sections,thm:compact-injective}
@@ -16125,8 +16711,7 @@ injectivity using the compact-perturbation criterion.
 \leanok
 \end{proof}
 
-
-\begin{supporting}[Reference details: Real Laurent operators and complex symbols and related results]
+\begin{supporting}[Real symbols and invertibility details]
 \begin{theorem}[Real Laurent operators and complex symbols]
 \label{thm:toeplitz-real-symbol}\uses{thm:toeplitz-symbol-product,thm:toeplitz-positive}
 \lean{lp.complexifyL2,lp.complexifyL2_apply,lp.complexifyL2_forwardShift,lp.complexifyL2_backwardShift,lp.complexifyL2_laurentShift,lp.complexifyL2_laurentToeplitz,lp.re_inner_complexifyL2,lp.inner_laurentToeplitz_le}\leanok
@@ -16139,7 +16724,6 @@ $\langle u,T_pu\rangle_{\mathbb R}\ge a\|u\|^2$ on real $\ell^2$.
 \begin{proof}
 \leanok
 \end{proof}
-
 
 \begin{theorem}[Injective compact perturbations are invertible]
 \label{thm:compact-injective}
@@ -16157,7 +16741,6 @@ and $K$ is compact, injectivity of $A+K$ implies invertibility.
 This is a direct application of the Fredholm alternative; it does not assert injectivity of a particular integral operator.
 }
 
-
 \begin{theorem}[Compact reciprocal affine diagonals]
 \label{thm:reciprocal-diagonals}\uses{thm:lp-compact-diagonal}
 \lean{lp.norm_reciprocalAffine_le_one,lp.reciprocalAffineDiagonal,lp.reciprocalAffineDiagonal_apply,lp.isCompactOperator_reciprocalAffineDiagonal}\leanok
@@ -16170,13 +16753,13 @@ is compact.
 \end{proof}
 \end{supporting}
 
-
-
 \chapter{First-kind Volterra equations}\label{chap:volterra-first-kind}
 \rvsummary{Preconditioning, uniqueness and convergence for polynomial and continuous kernels.}
 The integration diagonal provides a preconditioner for the Jacobi operator.
 We use it to prove uniqueness and finite-section convergence in the weighted
 solution spaces below, under the stated nonvanishing-diagonal conditions.
+
+\section{The data weight and Jacobi factors}\label{sec:volterra-first-kind-the-data-weight-and-jacobi-factors}
 
 \begin{definition}[First-order weighted coefficient space]
 \label{def:first-order-l2}
@@ -16243,7 +16826,7 @@ to the exact solution. Every candidate $v\in\ell^2$ has the exact error identity
 This is the constant-kernel diagonal problem, not yet the general polynomial-kernel solver.
 }
 
-\begin{supporting}[Reference details: Raw shifted Jacobi multiplication entries and related results]
+\begin{supporting}[Raw Jacobi factors and conditional stability]
 \begin{theorem}[Raw shifted Jacobi multiplication entries]
 \label{thm:shifted-jacobi-multiplication}\uses{thm:jacobi-recurrence,def:unit-jacobi-measure}
 \lean{Polynomial.shiftedJacobiOneZeroUpper,Polynomial.shiftedJacobiOneZeroDiag,Polynomial.shiftedJacobiOneZeroLower,Polynomial.X_mul_shiftedJacobi_one_zero_succ,Polynomial.X_mul_shiftedJacobi_one_zero_zero}\leanok
@@ -16261,7 +16844,6 @@ column is $xQ_0=a_0Q_1+b_0Q_0$.
 \leanok
 \end{proof}
 
-
 \begin{theorem}[Laurent symbols modulo compact operators]
 \label{thm:toeplitz-laurent-algebra}\uses{thm:toeplitz-product}
 \lean{lp.laurentToeplitz_one,lp.isCompactOperator_add_sub_laurentToeplitz,lp.isCompactOperator_mul_sub_laurentToeplitz,lp.isCompactOperator_pow_sub_laurentToeplitz}\leanok
@@ -16274,7 +16856,6 @@ the underlying integral equation.
 \leanok
 \end{proof}
 
-
 \begin{theorem}[Finite coefficients in square-summable space]
 \label{thm:finite-l2-embedding}
 \lean{lp.finsuppL2,lp.finsuppL2_apply,lp.finsuppL2_single,lp.finsuppL2_injective}\leanok
@@ -16285,7 +16866,6 @@ and is injective.
 \begin{proof}
 \leanok
 \end{proof}
-
 
 \begin{theorem}[Bounded raw Jacobi multiplication]
 \label{thm:raw-jacobi-l2}\uses{thm:reciprocal-diagonals,thm:shifted-jacobi-multiplication,thm:finite-l2-embedding,thm:toeplitz-shifts,thm:unit-jacobi-coordinates}
@@ -16305,7 +16885,6 @@ There is a bounded tridiagonal operator $H=J_0+C_H$ with $C_H$ compact.
 The reflected preconditioner identity for $H$ is Theorem~\ref{thm:raw-jacobi-preconditioner}.
 }
 
-
 \begin{theorem}[Exact reflected Jacobi preconditioning]
 \label{thm:raw-jacobi-preconditioner}\uses{thm:raw-jacobi-l2,thm:volterra-first-kind-diagonal}
 \lean{Polynomial.reflectedJacobiOneZeroL2_apply_zero,Polynomial.reflectedJacobiOneZeroL2_apply_succ,Polynomial.volterraRawDiagonal,Polynomial.volterraRawDiagonal_apply,Polynomial.volterraRawDiagonal_eq_weighted,Polynomial.volterraRawDiagonal_mul_reflectedJacobiOneZeroL2}\leanok
@@ -16324,7 +16903,6 @@ $D^{-1}$ as a bounded endomorphism of raw $\ell^2$.
 \leanok
 \end{proof}
 
-
 \begin{theorem}[The common Jacobi Laurent symbol]
 \label{thm:raw-jacobi-symbol}\uses{thm:toeplitz-laurent-algebra,thm:raw-jacobi-l2,thm:laurent-symbol-algebra}
 \lean{Polynomial.shiftedJacobiLaurentSymbol,Polynomial.laurentToeplitz_shiftedJacobiLaurentSymbol,Polynomial.isCompactOperator_shiftedJacobiOneZeroL2_sub_symbol,Polynomial.isCompactOperator_reflectedJacobiOneZeroL2_sub_symbol,Polynomial.isCompactOperator_reflectedJacobi_pow_mul_sub_symbol,Polynomial.shiftedJacobiLaurentSymbol_circle,Polynomial.shiftedJacobiLaurentSymbol_circle_mem_Icc}\leanok
@@ -16335,7 +16913,6 @@ On a circle with nonzero signed period the symbol is real, $t(z)=(1+\operatornam
 \begin{proof}
 \leanok
 \end{proof}
-
 
 \begin{theorem}[Polynomial Volterra factors and diagonal symbol]
 \label{thm:volterra-diagonal-toeplitz}\uses{thm:raw-jacobi-symbol}
@@ -16354,7 +16931,6 @@ $p_K(z)=K(\tau,\tau)$ where $\tau=(1+\operatorname{Re}z)/2\in[0,1]$.
 The integral realization is given in Theorem~\ref{thm:volterra-raw-l2-agreement}.
 }
 
-
 \begin{theorem}[Conditional first-kind coefficient stability]
 \label{thm:volterra-conditional-toeplitz-sections}\uses{thm:volterra-diagonal-toeplitz,thm:compact-injective,thm:coercive-compact-sections,thm:toeplitz-real-symbol}
 \lean{MvPolynomial.inner_volterraDiagonalToeplitz_le,MvPolynomial.isUnit_volterraPreconditionedL2_of_injective,MvPolynomial.eventually_isUnit_volterraPreconditionedL2_section,MvPolynomial.tendsto_volterraPreconditionedL2_section_solution}\leanok
@@ -16372,7 +16948,6 @@ right-hand sides $P_Ng$ converge in raw $\ell^2$ to $A_K^{-1}g$.
 \rvnote{thm:volterra-conditional-toeplitz-sections}{
 Theorem~\ref{thm:volterra-nonvanishing-sections} removes the injectivity hypothesis for polynomial kernels with nonvanishing diagonal.
 }
-
 
 \begin{theorem}[Differentiating polynomial Volterra kernels]
 \label{thm:volterra-polynomial-differentiation}\uses{def:volterra-continuous-kernel,thm:volterra-integral-input}
@@ -16394,7 +16969,6 @@ Reference: \cite{linz-volterra}, first-kind equations with differentiable kernel
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[First-kind uniqueness for integrable inputs]
 \label{thm:volterra-first-kind-uniqueness}\uses{thm:volterra-polynomial-differentiation}
@@ -16418,7 +16992,9 @@ $\|g(x)\|\le M\int_0^x\|g(y)\|\,dy$ on $[0,b]$ vanishes there.
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Injectivity of exact finite Proriol assembly and related results]
+\section{Uniqueness and reconstruction}\label{sec:volterra-first-kind-uniqueness-and-reconstruction}
+
+\begin{supporting}[Injectivity of exact finite Proriol assembly]
 \begin{theorem}[Injectivity of exact finite Proriol assembly]
 \label{thm:volterra-finite-injectivity}\uses{thm:volterra-first-kind-uniqueness,thm:volterra-coefficient-exact,thm:unit-jacobi-coordinates}
 \lean{MvPolynomial.eq_zero_of_volterraProriolCoefficients_eq_zero,MvPolynomial.injective_volterraProriolCoefficients}\leanok
@@ -16432,6 +17008,9 @@ square truncation or of its extension to infinite raw coefficient sequences.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Raw synthesis and reflection]
 \begin{theorem}[Raw shifted Jacobi synthesis]
 \label{thm:raw-jacobi-synthesis}\uses{thm:unit-jacobi-completeness,thm:finite-l2-embedding,thm:lp-compact-diagonal,thm:jacobi-norm}
 \lean{Polynomial.integral_sq_shiftedJacobi_one_zero,Polynomial.norm_shiftedJacobiOneZeroScale_le,Polynomial.shiftedJacobiOneZeroSynthesis,Polynomial.shiftedJacobiOneZeroSynthesis_single,Polynomial.shiftedJacobiOneZeroSynthesis_injective,Polynomial.shiftedJacobiOneZeroSynthesis_finsupp,Polynomial.tendsto_shiftedJacobiOneZeroSynthesis_projection}\leanok
@@ -16448,7 +17027,6 @@ coefficient truncations to a sequence converging to $Sc$ in $L^2(\mu)$.
 \end{proof}
 
 \rvnote{thm:raw-jacobi-synthesis}{No bounded inverse on its range or surjectivity is asserted.}
-
 
 \begin{theorem}[Ordered Volterra kernel algebra]
 \label{thm:volterra-ordered-algebra}\uses{thm:volterra-diagonal-toeplitz}
@@ -16516,6 +17094,9 @@ $\int f\,d\mu=4\int_0^1(1-t)f(t)\,dt$.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Weighted realisation and continuous rows]
 \begin{theorem}[Local integrability in raw Jacobi function space]
 \label{thm:jacobi-volterra-local-integrability}\uses{thm:jacobi-volterra-joint}
 \lean{Polynomial.ae_unitJacobiMeasure_one_zero_iff,Polynomial.integrableOn_coe_jacobiOneZeroLp}\leanok
@@ -16573,8 +17154,6 @@ on finite coefficient sequences.
 \leanok
 \end{proof}
 
-
-
 \begin{theorem}[Continuous kernels in the weighted reflected realization]
 \label{thm:continuous-jacobi-volterra}\uses{thm:volterra-l2,thm:jacobi-volterra-l2}
 \lean{Real.ae_reflected_mem_volterraTriangle,Real.jacobiVolterraL2Operator,Real.norm_jacobiVolterraL2Operator_le,Real.integrable_jacobiVolterra_pair,Real.inner_jacobiVolterraL2Operator_joint,Real.inner_jacobiVolterraL2Operator,Real.jacobiVolterraL2Operator_polynomial,Real.jacobiVolterraL2Operator_sub,Real.norm_jacobiVolterraL2Operator_sub_le}\leanok
@@ -16612,6 +17191,7 @@ convergent primitives for each such input.
 \end{proof}
 \end{supporting}
 
+\section{Regularity and convergence}\label{sec:volterra-first-kind-regularity-and-convergence}
 
 \begin{theorem}[First-kind uniqueness from absolutely continuous slices]
 \label{thm:volterra-ac-uniqueness}\uses{thm:volterra-first-kind-uniqueness,thm:integrable-derivative}
@@ -16632,7 +17212,7 @@ its Volterra integrals on the interval.
 \leanok
 \end{proof}
 
-\begin{supporting}[Reference details: Injectivity of the continuous weighted Volterra realization and related results]
+\begin{supporting}[Slice regularity, injectivity and convergence]
 \begin{theorem}[Injectivity of the continuous weighted Volterra realization]
 \label{thm:continuous-volterra-injective}\uses{thm:continuous-jacobi-volterra,thm:continuous-volterra-primitives,thm:volterra-ac-uniqueness}
 \lean{Real.volterraIntegral_eq_zero_of_jacobiVolterraL2Operator_eq_zero,Real.eq_zero_of_jacobiVolterraL2Operator_eq_zero,Real.injective_jacobiVolterraL2Operator}\leanok
@@ -16701,7 +17281,6 @@ operators and sections,
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[Polynomial first-kind convergence for a nonvanishing diagonal]
 \label{thm:volterra-nonvanishing-sections}\uses{thm:volterra-raw-injective-sections,thm:signed-finite-sections}
 \lean{MvPolynomial.exists_pos_volterra_diagonal_bound_or_neg,MvPolynomial.volterraPreconditionedL2_neg,MvPolynomial.isUnit_volterraPreconditionedL2,MvPolynomial.eventually_isUnit_volterraPreconditionedL2_section_of_nonvanishing,MvPolynomial.tendsto_volterraPreconditionedL2_section_solution_of_nonvanishing}\leanok
@@ -16720,8 +17299,7 @@ injectivity assumption.
 \leanok
 \end{proof}
 
-
-\begin{supporting}[Reference details: Weighted coefficient operator and classical solution and related results]
+\begin{supporting}[Weighted data and polynomial solves]
 \begin{definition}[Weighted coefficient operator and classical solution]
 \label{def:volterra-weighted-solution}\uses{def:invertible-index,thm:volterra-diagonal-toeplitz,thm:volterra-first-kind-diagonal}
 \lean{MvPolynomial.volterraWeightedL2,MvPolynomial.volterraWeightedSolution}\leanok
@@ -16752,7 +17330,6 @@ At every invertible cutoff, $u_{K,N}(q)$ has zero coefficients at indices $i\ge 
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[Weighted polynomial first-kind Volterra solves]
 \label{thm:volterra-weighted-solves}\uses{thm:inverse-residual-error,thm:volterra-nonvanishing-sections,thm:volterra-weighted-finite-solution}
@@ -16790,8 +17367,9 @@ as in the exact assembly theorem.
 The residual includes unresolved coordinates; no computable bound on the inverse norm is asserted here.
 }
 
+\section{Perturbations and nonpolynomial kernels}\label{sec:volterra-first-kind-perturbations-and-nonpolynomial-kernels}
 
-\begin{supporting}[Reference details: Quantitative perturbation and stable operator families and related results]
+\begin{supporting}[Perturbation and varying kernels]
 \begin{theorem}[Quantitative perturbation and stable operator families]
 \label{thm:norm-operator-perturbation}\uses{thm:inverse-residual-error}
 \lean{ContinuousLinearMap.isUnit_of_inverse_norm_mul_sub_lt_one,ContinuousLinearMap.norm_inverse_le_of_inverse_norm_mul_sub,ContinuousLinearMap.norm_inverse_solution_sub_le,ContinuousLinearMap.eventually_stable_of_norm_sub_tendsto_zero,ContinuousLinearMap.tendsto_inverse_apply_of_eventually_stable}\leanok
@@ -16857,7 +17435,6 @@ Theorem~\ref{thm:continuous-volterra-raw-bridge} identifies the coefficient limi
 }
 \end{supporting}
 
-
 \begin{theorem}[First-kind solves with approximate kernels and weighted data]
 \label{thm:volterra-approximate-weighted-solves}\uses{thm:volterra-weighted-solves,thm:approximate-coercive-sections,thm:invertible-index-continuity}
 \lean{MvPolynomial.exists_eventually_stable_volterraPreconditionedL2,MvPolynomial.isUnit_volterraPreconditionedL2_of_near,MvPolynomial.eventually_stable_approximateVolterraWeightedSection,MvPolynomial.approximateVolterraWeightedSolution_filter_neBot,MvPolynomial.tendsto_approximateVolterraWeightedSolution,MvPolynomial.volterraWeightedOperatorLimit_filter_neBot,MvPolynomial.tendsto_volterraWeightedSolution_of_operator_limit,MvPolynomial.norm_approximateVolterraWeightedSolution_error_le,MvPolynomial.tendsto_approximateVolterraWeightedSolution_synthesis,MvPolynomial.norm_volterraWeightedSolution_sub_le}\leanok
@@ -16890,16 +17467,7 @@ Reference: \cite[Section 2.7, Theorem 2.5 and Lemma 2.5]{gutleb-thesis}.
 \leanok
 \end{proof}
 
-
-
-
-
-
-
-
-
-
-\begin{supporting}[Reference details: Continuous-kernel identification of raw operator limits and related results]
+\begin{supporting}[Nonpolynomial limits and diagonal sign]
 \begin{theorem}[Continuous-kernel identification of raw operator limits]
 \label{thm:continuous-volterra-raw-bridge}\uses{thm:continuous-jacobi-volterra,thm:volterra-raw-l2-agreement,thm:volterra-kernel-majorant}
 \lean{Real.tendsto_polynomial_jacobiVolterraL2Operator,Real.jacobiVolterraL2Operator_raw_limit,Real.jacobiVolterraL2Operator_raw_series}\leanok
@@ -16962,7 +17530,6 @@ $S_N(A)=I-P_N+P_NAP_N$ is invertible and $\|S_N(A)^{-1}\|\le B$.
 \end{proof}
 \end{supporting}
 
-
 \begin{theorem}[Nonpolynomial first-kind Volterra convergence]
 \label{thm:continuous-volterra-solves}\uses{thm:continuous-volterra-raw-bridge,thm:volterra-limit-stability,thm:approximate-coercive-sections}
 \lean{Real.isUnit_and_stable_continuousVolterra,Real.tendsto_continuousVolterra_section_solution,Real.isUnit_and_stable_continuousVolterra_series}\leanok
@@ -16987,14 +17554,17 @@ stability of $A=\sum_n A_{q_n}$.
 These hypotheses give a sufficient nonpolynomial class; they do not assert preconditioned norm convergence for arbitrary continuous kernels.
 }
 
-
 \chapter{Series kernels and finite-data certificates}\label{chap:volterra-series}
 \rvsummary{Joint kernel/operator approximation and the exponential-kernel example.}
 Coefficient majorants bound both the kernel approximation error and the
 operator error. For the exponential kernel, these bounds give a residual
 certificate from finite data.
 
-\begin{supporting}[Reference details: Joint weights for kernel monomials and related results]
+For the finite exponential-kernel certificate go to
+Theorem~\ref{thm:volterra-exponential-certificate}.
+
+\section{Majorants and convergence}\label{sec:volterra-series-majorants-and-convergence}
+
 \begin{theorem}[Joint weights for kernel monomials]
 \label{thm:volterra-series-terms}\uses{thm:volterra-ordered-algebra}
 \lean{MvPolynomial.volterraSeriesTerm,MvPolynomial.eval_volterraSeriesTerm,MvPolynomial.volterraSeriesWeight,MvPolynomial.volterraSeriesWeight_nonneg,MvPolynomial.norm_eval_volterraSeriesTerm_le,MvPolynomial.volterraPreconditionedL2_seriesTerm,MvPolynomial.norm_volterraPreconditionedL2_seriesTerm_le,MvPolynomial.norm_volterraSeriesTerm_derivative_le}\leanok
@@ -17012,6 +17582,7 @@ $R\ge\|H\|$, $S\ge\|J\|$, its operator norm is at most $w_{R,S}(i,j,c)$.
 \leanok
 \end{proof}
 
+\begin{supporting}[Coefficient majorant and rectangle]
 \begin{definition}[Closed rectangles for kernel series]
 \label{def:volterra-series-box}
 \lean{MvPolynomial.volterraSeriesBox}\leanok
@@ -17049,6 +17620,9 @@ If $R,S\ge1$, this convergence holds at every point of the physical triangle $\D
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Physical convergence and extension]
 \begin{definition}[Classical physical kernel series]
 \label{def:volterra-series-kernel}\uses{def:volterra-series-kernel-input}
 \lean{MvPolynomial.volterraSeriesKernel}\leanok
@@ -17098,6 +17672,9 @@ admits a continuous extension to $\mathbb R^2$ agreeing on $B_{R,S}$.
 \leanok
 \end{proof}
 
+\end{supporting}
+
+\begin{supporting}[Operator convergence and ordering]
 \begin{definition}[Convergent Volterra operator-series data]
 \label{def:volterra-operator-series-input}\uses{thm:volterra-series-terms}
 \lean{MvPolynomial.VolterraSeriesOperatorInput}\leanok
@@ -17137,7 +17714,11 @@ On the domain where $\sum_n c_nH^{i_n}J^{j_n}$ is unconditionally summable in th
 \leanok
 \end{proof}
 
+\end{supporting}
 
+\section{Truncation and the exponential kernel}\label{sec:volterra-series-truncation-and-the-exponential-kernel}
+
+\begin{supporting}[Tail and cutoff]
 \begin{definition}[Summable Volterra tail data]
 \label{def:volterra-tail-input}\uses{thm:volterra-series-terms}
 \lean{MvPolynomial.VolterraSeriesTailInput}\leanok
@@ -17175,8 +17756,6 @@ If $R,S\ge1$, then $E_N\ge0$ for every $N$.
 \leanok
 \end{proof}
 \end{supporting}
-
-
 
 \begin{theorem}[Joint physical and operator approximation from coefficients]
 \label{thm:volterra-series-approximation}\uses{thm:volterra-series-kernel-input,def:volterra-series-kernel,thm:volterra-series-tail,thm:volterra-operator-series-input,def:volterra-series-operator}
@@ -17245,7 +17824,6 @@ operator-radius bounds and invertibility of that section.
 
 \rvnote{thm:volterra-series-solves}{The inverse norm and solution tail remain explicit; no numerical certificate for them is asserted.}
 
-
 \begin{supporting}[Reference details: The exponential kernel satisfies the coefficient criterion]
 \begin{theorem}[The exponential kernel satisfies the coefficient criterion]
 \label{thm:volterra-exponential-series}\uses{thm:volterra-series-kernel-input,def:volterra-series-kernel}
@@ -17263,7 +17841,6 @@ The pairing enumerates all exponent pairs.
 \leanok
 \end{proof}
 \end{supporting}
-
 
 \begin{theorem}[End-to-end exponential first-kind solves]
 \label{thm:volterra-exponential-solves}\uses{thm:volterra-series-solves,thm:volterra-exponential-series}
@@ -17289,7 +17866,6 @@ Reflection and endpoint averaging are those of $B_K$, and $S$ is synthesis from 
 \begin{proof}
 \leanok
 \end{proof}
-
 
 \begin{theorem}[Ordered exponential factorisation and full inverse bound]
 \label{thm:volterra-exponential-factor}\uses{thm:volterra-exponential-solves}
@@ -17344,8 +17920,9 @@ explicit bounds without an infinite tail sum.
 \leanok
 \end{proof}
 
+\section{Residual bounds and a finite certificate}\label{sec:volterra-series-residual-bounds-and-a-finite-certificate}
 
-\begin{supporting}[Reference details: Numerical bounds for the raw Jacobi factors and related results]
+\begin{supporting}[Numerical bounds for the raw Jacobi factors]
 \begin{theorem}[Numerical bounds for the raw Jacobi factors]
 \label{thm:raw-jacobi-norm-bounds}\uses{thm:raw-jacobi-l2}
 \lean{Polynomial.norm_shiftedJacobiToeplitzPart_le,Polynomial.norm_shiftedJacobiOneZeroL2_le,Polynomial.norm_reflectedJacobiOneZeroL2_le}\leanok
@@ -17363,6 +17940,8 @@ and reflected preconditioned factor $H$,
 \rvnote{thm:raw-jacobi-norm-bounds}{
 These are conservative bounds in the raw coefficient $\ell^2$ norm.
 }
+
+\end{supporting}
 
 \begin{theorem}[Full residual from rectangular Proriol assembly]
 \label{thm:volterra-finite-residual}\uses{thm:volterra-coefficient-bandwidth,thm:volterra-raw-finite-agreement}
@@ -17389,8 +17968,6 @@ system; those rows cannot generally be discarded.
 \begin{proof}
 \leanok
 \end{proof}
-\end{supporting}
-
 
 \begin{theorem}[Finite-data certificate for the exponential first-kind solve]
 \label{thm:volterra-exponential-certificate}\uses{thm:volterra-exponential-factor,thm:volterra-exponential-tail,thm:raw-jacobi-norm-bounds,thm:volterra-finite-residual}
@@ -17428,9 +18005,7 @@ its retained equations exactly.
 
 \rvnote{thm:volterra-exponential-certificate}{The data-tail bound is supplied explicitly; no finite-section inverse bound or floating-point rounding model is assumed.}
 
-
 Volterra operators through the triangle: see Theorems~\ref{thm:volterra-coefficient-exact}, \ref{thm:volterra-finite-approximation}, \ref{thm:volterra-l2-proriol}, \ref{thm:volterra-compact-sections}, \ref{thm:volterra-factorial-inverse}, \ref{thm:volterra-finite-section-solves}, \ref{thm:volterra-proriol-matrix-solves}, \ref{thm:volterra-first-kind-diagonal}, \ref{thm:volterra-first-kind-diagonal-solves}, \ref{thm:volterra-raw-l2-agreement}, \ref{thm:volterra-raw-injective-sections}, \ref{thm:volterra-nonvanishing-sections}, \ref{thm:volterra-series-solves}, \ref{thm:volterra-exponential-solves}, \ref{thm:volterra-exponential-factor}, \ref{thm:volterra-exponential-tail} and~\ref{thm:volterra-exponential-certificate}.
-
 
 \chapter{Roadmap and open targets}\label{chap:not-yet-covered}
 \rvsummary{Targets that are not yet fully formalised.}
@@ -17443,8 +18018,6 @@ infinite-dimensional factorizations, with explicit operator domains,
 invertibility assumptions and finite-section convergence statements.
 
 Reference: \cite[Section 2]{gutleb-olver-slevinsky}.
-
-
 
 \section{Proriol families on triangles and simplices}\label{thm:proriol-polynomials}
 Develop Proriol families on triangles and their simplex generalizations, including

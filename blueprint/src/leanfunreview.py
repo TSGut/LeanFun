@@ -67,6 +67,18 @@ def ProcessOptions(options, document):
                 status = status_for(node)
                 node.userdata['statement_review'] = status
                 node.userdata['review_icon'] = icon_for(node, status)
+        for key, labels in data.get('group_members', {}).items():
+            group, = [g for g in document.getElementsByTagName('readinggroup')
+                      if g.attributes['key'] == key]
+            # plasTeX uses the original TeX tag here, even for the shared thmenv template.
+            members = group.getElementsByTagName(
+                ('theorem', 'lemma', 'definition', 'corollary', 'proposition', 'conjecture'))
+            if [n.id for n in members] != labels:
+                raise ValueError(f'Inconsistent reading group membership: {key}')
+            group.userdata.update(
+                statement_review=data['groups'][key], members=labels, total=len(labels),
+                reviewed=sum(node_statuses[l] == 'reviewed-current' for l in labels),
+                declarations=sum(len(n.userdata.get('leandecls', [])) for n in members))
     document.addPostParseCallbacks(160, annotate)
 
     # Review banner for the README: human-reviewed, stale and LLM-only statements.

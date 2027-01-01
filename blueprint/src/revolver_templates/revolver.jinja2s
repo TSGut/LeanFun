@@ -79,6 +79,34 @@ name: thmenv
   {% endif %}
 </div>
 
+name: readinggroup
+{% set g = obj.userdata %}
+<div class="rv-group" id="reading-{{ obj.attributes.key|e }}" data-review="{{ g.statement_review }}">
+  <div class="rv-group-bar">
+    <div role="group" aria-label="Reading view" hidden>
+      <button type="button" data-view="read">Read</button>
+      <button type="button" data-view="statements">Statements ({{ g.total }})</button>
+      <button type="button" data-view="lean">Lean ({{ g.declarations }})</button>
+    </div>
+    <span class="rv-group-review">
+    {% if g.statement_review == 'reviewed-current' %}
+      🙂 Account and all {{ g.total }} statements human-reviewed
+    {% elif g.statement_review == 'stale' %}
+      🫥 Account review stale
+    {% else %}
+      Account awaiting review
+    {% endif %}
+    {% if g.statement_review != 'reviewed-current' %}
+      · {{ g.reviewed }} of {{ g.total }} statements reviewed
+    {% endif %}
+    </span>
+  </div>
+  {{ obj }}
+</div>
+
+name: readingtext
+<div class="rv-reading">{{ obj }}</div>
+
 name: supporting
 <details class="supporting">
   <summary>{% if obj.attributes.title %}{{ obj.attributes.title }}{% else %}Supporting results{% endif %}</summary>

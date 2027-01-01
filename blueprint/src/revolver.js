@@ -199,12 +199,51 @@
       window.addEventListener('popstate',render);render();
     }).catch(function(){info.textContent='The search index could not load. Reload to retry; try again shortly.';});
   }
+  // Keep a single copy of every statement, anchor and Lean declaration.
+  function groupView(group, view) {
+    group.dataset.view=view;
+    group.querySelectorAll('button[data-view]').forEach(function(button){
+      button.setAttribute('aria-pressed', String(button.dataset.view===view));
+    });
+    group.querySelectorAll('details.lean-block').forEach(function(block){
+      block.open=view==='lean';
+    });
+  }
+  function defaultView(group) {
+    return group.dataset.review==='stale' ? 'statements' : 'read';
+  }
+  document.querySelectorAll('.rv-group').forEach(function(group){
+    group.querySelector('[role="group"]').hidden=false;
+    groupView(group,defaultView(group));
+    group.querySelectorAll('button[data-view]').forEach(function(button){
+      button.addEventListener('click',function(){
+        var url=new URL(location.href);
+        url.searchParams.delete('decl');
+        url.searchParams.set('view',button.dataset.view);
+        url.hash=group.id;
+        history.pushState(null,'',url);
+        groupView(group,button.dataset.view);
+      });
+    });
+  });
   function reveal() {
     var id;try{id=decodeURIComponent(location.hash.slice(1));}catch(e){return;}
-    if(!id)return;
+    if(!id){
+      document.querySelectorAll('.rv-group').forEach(function(g){groupView(g,defaultView(g));});
+      return;
+    }
     var target=document.getElementById(id);if(!target)return;
-    var decl=new URLSearchParams(location.search).get('decl');
+    var params=new URLSearchParams(location.search), decl=params.get('decl');
     if(decl){var match=Array.from(target.querySelectorAll('[data-lean-name]')).find(function(n){return n.dataset.leanName===decl;});if(match)target=match;}
+    var group=target.closest('.rv-group');
+    if(group){
+      var view=params.get('view');
+      if(target!==group){
+        if(target.closest('.rv-reading'))view='read';
+        else view=target.closest('.lean-block')?'lean':'statements';
+      }
+      groupView(group,['read','statements','lean'].includes(view)?view:defaultView(group));
+    }
     for(var p=target.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
     if(target.tagName==='DETAILS')target.open=true;
     document.querySelectorAll('.rv-target').forEach(function(n){n.classList.remove('rv-target');});

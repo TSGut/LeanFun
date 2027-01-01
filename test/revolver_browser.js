@@ -39,6 +39,20 @@
     check(document.activeElement.dataset.leanName==='Polynomial.derivative_gegenbauer','matching declaration focused');
     document.getElementById('outer').open=false;dispatchEvent(new PopStateEvent('popstate'));
     check(document.getElementById('outer').open,'history navigation reveals target');
+    var group=document.getElementById('reading-fixture');
+    function visible(selector){return group.querySelector(selector).getClientRects().length>0;}
+    check(visible('.rv-reading')&&!visible('.theorem_thmwrapper'),'only the reading passage visible');
+    group.querySelector('button[data-view="lean"]').click();
+    check(visible('.lean-decl')&&!visible('.theorem_thmcontent')&&!visible('.rv-reading'),'direct Lean view');
+    history.replaceState(null,'','?view=lean#thm:first');api.reveal();
+    check(visible('.theorem_thmcontent')&&!visible('.lean-decl'),'theorem link opens exact statement');
+    history.replaceState(null,'','?decl=First#thm:first');api.reveal();
+    check(visible('.lean-decl')&&document.activeElement.dataset.leanName==='First','declaration link opens and focuses Lean');
+    group.querySelector('button[data-view="read"]').click();
+    check(visible('.rv-reading')&&!location.search.includes('decl'),'return to reading');
+    group.dataset.review='stale';
+    history.replaceState(null,'','?#reading-fixture');api.reveal();
+    check(visible('.theorem_thmcontent')&&!visible('.rv-reading'),'stale group opens on statements');
     report.textContent='PASS '+count+' browser assertions';report.dataset.result='pass';
   }catch(e){report.textContent='FAIL '+e.stack;report.dataset.result='fail';}
 })();

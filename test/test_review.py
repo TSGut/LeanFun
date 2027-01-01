@@ -228,6 +228,91 @@ class ReviewTests(unittest.TestCase):
 
 
 
+class ReadingGroupTests(unittest.TestCase):
+    book = r"""\begin{readinggroup}{identity}
+\begin{readingtext}Two identities.\end{readingtext}
+\begin{theorem}\label{one}\lean{ReviewFixture.identity}First.\end{theorem}
+\begin{proof}First proof.\end{proof}
+\begin{theorem}\label{two}\lean{ReviewFixture.constrained}Second.\end{theorem}
+\end{readinggroup}"""
+
+    def test_independent_approvals(self):
+        # Exercise the real parser, approval path, ledger and CI check without changing Lean.
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger, bp, status = (Path(tmp) / n for n in ('fixture.toml', 'book.tex', 'status.json'))
+            review.write_ledger(ledger, {})
+            bp.write_text(self.book)
+            base = ['--ledger', str(ledger), '--blueprint', str(bp), '--module', MODULE]
+            owner = ['--reviewer', 'test', '--fixture']
+            fingerprints = {}
+            def extract(names, *args):
+                return {n: dict(name=n, fingerprint=fingerprints.get(n, 'a'*64),
+                                rendered=n, external=[]) for n in names}
+            def run(*args):
+                with patch.object(review, 'extract', extract), patch.object(review.subprocess, 'run'), \
+                        patch.object(review, 'metadata', return_value=dict(
+                            git_commit='test', mathlib_commit='rev', toolchain='lean')):
+                    return review.main(base + list(args))
+            def states():
+                run('status', '--json', str(status))
+                data = json.loads(status.read_text())
+                ready = (data['groups']['identity'] != 'reviewed-current'
+                         and all(s == 'reviewed-current' for s in data['nodes'].values()))
+                self.assertEqual(data['ready_groups'], ['identity'] if ready else [])
+                return data['groups']['identity'], list(data['nodes'].values())
+            pending, ok, stale = 'unreviewed', 'reviewed-current', 'stale'
+            command = ['approve-group', 'identity', *owner]
+            self.assertEqual(states(), (pending, [pending, pending]))
+            run('approve', 'ReviewFixture.identity', *owner)
+            self.assertEqual(states(), (pending, [ok, pending]))
+            with self.assertRaisesRegex(ValueError, 'review these statements first: two'):
+                run(*command)
+            with patch('sys.stderr'), self.assertRaises(SystemExit):
+                run(*command, '--include-statements')
+            self.assertEqual(states(), (pending, [ok, pending]))
+            run('approve', 'ReviewFixture.constrained', *owner)
+            self.assertEqual(states(), (pending, [ok, ok]))
+            previous = review.load_ledger(ledger)
+            run(*command)
+            self.assertEqual(states(), (ok, [ok, ok]))
+            bp.write_text(self.book.replace('First proof.', 'Another proof.').replace('Two ', 'Two\n'))
+            self.assertEqual(states(), (ok, [ok, ok]))
+            bp.write_text(self.book.replace('Two identities.', 'Edited.'))
+            self.assertEqual(states(), (stale, [ok, ok]))
+            with patch('builtins.print'):
+                self.assertEqual(run('check'), 1)
+            run(*command)
+            self.assertEqual(review.load_ledger(ledger), previous)
+            fingerprints['ReviewFixture.identity'] = 'b'*64
+            self.assertEqual(states(), (stale, [stale, ok]))
+            with self.assertRaisesRegex(ValueError, 'review these statements first: one'):
+                run(*command)
+            run('approve', 'ReviewFixture.identity', *owner)
+            self.assertEqual(states(), (stale, [ok, ok]))
+            bp.write_text(self.book.replace('First.', 'Changed.'))
+            self.assertEqual(states(), (stale, [stale, ok]))
+            snapshot = ledger.read_bytes()
+            with self.assertRaisesRegex(ValueError, 'review these statements first: one'):
+                run(*command)
+            self.assertEqual(ledger.read_bytes(), snapshot)
+            run('approve', 'ReviewFixture.identity', *owner)
+            self.assertEqual(states(), (stale, [ok, ok]))
+            run(*command)
+            self.assertEqual(states(), (ok, [ok, ok]))
+            bp.write_text('')
+            with patch('builtins.print'):
+                self.assertEqual(run('check'), 1)
+
+    def test_order_and_membership(self):
+        group = {'members': ['A', 'B'], 'text': 'Both'}
+        nodes, texts = {'A': ['a'], 'B': ['b']}, {'A': 'First', 'B': 'Second'}
+        old = review.group_record(group, nodes, texts, {})
+        for members in (['B', 'A'], ['A']):
+            record = review.group_record(dict(group, members=members), nodes, texts, {})
+            self.assertEqual(review.group_status(old, record, ['reviewed-current'] * len(members)),
+                             'stale')
+
+
 class PathCaseTests(unittest.TestCase):
     def test_executable_root_matches_git_case(self):
         """Git's spelling is authoritative even on case-insensitive filesystems."""

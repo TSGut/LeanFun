@@ -122,6 +122,28 @@ body.rv-graph-page > header h1 { position: static; margin: 0; white-space: nowra
 .rv-cover-logo { display: block; width: min(16em, 60%); height: auto; margin: 1.5em auto 1em; }
 
 /* Lean statement boxes. */
+.rv-group { margin: 1.4rem 0; border-block: 1px solid var(--rv-box); padding: .85rem 0; }
+.rv-group-bar { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.2rem; }
+.rv-group-bar [role="group"]:not([hidden]) { display: flex; flex-wrap: wrap; gap: .3rem; }
+.rv-group-bar button {
+  background: var(--rv-bg); color: var(--rv-link); cursor: pointer;
+  border: 1px solid var(--rv-box); border-radius: .3rem; padding: .4rem .7rem;
+  font: 500 .9rem system-ui, sans-serif;
+}
+.rv-group-bar button[aria-pressed="true"] { background: #195a97; border-color: #195a97; color: white; }
+.rv-group-review { font: .85rem system-ui, sans-serif; color: var(--rv-muted); }
+.rv-reading { margin: 1em 0 .5em; }
+@media screen {
+  .rv-group[data-view="read"] [class*="_thmwrapper"],
+  .rv-group[data-view="statements"] .rv-reading,
+  .rv-group[data-view="statements"] .lean-block,
+  .rv-group[data-view="lean"] .rv-reading,
+  .rv-group[data-view="lean"] [class*="_thmcontent"],
+  .rv-group[data-view="lean"] .lean-block-title { display: none; }
+}
+@media print {
+  .rv-group-bar, .rv-reading, .rv-group .lean-block { display: none; }
+}
 .lean-block { margin: .6em 0 .2em; border-left: 3px solid var(--rv-accent); padding: .2em 0 .2em .7em; }
 .lean-block-title { cursor: pointer; font-size: .85em; color: var(--rv-accent); }
 .lean-statement { margin: .3em 0; padding: .5em .7em; background: var(--rv-code); color: var(--rv-text); overflow-x: auto; font-size: .85em; white-space: pre; }

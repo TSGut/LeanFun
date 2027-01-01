@@ -24,6 +24,15 @@ def prepare():
 <details id="outer"><summary>Supporting</summary><div id="target"><details id="formal"><summary>Formalisation</summary>
 <details id="related"><summary>Related</summary><div data-lean-name="Polynomial.derivative_gegenbauer">Statement</div></details>
 </details></div></details><pre id="test-report">RUNNING</pre></main>'''
+    body+=f'<link rel="stylesheet" href="{(ROOT/"blueprint/src/revolver.css").as_uri()}">'
+    body+='''<div class="rv-group" id="reading-fixture" data-review="unreviewed">
+    <div class="rv-group-bar"><div role="group" hidden><button data-view="read">Read</button>
+    <button data-view="statements">Statements</button><button data-view="lean">Lean</button></div></div>
+    <div class="rv-reading">Shared account</div>
+    <div class="theorem_thmwrapper" id="thm:first"><div class="theorem_thmcontent">First</div>
+    <details class="lean-block"><summary class="lean-block-title">Lean</summary>
+    <div class="lean-decl" data-lean-name="First">First declaration</div></details></div>
+    </div>'''
     body+=f'<script src="{(ROOT/"blueprint/src/revolver.js").as_uri()}"></script>'
     body+=f'<script src="{(ROOT/"test/revolver_browser.js").as_uri()}"></script></body></html>'
     (out/'index.html').write_text(body)

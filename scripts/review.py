@@ -36,22 +36,41 @@ def normalise_text(text):
     return ' '.join(BOOKKEEPING.sub(' ', text).split())
 
 
-def blueprint(path=None, with_text=False):
+def blueprint(path=None, with_text=False, with_groups=False):
     text = source_text(path or ROOT / 'blueprint/src/content.tex')
     names = set()
     nodes = {}
     texts = {}
+    groups = {}
+    group = None
     # Node labels belong to theorem-like environments, not chapter/equation labels.
     stack = []
     node_kinds = {'theorem', 'definition', 'lemma', 'corollary', 'proposition', 'conjecture'}
     for m in re.finditer(r'\\(begin|end|label|lean)\{([^}]+)\}', text):
         cmd, value = m[1], m[2].strip()
         if cmd == 'begin':
+            if value == 'readinggroup':
+                key = re.match(r'\{([a-z][a-z0-9-]*)\}', text[m.end():])
+                if group or not key or key[1] in groups:
+                    raise ValueError('invalid, duplicate or nested reading group')
+                group = groups[key[1]] = {'members': [], 'text': ''}
+            elif value == 'readingtext' and (not group or group['text'] or group['members']):
+                raise ValueError('expected a single reading text before the group members')
             stack.append({'kind': value, 'label': None, 'decls': [], 'start': m.end()})
         elif cmd == 'end':
             if stack:
                 frame = stack.pop()
+                if value == 'readingtext':
+                    group['text'] = ' '.join(text[frame['start']:m.start()].split())
+                elif value == 'readinggroup':
+                    if not group or not group['text'] or len(group['members']) < 2:
+                        raise ValueError('a group needs reading text and at least two statements')
+                    group = None
                 if frame['kind'] in node_kinds and frame['label']:
+                    if group:
+                        if not frame['decls'] or frame['label'] in nodes:
+                            raise ValueError('group members need unique labels and Lean links')
+                        group['members'].append(frame['label'])
                     nodes[frame['label']] = frame['decls']
                     texts[frame['label']] = normalise_text(text[frame['start']:m.start()])
         elif cmd == 'label':
@@ -64,6 +83,10 @@ def blueprint(path=None, with_text=False):
                 if frame['kind'] in node_kinds:
                     frame['decls'].extend(ds)
                     break
+    if group:
+        raise ValueError('unclosed reading group')
+    if with_groups:
+        return sorted(names), nodes, texts, groups
     if with_text:
         return sorted(names), nodes, texts
     return sorted(names), nodes
@@ -75,9 +98,9 @@ def book_for(name, nodes, texts):
     return labels, [texts[label] for label in labels]
 
 
-def load_ledger(path):
+def load_ledger(path, with_groups=False):
     data = tomllib.loads(path.read_text())
-    if data.get('schema') not in (1, 2):
+    if data.get('schema') not in (1, 2, 3):
         raise ValueError('unsupported ledger schema')
     entries = data.get('statements', [])
     result = {}
@@ -103,18 +126,37 @@ def load_ledger(path):
                     and all(isinstance(x, str) for x in nodes + texts)):
                 raise ValueError('book_nodes and book_texts must be equal-length lists of strings')
         result[entry['name']] = entry
-    return result
+    groups = {}
+    for entry in data.get('groups', []):
+        fields = ('name', 'text', 'fingerprint', 'reviewer', 'date', 'git_commit')
+        if not all(isinstance(entry.get(k), str) and entry[k] for k in fields):
+            raise ValueError('incomplete group review')
+        if entry['name'] in groups or not re.fullmatch(r'[0-9a-f]{64}', entry['fingerprint']):
+            raise ValueError('duplicate or invalid group review')
+        members = entry.get('members')
+        if (not isinstance(members, list) or len(members) < 2
+                or not all(isinstance(m, str) and m for m in members)
+                or len(set(members)) != len(members)):
+            raise ValueError('invalid group members')
+        datetime.date.fromisoformat(entry['date'])
+        groups[entry['name']] = entry
+    return (result, groups) if with_groups else result
 
 
-def write_ledger(path, entries):
+def write_ledger(path, entries, groups=None):
     # JSON strings and arrays of strings are valid TOML basic strings/arrays.
-    parts = ['# Owner-maintained statement approvals.', 'schema = 2', '']
+    parts = ['# Owner-maintained statement approvals.', 'schema = 3' if groups else 'schema = 2', '']
     if not entries:
         parts.append('statements = []')
     for name in sorted(entries):
         parts.append('[[statements]]')
         parts.extend(f'{k} = {json.dumps(v, ensure_ascii=False)}'
                      for k, v in entries[name].items())
+        parts.append('')
+    for name in sorted(groups or {}):
+        parts.append('[[groups]]')
+        parts.extend(f'{k} = {json.dumps(v, ensure_ascii=False)}'
+                     for k, v in groups[name].items())
         parts.append('')
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(mode='w', dir=path.parent, suffix='.tmp', delete=False) as f:
@@ -187,6 +229,23 @@ def node_status(names, statuses):
     return 'unreviewed'
 
 
+def group_record(group, nodes, texts, current):
+    """Bind the account to the ordered clauses and their Lean meanings, never review dates."""
+    clauses = [(label, texts[label], [(n, current.get(n, {}).get('fingerprint'))
+                                      for n in nodes[label]]) for label in group['members']]
+    digest = hashlib.sha256(json.dumps(clauses, ensure_ascii=False).encode()).hexdigest()
+    return dict(group, fingerprint=digest)
+
+
+def group_status(old, record, member_statuses):
+    if not old:
+        return 'unreviewed'
+    if (not record or not member_statuses or any(s != 'reviewed-current' for s in member_statuses)
+            or any(old.get(k) != v for k, v in record.items())):
+        return 'stale'
+    return 'reviewed-current'
+
+
 def statement_diff(old, new):
     before = old['rendered']
     after = new['rendered'] if new and not new.get('missing') else '[declaration missing]'
@@ -229,19 +288,30 @@ def main(argv=None):
     diff = sub.add_parser('diff'); diff.add_argument('name')
     approve = sub.add_parser('approve')
     approve.add_argument('names', nargs='+')
-    approve.add_argument('--reviewer', required=True)
-    approve.add_argument('--fixture', action='store_true', help='test fixture ledger only')
+    grouped = sub.add_parser('approve-group', help='review prose after every member has a current review')
+    grouped.add_argument('group')
+    for cmd in (approve, grouped):
+        cmd.add_argument('--reviewer', required=True)
+        cmd.add_argument('--fixture', action='store_true', help='test fixture ledger only')
     args = parser.parse_args(argv)
     snapshot = source_snapshot(args.module)
-    names, nodes, texts = blueprint(args.blueprint, with_text=True)
+    names, nodes, texts, groups = blueprint(args.blueprint, with_groups=True)
     if args.command == 'names':
         print('\n'.join(names)); return 0
     ledger_bytes = args.ledger.read_bytes()
-    entries = load_ledger(args.ledger)
+    entries, approvals = load_ledger(args.ledger, with_groups=True)
     meta = metadata()
     # Unreviewed names need no extraction. Rebuild before checking any recorded
     # fingerprint or preparing an approval; checkdecls checks all blueprint links.
     requested = set(entries)
+    reviewing_group = args.command == 'approve-group'
+    if reviewing_group:
+        if args.group not in groups:
+            raise ValueError('unknown reading group: ' + args.group)
+        group = groups[args.group]
+        missing = [label for label in group['members'] if any(n not in entries for n in nodes[label])]
+        if missing:
+            raise ValueError('review these statements first: ' + ', '.join(missing))
     if args.command == 'approve': requested.update(args.names)
     if args.command == 'diff' and args.name in entries: requested.add(args.name)
     if requested:
@@ -256,37 +326,58 @@ def main(argv=None):
     books = {n: book_for(n, nodes, texts) for n in requested | set(names)}
     statuses = {n: state(entries.get(n), current.get(n), meta, books[n])
                 for n in requested | set(names)}
+    node_states = {label: node_status(ds, statuses) for label, ds in nodes.items()}
+    records = {key: group_record(g, nodes, texts, current) for key, g in groups.items()}
+    group_states = {key: group_status(approvals.get(key), records.get(key),
+                    [node_states[l] for l in groups.get(key, {}).get('members', [])])
+                    for key in sorted(groups.keys() | approvals.keys())}
+    blocked = {key: [l for l in g['members'] if node_states[l] != 'reviewed-current']
+               for key, g in groups.items()}
+    ready_groups = [key for key in groups if not blocked[key] and group_states[key] != 'reviewed-current']
     warnings = [f'{n}: Mathlib revision changed ({old["mathlib_commit"]} → {meta["mathlib_commit"]})'
                 for n, old in entries.items() if old['mathlib_commit'] != meta['mathlib_commit']]
     for warning in warnings: print('WARNING: ' + warning, file=sys.stderr)
-    if args.command == 'approve':
-        if any(current[n].get('missing') for n in args.names):
+    if args.command == 'approve' or reviewing_group:
+        if reviewing_group and blocked[args.group]:
+            raise ValueError('review these statements first: ' + ', '.join(blocked[args.group]))
+        if not reviewing_group and any(current[n].get('missing') for n in args.names):
             raise ValueError('cannot approve a missing declaration')
         real = (ROOT / 'review/statements.toml').resolve()
         if args.fixture:
             if not args.module or not args.module.startswith('ReviewTests.') or args.ledger.resolve() == real:
                 raise ValueError('--fixture requires a ReviewTests module and a separate fixture ledger')
         else:
-            if args.module:
-                raise ValueError('fixture modules cannot approve the real project')
+            if args.module or args.blueprint:
+                raise ValueError('fixture modules or alternate blueprints cannot approve the real project')
             if not sys.stdin.isatty():
                 raise ValueError('owner approval requires an interactive terminal')
-            for n in args.names:
-                print(current[n]['rendered'])
-                for label, text in zip(*books[n]):
-                    print(f'  book [{label}]: {text}')
-            if input('Owner only: type "I reviewed these statements" to approve: ') != 'I reviewed these statements':
+            if reviewing_group:
+                print(f"Grouped account [{args.group}]\n{group['text']}")
+                print('Compare the account with these previously reviewed statements.')
+                for label in group['members']:
+                    print(f'\n[{label}] {texts[label]}')
+            else:
+                for n in args.names:
+                    print(current[n]['rendered'])
+                    for label, text in zip(*books[n]):
+                        print(f'  book [{label}]: {text}')
+            phrase = 'I reviewed this account' if reviewing_group else 'I reviewed these statements'
+            if input(f'Owner only: type "{phrase}" to approve: ') != phrase:
                 raise ValueError('approval cancelled')
-        for n in args.names:
-            item = current[n]
-            entries[n] = {k: item[k] for k in ('name', 'fingerprint', 'rendered', 'external')}
-            entries[n].update(meta, reviewer=args.reviewer, date=datetime.date.today().isoformat(),
-                              book_nodes=books[n][0], book_texts=books[n][1])
+        if reviewing_group:
+            approvals[args.group] = dict(records[args.group], name=args.group, reviewer=args.reviewer,
+                                         date=datetime.date.today().isoformat(), git_commit=meta['git_commit'])
+        else:
+            for n in args.names:
+                item = current[n]
+                entries[n] = {k: item[k] for k in ('name', 'fingerprint', 'rendered', 'external')}
+                entries[n].update(meta, reviewer=args.reviewer, date=datetime.date.today().isoformat(),
+                                  book_nodes=books[n][0], book_texts=books[n][1])
         if snapshot != source_snapshot(args.module):
             raise RuntimeError('sources changed while reviewing; rebuild and retry')
         if args.ledger.read_bytes() != ledger_bytes:
             raise RuntimeError("ledger changed while reviewing; retry")
-        write_ledger(args.ledger, entries)
+        write_ledger(args.ledger, entries, approvals)
         return 0
     if args.command == 'diff':
         if args.name not in entries: print('Unreviewed: ' + args.name)
@@ -299,9 +390,17 @@ def main(argv=None):
             print('STALE: ' + n)
             print(report(entries[n], current.get(n), books[n]))
         print(f'{len(entries)} ledger entries; {len(stale)} stale.')
-        return int(bool(stale))
+        stale_groups = [key for key, status in group_states.items() if status == 'stale']
+        for key in stale_groups:
+            print('STALE group: ' + key)
+            print('Reviewed:', approvals[key]['text'])
+            print('Current:', groups.get(key, {}).get('text', '[removed]'))
+            print('Check the ordered members and their statement reviews:', approvals[key]['members'])
+        return int(bool(stale or stale_groups))
     data = {'schema': 1, 'declarations': {n: statuses[n] for n in names},
-            'nodes': {n: node_status(ds, statuses) for n, ds in nodes.items()},
+            'nodes': node_states, 'groups': group_states,
+            'ready_groups': ready_groups,
+            'group_members': {key: g['members'] for key, g in groups.items()},
             'warnings': warnings}
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
@@ -309,6 +408,8 @@ def main(argv=None):
     else:
         for n in names: print(f'{statuses[n]:18} {n}')
         for n, s in data['nodes'].items(): print(f'node {s:18} {n}')
+        for n, s in group_states.items():
+            print(f'group {s:18} {n}' + (' (ready for prose review)' if n in ready_groups else ''))
     return 0
 
 

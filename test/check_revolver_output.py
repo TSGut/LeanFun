@@ -35,6 +35,28 @@ def main():
     for label,e in indexed.items():
         assert e['math'] and e['text'], label
         assert e['role']==catalog[label]['role'], label
+    # Every account keeps one copy of each canonical destination and its own status.
+    status = json.loads((ROOT/'review/status.json').read_text())
+    for key, labels in status['group_members'].items():
+        filename = urlsplit(indexed[labels[0]]['url']).path
+        page = (directory / filename).read_text()
+        anchor = f'id="reading-{key}"'
+        assert page.count(anchor) == 1, key
+        guide = re.search(r'<nav class="rv-chapter-guide".*?</nav>', page, re.S)[0]
+        assert all(f'#{label}"' not in guide for label in labels), key
+        if key == 'gaussian-quadrature':
+            assert guide.count(f'href="#reading-{key}"') == 1, key
+        group = page.split(anchor, 1)[1]
+        assert group.startswith(f' data-review="{status["groups"][key]}"'), key
+        header, body = group.split('class="rv-reading"', 1)
+        assert f'Statements ({len(labels)})' in header, key
+        assert f'Lean ({sum(len(indexed[l]["lean"]) for l in labels)})' in header, key
+        reading = body.split('_thmwrapper', 1)[0]
+        for label in labels:
+            assert urlsplit(indexed[label]['url']).path == filename, label
+            assert f'#{label}"' in reading and page.count(f'id="{label}"') == 1, label
+        if status['groups'][key] == 'reviewed-current':
+            assert all(indexed[label]['review'] == 'reviewed-current' for label in labels), key
     source = (ROOT/'blueprint/src/content.tex').read_text()
     for label, note in source_notes(source).items():
         assert mathematical_source(note) in indexed[label]['math'], f'Unsearchable commentary: {label}'

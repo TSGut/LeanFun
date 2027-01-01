@@ -90,6 +90,16 @@ class supporting(Environment):
     blockType = True
 
 
+class readinggroup(Environment):
+    """An alternative reading of consecutive, independently addressable nodes."""
+    args = 'key:str'
+    blockType = True
+
+
+class readingtext(Environment):
+    blockType = True
+
+
 class juliacode(verbatim):
     """Julia examples, highlighted without executing their contents."""
 
@@ -187,7 +197,10 @@ def ProcessOptions(options, document):
                 # Index introductory prose only, never embedded proof/source boxes.
                 intro = []
                 for child in section.childNodes or []:
-                    if getattr(child, 'nodeName', '') in ('theorem','definition','lemma','corollary','supporting','section','chapter'): break
+                    if getattr(child, 'nodeName', '') in ('thmenv', 'theorem', 'definition', 'lemma',
+                                                          'corollary', 'supporting', 'readinggroup',
+                                                          'section', 'chapter'):
+                        break
                     intro.append(text(child))
                 entries.append(dict(kind=tag.capitalize(), ref=text(getattr(section, 'ref', '')),
                     title=text(section.title), label=getattr(section, 'id', ''), url=section.url,
@@ -206,9 +219,21 @@ def ProcessOptions(options, document):
 
     def chapter_guides():
         nodes = {n.id: n for g in document.userdata['dep_graph']['graphs'].values() for n in g.nodes}
+        grouped = {}
+        for group in document.getElementsByTagName('readinggroup'):
+            # Use the opening bold title in the reading passage for the chapter guide.
+            passage, = group.getElementsByTagName('readingtext')
+            heading = passage.getElementsByTagName('textbf')[0].textContent.strip().rstrip('.')
+            link = dict(url='#reading-' + group.attributes['key'], title=html.escape(heading))
+            for label in group.userdata['members']:
+                grouped[label] = link
         for section in document.getElementsByTagName('chapter'):
-            selected = [nodes[label] for label, meta in catalog.items()
-                        if meta['chapter'] == section.id and meta['role'] == 'main']
+            selected = []
+            for label, meta in catalog.items():
+                if meta['chapter'] == section.id and meta['role'] == 'main':
+                    item = grouped.get(label, nodes[label])
+                    if not selected or selected[-1] is not item:
+                        selected.append(item)
             section.userdata['rv_main'] = selected if len(selected) <= 10 else selected[:7] + selected[-3:]
             section.userdata['rv_count'] = sum(meta['chapter'] == section.id for meta in catalog.values())
     document.addPostParseCallbacks(172, chapter_guides)

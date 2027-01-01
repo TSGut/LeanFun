@@ -1,5 +1,5 @@
 # Owner-maintained statement approvals.
-schema = 2
+schema = 3
 
 [[statements]]
 name = "AnalyticOnOpen"
@@ -1365,4 +1365,31 @@ reviewer = "Timon S. Gutleb"
 date = "2027-01-01"
 book_nodes = ["thm:open-domain-derivative-value"]
 book_texts = ["[Classical derivative value characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, and let $n\\in\\mathbb N$. For $f\\in\\mathcal D^n(U)$, there exists a derivative chain of order $n$ from $f$ to $D_U^nf$. Moreover, for every $g:U\\to\\mathbb K$, \\[ D_U^nf=g \\quad\\Longleftrightarrow\\quad \\text{there exists a derivative chain of order }n\\text{ from }f\\text{ to }g. \\] In particular, $D_U^0f=f$."]
+
+[[groups]]
+members = ["def:open-domain-iterated-derivative", "thm:open-domain-iterated-derivative", "def:open-domain-derivative-value"]
+text = "\\textbf{Derivative chains.} Let $U$ be open in a nontrivially normed field $\\mathbb K$ (for example $\\mathbb R$ or $\\mathbb C$), and let $n\\in\\mathbb N$. We write $D_U^n f=g$ if there are functions $f_0=f,\\ldots,f_n=g$ from $U$ to $\\mathbb K$ with $f_{j+1}(x)=f_j'(x)$ for every $j<n$ and every $x\\in U$ (\\ref{def:open-domain-iterated-derivative}). Order zero means $g=f$. Each further step differentiates the last function throughout $U$, and the final function, when it exists, is unique (\\ref{thm:open-domain-iterated-derivative}). Writing $\\mathcal D^n(U)$ for the functions admitting such a chain, we obtain the operator $D_U^n:\\mathcal D^n(U)\\to(U\\to\\mathbb K)$ taking $f$ to $g$ (\\ref{def:open-domain-derivative-value})."
+fingerprint = "e09514219226ded81bb8d496276eafcf25d5086c66312943c24b4a74a26c6c5b"
+name = "derivative-chains"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-01"
+git_commit = "a19e134b0a1f5d1fcdcdacd2e4551aa0db0da1f4"
+
+[[groups]]
+members = ["def:open-domain-derivative", "thm:open-domain-derivative"]
+text = "\\textbf{Differentiating on an open set.} Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open and let $x\\in U$. A function $f:U\\to\\mathbb K$ has derivative $d\\in\\mathbb K$ at $x$ if some extension $F:\\mathbb K\\to\\mathbb K$ of $f$ has derivative $d$ at $x$ (\\ref{def:open-domain-derivative}). Every extension then has this same derivative. If $g:U\\to\\mathbb K$ has derivative $e$ there and $c\\in\\mathbb K$, the derivatives of $fg$ and $cf$ at $x$ are respectively $d\\,g(x)+f(x)e$ and $cd$ (\\ref{thm:open-domain-derivative})."
+fingerprint = "6a4f9c4884ea6371a3ec5287579d868774a7d7e031aa9ea4b8636d8460a33521"
+name = "first-derivatives"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-01"
+git_commit = "a19e134b0a1f5d1fcdcdacd2e4551aa0db0da1f4"
+
+[[groups]]
+members = ["def:gegenbauer-measure", "thm:gegenbauer-measure-characterisation"]
+text = "\\textbf{The Gegenbauer measure.} For $\\lambda\\in\\mathbb R$, let \\[ w_\\lambda=w_{\\lambda-1/2,\\lambda-1/2} \\] be the symmetric Jacobi weight on $(-1,1)$, and put $\\mu_\\lambda=\\mu_{w_\\lambda}$ (\\ref{def:gegenbauer-measure}). For $x\\in(-1,1)$, we have \\[ w_\\lambda(x)=(1-x^2)^{\\lambda-1/2}. \\] A real-valued function $f$ is $\\mu_\\lambda$-integrable if and only if $w_\\lambda f$ is Lebesgue-integrable on $(-1,1)$, in which case (\\ref{thm:gegenbauer-measure-characterisation}) \\[ \\int f\\,d\\mu_\\lambda =\\int_{x\\in(-1,1)}(1-x^2)^{\\lambda-1/2}f(x)\\,dx . \\] For the classical weight, see \\cite[Table 18.3.1]{dlmf}."
+fingerprint = "703e58216c73314436845f295cd8b4a9682fbca069738b005f931468c831a8fa"
+name = "gegenbauer-measure"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-01"
+git_commit = "a19e134b0a1f5d1fcdcdacd2e4551aa0db0da1f4"
 
