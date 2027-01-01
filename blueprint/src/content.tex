@@ -284,10 +284,15 @@ for every $n\in\mathbb N$.
 \begin{theorem}[Classical derivative value characterisation]
 \label{thm:open-domain-derivative-value}\uses{def:open-domain-derivative-value}
 \lean{iteratedDerivOnOpen_spec, iteratedDerivOnOpen_eq_iff, iteratedDerivOnOpen_zero}\leanok
-Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or $\mathbb C$).
-For $f\in\mathcal D^n(U)$, the function $D_U^nf$ belongs to an actual
-order-$n$ derivative chain starting at $f$. A function $g:U\to\mathbb K$
-equals $D_U^nf$ if and only if it is the final function of such a chain.
+Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or
+$\mathbb C$), let $U\subseteq\mathbb K$ be open, and let $n\in\mathbb N$.
+For $f\in\mathcal D^n(U)$, there exists a derivative chain of order $n$
+from $f$ to $D_U^nf$. Moreover, for every $g:U\to\mathbb K$,
+\[
+D_U^nf=g
+\quad\Longleftrightarrow\quad
+\text{there exists a derivative chain of order }n\text{ from }f\text{ to }g.
+\]
 In particular, $D_U^0f=f$.
 \end{theorem}
 \begin{proof}
@@ -297,10 +302,10 @@ In particular, $D_U^0f=f$.
 \begin{theorem}[Open-domain analyticity characterisation]
 \label{thm:open-domain-analytic}\uses{def:open-domain-analytic}
 \lean{analyticOnOpen_iff}\leanok
-Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or $\mathbb C$).
-For every extension $F$ agreeing with $f$ on $U$, analyticity of $f$ on
-its open domain is equivalent to analyticity of $F$ at every point of $U$.
-Thus the condition is independent of the extension away from $U$.
+Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or
+$\mathbb C$), let $U\subseteq\mathbb K$ be open, and let $f:U\to\mathbb K$.
+For every $F:\mathbb K\to\mathbb K$ satisfying $F(y)=f(y)$ for all $y\in U$,
+$f$ is analytic on $U$ if and only if $F$ is analytic at every point of $U$.
 \end{theorem}
 \begin{proof}
 \leanok
@@ -309,8 +314,20 @@ Thus the condition is independent of the extension away from $U$.
 \begin{theorem}[Restriction and truncation of derivative chains]
 \label{thm:open-domain-derivative-restriction}\uses{thm:open-domain-derivative-value}
 \lean{HasDerivAtOnOpen.restrict, HasIteratedDerivOnOpen.restrict, HasIteratedDerivOnOpen.exists_lower, IteratedDerivInput.truncate, IteratedDerivInput.truncate_val}\leanok
-Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or $\mathbb C$).
-Derivative chains restrict to smaller open domains. An order-$n$ chain restricts to an order-$k$ chain for every $k\le n$, without changing its initial function.
+Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or
+$\mathbb C$), let $V\subseteq U\subseteq\mathbb K$ be open, and let $n,k\in\mathbb N$.
+
+If $f:U\to\mathbb K$ has derivative $d$ at $x\in V$, then its restriction
+$f|_V$ also has derivative $d$ at $x$.
+
+If there is a derivative chain of order $n$ from $f$ to $g$ on $U$, then
+there is a derivative chain of order $n$ from $f|_V$ to $g|_V$ on $V$.
+
+For every $k\le n$, a derivative chain of order $n$ can be truncated to
+one of order $k$, preserving its initial function. In particular,
+\[
+\mathcal D^n(U)\subseteq\mathcal D^k(U).
+\]
 \end{theorem}
 \begin{proof}
 \leanok
@@ -319,20 +336,36 @@ Derivative chains restrict to smaller open domains. An order-$n$ chain restricts
 \begin{definition}[Iterated derivatives at an individual point]
 \label{def:open-domain-pointwise-derivative}\uses{def:open-domain-iterated-derivative}
 \lean{HasIteratedDerivAtOnOpen}\leanok
-Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or $\mathbb C$).
-Let $f:U\to\mathbb K$, with $U$ open, and $x\in U$. Its order-zero derivative
-at $x$ is $f(x)$. For $n=k+1$, say that its order-$n$ derivative at $x$ is $d$
-if some open neighbourhood $V\subseteq U$ of $x$ carries an order-$k$
-derivative chain of $f|_V$, whose final function has derivative $d$ at $x$.
+Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or
+$\mathbb C$), let $U\subseteq\mathbb K$ be open, and let $f:U\to\mathbb K$.
+Fix $x\in U$ and $d\in\mathbb K$.
+
+We say that $f$ has derivative of order zero equal to $d$ at $x$ if $d=f(x)$.
+
+For $k\in\mathbb N$, we say that $f$ has derivative of order $k+1$ equal
+to $d$ at $x$ if there exist an open neighbourhood $V\subseteq U$ of $x$
+and a function $g:V\to\mathbb K$ such that
+\[
+D_V^k(f|_V)=g
+\qquad\text{and}\qquad
+g'(x)=d.
+\]
 The highest derivative is required only at $x$.
 \end{definition}
 
 \begin{theorem}[Uniqueness of pointwise iterated derivatives]
 \label{thm:open-domain-pointwise-derivative}\uses{def:open-domain-pointwise-derivative,thm:open-domain-derivative-restriction}
 \lean{HasIteratedDerivAtOnOpen.unique, HasIteratedDerivOnOpen.hasAt}\leanok
-Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or $\mathbb C$).
-The pointwise iterated derivative, when it exists, is unique. An order-$n$
-derivative chain on $U$ gives that pointwise derivative at every $x\in U$.
+Let $\mathbb K$ be a nontrivially normed field (for example $\mathbb R$ or
+$\mathbb C$), let $U\subseteq\mathbb K$ be open, let $f:U\to\mathbb K$,
+and let $n\in\mathbb N$.
+
+For every $x\in U$, the derivative of order $n$ of $f$ at $x$, when it
+exists, is unique.
+
+Moreover, if there is a derivative chain of order $n$ from $f$ to $g$
+on $U$, then $f$ has derivative of order $n$ equal to $g(x)$ at every
+$x\in U$.
 \end{theorem}
 \begin{proof}
 \leanok

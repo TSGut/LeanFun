@@ -106,6 +106,19 @@ book_nodes = ["thm:open-domain-derivative"]
 book_texts = ["[Open-domain derivative characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, let $f,g:U\\to\\mathbb K$, let $x\\in U$, and let $d,e\\in\\mathbb K$. For every $F:\\mathbb K\\to\\mathbb K$ satisfying $F(y)=f(y)$ for all $y\\in U$, $f$ has derivative $d$ at $x$ on $U$ if and only if $F$ has derivative $d$ at $x$. The derivative at $x$, when it exists, is unique. If $f$ has derivative $d$ at $x$ and $g$ has derivative $e$ at $x$, then $fg$ has derivative $d\\,g(x)+f(x)e$ at $x$. If $f$ has derivative $d$ at $x$, then, for every $c\\in\\mathbb K$, $cf$ has derivative $cd$ at $x$."]
 
 [[statements]]
+name = "HasDerivAtOnOpen.restrict"
+fingerprint = "eb5a428c10484f3d181c146b15dbda5cf5cd80c1ceda80a3bdc26b739c285ffb"
+rendered = "theorem HasDerivAtOnOpen.restrict : ∀ {𝕜 : Type u_2} [inst : NontriviallyNormedField 𝕜] {U V : TopologicalSpace.Opens 𝕜} (hVU : V ≤ U) {f : ↥U → 𝕜} {d : 𝕜}\n  (x : ↥V), HasDerivAtOnOpen U f d ⟨↑x, ⋯⟩ → HasDerivAtOnOpen V (fun y => f ⟨↑y, ⋯⟩) d x"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Field.toDivisionRing", "Field.toSemifield", "HasDerivAt", "LE.le", "Membership.mem", "Module.toDistribMulAction", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "PartialOrder.toPreorder", "Preorder.toLE", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.mk", "Subtype.property", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instPartialOrder", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "11b2a012016b7bfc9bc8f7e1ed2532a29680f105"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-01"
+book_nodes = ["thm:open-domain-derivative-restriction"]
+book_texts = ["[Restriction and truncation of derivative chains] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $V\\subseteq U\\subseteq\\mathbb K$ be open, and let $n,k\\in\\mathbb N$. If $f:U\\to\\mathbb K$ has derivative $d$ at $x\\in V$, then its restriction $f|_V$ also has derivative $d$ at $x$. If there is a derivative chain of order $n$ from $f$ to $g$ on $U$, then there is a derivative chain of order $n$ from $f|_V$ to $g|_V$ on $V$. For every $k\\le n$, a derivative chain of order $n$ can be truncated to one of order $k$, preserving its initial function. In particular, \\[ \\mathcal D^n(U)\\subseteq\\mathcal D^k(U). \\]"]
+
+[[statements]]
 name = "HasDerivAtOnOpen.unique"
 fingerprint = "1413e803e258ea939124d06f30dbfabf7738155df94959874f224617605e1d98"
 rendered = "theorem HasDerivAtOnOpen.unique : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {U : TopologicalSpace.Opens 𝕜} {f : ↥U → 𝕜} {d e : 𝕜} {x : ↥U},\n  HasDerivAtOnOpen U f d x → HasDerivAtOnOpen U f e x → d = e"
@@ -119,6 +132,32 @@ book_nodes = ["thm:open-domain-derivative"]
 book_texts = ["[Open-domain derivative characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, let $f,g:U\\to\\mathbb K$, let $x\\in U$, and let $d,e\\in\\mathbb K$. For every $F:\\mathbb K\\to\\mathbb K$ satisfying $F(y)=f(y)$ for all $y\\in U$, $f$ has derivative $d$ at $x$ on $U$ if and only if $F$ has derivative $d$ at $x$. The derivative at $x$, when it exists, is unique. If $f$ has derivative $d$ at $x$ and $g$ has derivative $e$ at $x$, then $fg$ has derivative $d\\,g(x)+f(x)e$ at $x$. If $f$ has derivative $d$ at $x$, then, for every $c\\in\\mathbb K$, $cf$ has derivative $cd$ at $x$."]
 
 [[statements]]
+name = "HasIteratedDerivAtOnOpen"
+fingerprint = "c7ba633acaca76b678a16dba45a973e5e907c92690dcd187c1b336c577589340"
+rendered = "definition HasIteratedDerivAtOnOpen : {𝕜 : Type u_2} → [inst : NontriviallyNormedField 𝕜] → (U : TopologicalSpace.Opens 𝕜) → ℕ → (↥U → 𝕜) → 𝕜 → ↥U → Prop\n:= fun {𝕜} [NontriviallyNormedField 𝕜] U n f d x =>\n  match n with\n  | 0 => d = f x\n  | k.succ =>\n    ∃ V,\n      ∃ (hx : ↑x ∈ V) (hVU : V ≤ U),\n        ∃ g, HasIteratedDerivOnOpen V k (fun y => f ⟨↑y, ⋯⟩) g ∧ HasDerivAtOnOpen V g d ⟨↑x, hx⟩"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Field.toDivisionRing", "Field.toSemifield", "HasDerivAt", "LE.le", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PartialOrder.toPreorder", "Preorder.toLE", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.mk", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instPartialOrder", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "Unit", "Unit.unit", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "11b2a012016b7bfc9bc8f7e1ed2532a29680f105"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-01"
+book_nodes = ["def:open-domain-pointwise-derivative"]
+book_texts = ["[Iterated derivatives at an individual point] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, and let $f:U\\to\\mathbb K$. Fix $x\\in U$ and $d\\in\\mathbb K$. We say that $f$ has derivative of order zero equal to $d$ at $x$ if $d=f(x)$. For $k\\in\\mathbb N$, we say that $f$ has derivative of order $k+1$ equal to $d$ at $x$ if there exist an open neighbourhood $V\\subseteq U$ of $x$ and a function $g:V\\to\\mathbb K$ such that \\[ D_V^k(f|_V)=g \\qquad\\text{and}\\qquad g'(x)=d. \\] The highest derivative is required only at $x$."]
+
+[[statements]]
+name = "HasIteratedDerivAtOnOpen.unique"
+fingerprint = "99db74decd524f423caa078fbf8d1c63c141dcd9b9c9f131bc80ac773692fdc0"
+rendered = "theorem HasIteratedDerivAtOnOpen.unique : ∀ {𝕜 : Type u_2} [inst : NontriviallyNormedField 𝕜] {U : TopologicalSpace.Opens 𝕜} {n : ℕ} {f : ↥U → 𝕜} {d e : 𝕜}\n  {x : ↥U}, HasIteratedDerivAtOnOpen U n f d x → HasIteratedDerivAtOnOpen U n f e x → d = e"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Field.toDivisionRing", "Field.toSemifield", "HasDerivAt", "LE.le", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PartialOrder.toPreorder", "Preorder.toLE", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.mk", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instPartialOrder", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "Unit", "Unit.unit", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "11b2a012016b7bfc9bc8f7e1ed2532a29680f105"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-01"
+book_nodes = ["thm:open-domain-pointwise-derivative"]
+book_texts = ["[Uniqueness of pointwise iterated derivatives] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, let $f:U\\to\\mathbb K$, and let $n\\in\\mathbb N$. For every $x\\in U$, the derivative of order $n$ of $f$ at $x$, when it exists, is unique. Moreover, if there is a derivative chain of order $n$ from $f$ to $g$ on $U$, then $f$ has derivative of order $n$ equal to $g(x)$ at every $x\\in U$."]
+
+[[statements]]
 name = "HasIteratedDerivOnOpen"
 fingerprint = "e8e656e5d7bbc735051e2c132783e06bae2f51f284d625089a01cb4b72a5a797"
 rendered = "definition HasIteratedDerivOnOpen : {𝕜 : Type u_1} → [inst : NontriviallyNormedField 𝕜] → (U : TopologicalSpace.Opens 𝕜) → ℕ → (↥U → 𝕜) → (↥U → 𝕜) → Prop\n:= fun {𝕜} [NontriviallyNormedField 𝕜] U x x_1 x_2 =>\n  Nat.brecOn (motive := fun x => (↥U → 𝕜) → (↥U → 𝕜) → Prop) x (HasIteratedDerivOnOpen._f U) x_1 x_2"
@@ -130,6 +169,45 @@ reviewer = "Timon S. Gutleb"
 date = "2026-10-22"
 book_nodes = ["def:open-domain-iterated-derivative"]
 book_texts = ["[Iterated derivatives on open domains] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$). For open $U\\subseteq\\mathbb K$, write $D_U^n f=g$ when there is a chain $f_0=f,f_1,\\ldots,f_n=g$ of functions $U\\to\\mathbb K$ such that $f_{k+1}(x)$ is the derivative of $f_k$ at every $x\\in U$, for every $k<n$."]
+
+[[statements]]
+name = "HasIteratedDerivOnOpen.exists_lower"
+fingerprint = "3e3494504afb766e565ae6f763178027ce677f60efdc379bf7e863b93813ec6c"
+rendered = "theorem HasIteratedDerivOnOpen.exists_lower : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {U : TopologicalSpace.Opens 𝕜} {n k : ℕ} {f g : ↥U → 𝕜},\n  HasIteratedDerivOnOpen U n f g → k ≤ n → ∃ v, HasIteratedDerivOnOpen U k f v"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Field.toDivisionRing", "Field.toSemifield", "HasDerivAt", "LE.le", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "instLENat", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "11b2a012016b7bfc9bc8f7e1ed2532a29680f105"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-01"
+book_nodes = ["thm:open-domain-derivative-restriction"]
+book_texts = ["[Restriction and truncation of derivative chains] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $V\\subseteq U\\subseteq\\mathbb K$ be open, and let $n,k\\in\\mathbb N$. If $f:U\\to\\mathbb K$ has derivative $d$ at $x\\in V$, then its restriction $f|_V$ also has derivative $d$ at $x$. If there is a derivative chain of order $n$ from $f$ to $g$ on $U$, then there is a derivative chain of order $n$ from $f|_V$ to $g|_V$ on $V$. For every $k\\le n$, a derivative chain of order $n$ can be truncated to one of order $k$, preserving its initial function. In particular, \\[ \\mathcal D^n(U)\\subseteq\\mathcal D^k(U). \\]"]
+
+[[statements]]
+name = "HasIteratedDerivOnOpen.hasAt"
+fingerprint = "d8d84f82e8d8872c080422d3b836ada716ccf0448351939c9428e44e45cd6d0a"
+rendered = "theorem HasIteratedDerivOnOpen.hasAt : ∀ {𝕜 : Type u_2} [inst : NontriviallyNormedField 𝕜] {U : TopologicalSpace.Opens 𝕜} {n : ℕ} {f g : ↥U → 𝕜},\n  HasIteratedDerivOnOpen U n f g → ∀ (x : ↥U), HasIteratedDerivAtOnOpen U n f (g x) x"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Field.toDivisionRing", "Field.toSemifield", "HasDerivAt", "LE.le", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PartialOrder.toPreorder", "Preorder.toLE", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.mk", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instPartialOrder", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "Unit", "Unit.unit", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "11b2a012016b7bfc9bc8f7e1ed2532a29680f105"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-01"
+book_nodes = ["thm:open-domain-pointwise-derivative"]
+book_texts = ["[Uniqueness of pointwise iterated derivatives] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, let $f:U\\to\\mathbb K$, and let $n\\in\\mathbb N$. For every $x\\in U$, the derivative of order $n$ of $f$ at $x$, when it exists, is unique. Moreover, if there is a derivative chain of order $n$ from $f$ to $g$ on $U$, then $f$ has derivative of order $n$ equal to $g(x)$ at every $x\\in U$."]
+
+[[statements]]
+name = "HasIteratedDerivOnOpen.restrict"
+fingerprint = "e09dfe36029ebcd5ec9d6e43e85b84f105e9d48cd27bda476d2dd76064240ba5"
+rendered = "theorem HasIteratedDerivOnOpen.restrict : ∀ {𝕜 : Type u_2} [inst : NontriviallyNormedField 𝕜] {U V : TopologicalSpace.Opens 𝕜} (hVU : V ≤ U) {n : ℕ}\n  {f g : ↥U → 𝕜}, HasIteratedDerivOnOpen U n f g → HasIteratedDerivOnOpen V n (fun y => f ⟨↑y, ⋯⟩) fun y => g ⟨↑y, ⋯⟩"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Field.toDivisionRing", "Field.toSemifield", "HasDerivAt", "LE.le", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PartialOrder.toPreorder", "Preorder.toLE", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.mk", "Subtype.property", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instPartialOrder", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "11b2a012016b7bfc9bc8f7e1ed2532a29680f105"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-01"
+book_nodes = ["thm:open-domain-derivative-restriction"]
+book_texts = ["[Restriction and truncation of derivative chains] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $V\\subseteq U\\subseteq\\mathbb K$ be open, and let $n,k\\in\\mathbb N$. If $f:U\\to\\mathbb K$ has derivative $d$ at $x\\in V$, then its restriction $f|_V$ also has derivative $d$ at $x$. If there is a derivative chain of order $n$ from $f$ to $g$ on $U$, then there is a derivative chain of order $n$ from $f|_V$ to $g|_V$ on $V$. For every $k\\le n$, a derivative chain of order $n$ can be truncated to one of order $k$, preserving its initial function. In particular, \\[ \\mathcal D^n(U)\\subseteq\\mathcal D^k(U). \\]"]
 
 [[statements]]
 name = "HasIteratedDerivOnOpen.unique"
@@ -221,6 +299,32 @@ reviewer = "Archibald J. Browne"
 date = "2026-12-23"
 book_nodes = ["thm:open-domain-analytic-derivatives"]
 book_texts = ["[Analytic functions possess derivative chains] Let $\\mathbb K$ be a complete nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), and let $U\\subseteq\\mathbb K$ be open. Every analytic function $f:U\\to\\mathbb K$ belongs to $\\mathcal D^n(U)$ for every $n\\in\\mathbb N$."]
+
+[[statements]]
+name = "IteratedDerivInput.truncate"
+fingerprint = "96a359689cc85e773c3b362f122addbec07645298d8eeae757883a2b828808c2"
+rendered = "definition IteratedDerivInput.truncate : {𝕜 : Type u_1} →\n  [inst : NontriviallyNormedField 𝕜] →\n    {U : TopologicalSpace.Opens 𝕜} → {n k : ℕ} → IteratedDerivInput U n → k ≤ n → IteratedDerivInput U k\n:= fun {𝕜} [NontriviallyNormedField 𝕜] {U} {n k} f hk => ⟨↑f, ⋯⟩"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Field.toDivisionRing", "Field.toSemifield", "HasDerivAt", "LE.le", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.mk", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "instLENat", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "11b2a012016b7bfc9bc8f7e1ed2532a29680f105"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-01"
+book_nodes = ["thm:open-domain-derivative-restriction"]
+book_texts = ["[Restriction and truncation of derivative chains] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $V\\subseteq U\\subseteq\\mathbb K$ be open, and let $n,k\\in\\mathbb N$. If $f:U\\to\\mathbb K$ has derivative $d$ at $x\\in V$, then its restriction $f|_V$ also has derivative $d$ at $x$. If there is a derivative chain of order $n$ from $f$ to $g$ on $U$, then there is a derivative chain of order $n$ from $f|_V$ to $g|_V$ on $V$. For every $k\\le n$, a derivative chain of order $n$ can be truncated to one of order $k$, preserving its initial function. In particular, \\[ \\mathcal D^n(U)\\subseteq\\mathcal D^k(U). \\]"]
+
+[[statements]]
+name = "IteratedDerivInput.truncate_val"
+fingerprint = "49fbe01461b835eec45fba6152b7748befc361d9232910a086d03f3754844e98"
+rendered = "theorem IteratedDerivInput.truncate_val : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {U : TopologicalSpace.Opens 𝕜} {n k : ℕ}\n  (f : IteratedDerivInput U n) (hk : k ≤ n), ↑(f.truncate hk) = ↑f"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Field.toDivisionRing", "Field.toSemifield", "HasDerivAt", "LE.le", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.mk", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "instLENat", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "11b2a012016b7bfc9bc8f7e1ed2532a29680f105"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-01"
+book_nodes = ["thm:open-domain-derivative-restriction"]
+book_texts = ["[Restriction and truncation of derivative chains] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $V\\subseteq U\\subseteq\\mathbb K$ be open, and let $n,k\\in\\mathbb N$. If $f:U\\to\\mathbb K$ has derivative $d$ at $x\\in V$, then its restriction $f|_V$ also has derivative $d$ at $x$. If there is a derivative chain of order $n$ from $f$ to $g$ on $U$, then there is a derivative chain of order $n$ from $f|_V$ to $g|_V$ on $V$. For every $k\\le n$, a derivative chain of order $n$ can be truncated to one of order $k$, preserving its initial function. In particular, \\[ \\mathcal D^n(U)\\subseteq\\mathcal D^k(U). \\]"]
 
 [[statements]]
 name = "MeasureTheory.IntegrableInput"
@@ -1159,6 +1263,19 @@ book_nodes = ["def:gamma-function"]
 book_texts = ["[Gamma on its classical domain] Let $D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}$. For $z\\in D$, let $N=\\lfloor\\max(1-\\Re z,0)\\rfloor$ and define \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt, \\] where $t$ ranges over the strictly positive reals and the power uses the real logarithm of $t$. The real Gamma function is its restriction to $\\mathbb R\\setminus\\{0,-1,-2,\\ldots\\}$. Gamma has no assigned value at a pole. Reference: \\cite[5.2.1, 5.5.1]{dlmf}."]
 
 [[statements]]
+name = "analyticOnOpen_iff"
+fingerprint = "29c644ff71a5f5cc3349c8ef5ef12bd3f13be855e863995c155f21504df27f68"
+rendered = "theorem analyticOnOpen_iff : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] (U : TopologicalSpace.Opens 𝕜) (f : ↥U → 𝕜) (g : 𝕜 → 𝕜),\n  (∀ (y : ↥U), g ↑y = f y) → (AnalyticOnOpen U f ↔ AnalyticOnNhd 𝕜 g ↑U)"
+external = ["AnalyticAt", "AnalyticOnNhd", "And", "Eq", "Exists", "Iff", "Membership.mem", "NonUnitalNormedCommRing.toNonUnitalNormedRing", "NonUnitalNormedRing.toNormedAddCommGroup", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toNonUnitalNormedCommRing", "NormedCommRing.toSeminormedCommRing", "NormedField.toNormedCommRing", "NormedField.toNormedSpace", "PseudoMetricSpace.toUniformSpace", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "SetLike.coe", "SetLike.instMembership", "Subtype", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "11b2a012016b7bfc9bc8f7e1ed2532a29680f105"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-01"
+book_nodes = ["thm:open-domain-analytic"]
+book_texts = ["[Open-domain analyticity characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, and let $f:U\\to\\mathbb K$. For every $F:\\mathbb K\\to\\mathbb K$ satisfying $F(y)=f(y)$ for all $y\\in U$, $f$ is analytic on $U$ if and only if $F$ is analytic at every point of $U$."]
+
+[[statements]]
 name = "hasDerivAtOnOpen_iff"
 fingerprint = "a1468b70841da82750c35d1f9b52f24110a5e54f74ee5919fc9f6492e693093d"
 rendered = "theorem hasDerivAtOnOpen_iff : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] (U : TopologicalSpace.Opens 𝕜) (f : ↥U → 𝕜) (d : 𝕜) (x : ↥U)\n  (g : 𝕜 → 𝕜), (∀ (y : ↥U), g ↑y = f y) → (HasDerivAtOnOpen U f d x ↔ HasDerivAt g d ↑x)"
@@ -1209,4 +1326,43 @@ reviewer = "Timon S. Gutleb"
 date = "2026-12-04"
 book_nodes = ["def:open-domain-derivative-value"]
 book_texts = ["[Classical iterated derivative values] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, and let $n\\in\\mathbb N$. Let $\\mathcal D^n(U)$ be the set of functions $f:U\\to\\mathbb K$ possessing a derivative chain of order $n$. Define the $n$th derivative operator \\[ D_U^n:\\mathcal D^n(U)\\longrightarrow (U\\to\\mathbb K) \\] by assigning to each $f$ the unique function $g$ for which there is a derivative chain of order $n$ from $f$ to $g$."]
+
+[[statements]]
+name = "iteratedDerivOnOpen_eq_iff"
+fingerprint = "ae688007f8ac3280902ab2696c179014d38981525adbf7951b2b7742f37845c6"
+rendered = "theorem iteratedDerivOnOpen_eq_iff : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {U : TopologicalSpace.Opens 𝕜} {n : ℕ} (f : IteratedDerivInput U n)\n  (g : ↥U → 𝕜), iteratedDerivOnOpen f = g ↔ HasIteratedDerivOnOpen U n (↑f) g"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Exists.choose", "Field.toDivisionRing", "Field.toSemifield", "HasDerivAt", "Iff", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "11b2a012016b7bfc9bc8f7e1ed2532a29680f105"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-01"
+book_nodes = ["thm:open-domain-derivative-value"]
+book_texts = ["[Classical derivative value characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, and let $n\\in\\mathbb N$. For $f\\in\\mathcal D^n(U)$, there exists a derivative chain of order $n$ from $f$ to $D_U^nf$. Moreover, for every $g:U\\to\\mathbb K$, \\[ D_U^nf=g \\quad\\Longleftrightarrow\\quad \\text{there exists a derivative chain of order }n\\text{ from }f\\text{ to }g. \\] In particular, $D_U^0f=f$."]
+
+[[statements]]
+name = "iteratedDerivOnOpen_spec"
+fingerprint = "a6c470f9321dd04193f2b840c8c74f2df351743b923db7022da698c2e1cc6bfc"
+rendered = "theorem iteratedDerivOnOpen_spec : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {U : TopologicalSpace.Opens 𝕜} {n : ℕ} (f : IteratedDerivInput U n),\n  HasIteratedDerivOnOpen U n (↑f) (iteratedDerivOnOpen f)"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Exists.choose", "Field.toDivisionRing", "Field.toSemifield", "HasDerivAt", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "11b2a012016b7bfc9bc8f7e1ed2532a29680f105"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-01"
+book_nodes = ["thm:open-domain-derivative-value"]
+book_texts = ["[Classical derivative value characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, and let $n\\in\\mathbb N$. For $f\\in\\mathcal D^n(U)$, there exists a derivative chain of order $n$ from $f$ to $D_U^nf$. Moreover, for every $g:U\\to\\mathbb K$, \\[ D_U^nf=g \\quad\\Longleftrightarrow\\quad \\text{there exists a derivative chain of order }n\\text{ from }f\\text{ to }g. \\] In particular, $D_U^0f=f$."]
+
+[[statements]]
+name = "iteratedDerivOnOpen_zero"
+fingerprint = "0e1585b4473204467055b9b1980dc799ab6beb9d754c138e6ced8126525631bf"
+rendered = "theorem iteratedDerivOnOpen_zero : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {U : TopologicalSpace.Opens 𝕜} (f : IteratedDerivInput U 0),\n  iteratedDerivOnOpen f = ↑f"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Exists.choose", "Field.toDivisionRing", "Field.toSemifield", "HasDerivAt", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "11b2a012016b7bfc9bc8f7e1ed2532a29680f105"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-01"
+book_nodes = ["thm:open-domain-derivative-value"]
+book_texts = ["[Classical derivative value characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, and let $n\\in\\mathbb N$. For $f\\in\\mathcal D^n(U)$, there exists a derivative chain of order $n$ from $f$ to $D_U^nf$. Moreover, for every $g:U\\to\\mathbb K$, \\[ D_U^nf=g \\quad\\Longleftrightarrow\\quad \\text{there exists a derivative chain of order }n\\text{ from }f\\text{ to }g. \\] In particular, $D_U^0f=f$."]
 
