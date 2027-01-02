@@ -357,16 +357,19 @@ of $f$ on an open neighbourhood $V\subseteq U$ of $x$. If its last
 function $g$ has $g'(x)=d$, we call $d$ the derivative of order $k+1$
 at $x$. The last derivative is required only at $x$ (\ref{def:open-domain-pointwise-derivative}).
 
-Restriction to a smaller open set preserves derivatives and chains.
-Stopping a chain after $k\le n$ steps gives
+If $V\subseteq U$ is open, restricting a function to $V$ preserves its
+derivatives at every point of $V$. Likewise, a derivative chain on $U$
+restricts to a derivative chain on $V$. A chain of order $n$ can also
+be truncated to any order $k\le n$, so that
 $\mathcal D^n(U)\subseteq\mathcal D^k(U)$ (\ref{thm:open-domain-derivative-restriction}).
 Pointwise derivatives are unique whenever they exist (\ref{thm:open-domain-pointwise-derivative}).
 
 Where all derivatives through order $m$ exist, write $J_kf(x)$ for
 the value of the derivative of order $k$, $0\le k\le m$ (\ref{def:open-domain-derivative-jet}).
 Thus $J_kf(x)=d$ exactly when $d$ is that pointwise derivative.
-Given a chain $f_0,\ldots,f_m$ on $U$, these values exist everywhere
-on $U$ and $J_kf(x)=f_k(x)$ (\ref{thm:open-domain-derivative-jet}).
+Given a derivative chain $f=f_0,f_1,\ldots,f_m$ on $U$, these values exist
+everywhere on $U$ and $J_kf(x)=f_k(x)$, $k=0,\ldots,m$
+(\ref{thm:open-domain-derivative-jet}).
 \end{readingtext}
 
 \begin{theorem}[Restriction and truncation of derivative chains]
@@ -455,10 +458,11 @@ Suppose all derivatives of $f$ of orders $0,\ldots,m$ exist at $x\in U$
 in the pointwise sense. For every $k\in\{0,\ldots,m\}$ and $d\in\mathbb K$,
 $J_kf(x)=d$ if and only if $f$ has derivative of order $k$ equal to $d$ at $x$.
 
-If $f$ admits a derivative chain of order $m$ on $U$, then all these
-pointwise derivatives exist at every $x\in U$. For each $k\in\{0,\ldots,m\}$,
-$J_kf(x)$ is the value at $x$ of the final function in the chain truncated
-to order $k$.
+If $f$ admits a derivative chain $f=f_0,f_1,\ldots,f_m$ on $U$, then all
+these pointwise derivatives exist at every $x\in U$, and
+\[
+J_kf(x)=f_k(x),\qquad k=0,\ldots,m.
+\]
 \end{theorem}
 \begin{proof}
 \leanok
@@ -473,10 +477,20 @@ The contour formulas in Chapter~\ref{chap:analytic} use the following parametriz
 \label{def:circle-integral-input}
 \lean{Complex.CircleIntegralInput, Complex.circleIntegralOn, Complex.CircleIntegralInput.ofContinuous, Complex.CircleIntegralInput.add}\leanok
 For $c\in\mathbb C$ and $r\in\mathbb R$, let
-$S=\{z:|z-c|=|r|\}$ and $\gamma(\theta)=c+r e^{i\theta}$.
+\[
+S=\{z\in\mathbb C:|z-c|=|r|\}
+\]
+and define the parametrization $\gamma:\mathbb R\to S$ by
+\[
+\gamma(\theta)=c+r e^{i\theta}.
+\]
 Let $\mathcal C_{c,r}$ consist of functions $f:S\to\mathbb C$ for which
-$\theta\mapsto i r e^{i\theta}f(\gamma(\theta))$ is integrable on $[0,2\pi]$.
-For $f\in\mathcal C_{c,r}$, define
+\[
+\theta\mapsto i r e^{i\theta}f(\gamma(\theta))
+\]
+is Lebesgue integrable on $[0,2\pi]$.
+
+For $f\in\mathcal C_{c,r}$, define the circle integral
 \[
 \mathcal I_{c,r}(f)=\int_0^{2\pi}i r e^{i\theta}f(\gamma(\theta))\,d\theta.
 \]
@@ -487,7 +501,8 @@ Reference: \cite[proof of Theorem 8.1]{atap}.
 \begin{theorem}[Circle-integral norm bound]
 \label{thm:circle-integral-bound}\uses{def:circle-integral-input}
 \lean{Complex.norm_circleIntegralOn_le}\leanok
-If $f\in\mathcal C_{c,r}$ and $|f(z)|\le M$ for every $z\in S$, then
+Let $c\in\mathbb C$, $r,M\in\mathbb R$ and $S=\{z\in\mathbb C:|z-c|=|r|\}$.
+If $f\in\mathcal C_{c,r}$ satisfies $|f(z)|\le M$ for every $z\in S$, then
 \[
 |\mathcal I_{c,r}(f)|\le 2\pi |r| M.
 \]
@@ -497,17 +512,27 @@ Reference: \cite[proof of Theorem 8.1]{atap}.
 \leanok
 \end{proof}
 
-\begin{supporting}[Parametrization and linearity]
+\begin{supporting}[Parametrization and additivity]
 
 \begin{theorem}[Circle-integral characterisation]
 \label{thm:circle-integral-input}\uses{def:circle-integral-input}
 \lean{Complex.circleIntegralOn_spec, Complex.CircleIntegralInput.ofContinuous_val, Complex.circleIntegralOn_radius_zero, Complex.circleIntegralOn_add}\leanok
+Let $c\in\mathbb C$, $r\in\mathbb R$ and $S=\{z\in\mathbb C:|z-c|=|r|\}$.
+
 For $f\in\mathcal C_{c,r}$, the function
-$\theta\mapsto i r e^{i\theta}f(c+r e^{i\theta})$ is integrable on $[0,2\pi]$,
-and its integral equals $\mathcal I_{c,r}(f)$.
-Every continuous $f:S\to\mathbb C$ belongs to $\mathcal C_{c,r}$, with its
-values on $S$ unchanged. For $r=0$ the curve is constant and
-$\mathcal I_{c,0}(f)=0$. For $f,g\in\mathcal C_{c,r}$,
+\[
+\theta\mapsto i r e^{i\theta}f(c+r e^{i\theta})
+\]
+is Lebesgue integrable on $[0,2\pi]$, and its integral equals $\mathcal I_{c,r}(f)$.
+
+Every continuous function $f:S\to\mathbb C$ belongs to $\mathcal C_{c,r}$,
+with its values on $S$ unchanged.
+
+For every $f\in\mathcal C_{c,0}$,
+\[
+\mathcal I_{c,0}(f)=0.
+\]
+Moreover, for all $f,g\in\mathcal C_{c,r}$,
 \[
 \mathcal I_{c,r}(f+g)=\mathcal I_{c,r}(f)+\mathcal I_{c,r}(g).
 \]
@@ -14527,13 +14552,15 @@ Theorems~\ref{thm:power-law-small-coupling} and~\ref{thm:power-law-residual-cert
 \begin{theorem}[Integrability and integral of a real power]
 \label{thm:mathlib-power-integral}
 \lean{Real.integrable_rpow_openInterval,Real.rpow_openInterval_base_pos,Real.integral_rpow_openInterval,Real.integral_natPow_classical}\leanok
-For $\alpha>-1$ and $a,b\ge0$, $t^\alpha$ is integrable on the open interval
-between $a$ and $b$, all its bases there are positive, and its oriented integral is
+Let $\alpha>-1$ and $a,b\ge0$, and set
+$I=(\min(a,b),\max(a,b))\subseteq\mathbb{R}$.
+Every $t\in I$ is strictly positive, and the function $t\mapsto t^\alpha$
+is integrable on $I$. Its oriented integral is
 $\int_a^b t^\alpha\,dt=(b^{\alpha+1}-a^{\alpha+1})/(\alpha+1)$.
-Here orientation means multiplying the integral on $(\min(a,b),\max(a,b))$
+Here orientation means multiplying the integral on $I$
 by $1$ when $a\le b$ and by $-1$ otherwise.
-For every integer $n\ge0$ the polynomial $t^n$ is integrable on arbitrary real
-intervals, with $\int_a^b t^n\,dt=(b^{n+1}-a^{n+1})/(n+1)$.
+For every integer $n\ge0$ the polynomial $t^n$ is integrable on arbitrary bounded
+real intervals, with $\int_a^b t^n\,dt=(b^{n+1}-a^{n+1})/(n+1)$.
 \end{theorem}
 \begin{proof}
 \leanok

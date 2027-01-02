@@ -28,6 +28,58 @@ book_nodes = ["thm:open-domain-analytic-derivatives"]
 book_texts = ["[Analytic functions possess derivative chains] Let $\\mathbb K$ be a complete nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), and let $U\\subseteq\\mathbb K$ be open. Every analytic function $f:U\\to\\mathbb K$ belongs to $\\mathcal D^n(U)$ for every $n\\in\\mathbb N$."]
 
 [[statements]]
+name = "Complex.CircleIntegralInput"
+fingerprint = "1a08e773bf97576a68841c99e98a60cc5ecc83d32e836d36f45bd5f29a7d8517"
+rendered = "definition Complex.CircleIntegralInput : ℂ → ℝ → Type\n:= fun c r =>\n  { f //\n    IntervalIntegrable (fun θ => circleMap 0 r θ * Complex.I * f ⟨circleMap c r θ, ⋯⟩) MeasureTheory.volume 0\n      (2 * Real.pi) }"
+external = ["Complex", "Complex.I", "Complex.instMul", "Complex.instNormedAddCommGroup", "Complex.instNormedField", "Complex.instZero", "HAdd.hAdd", "HMul.hMul", "IntervalIntegrable", "MeasureTheory.MeasureSpace.volume", "Membership.mem", "Metric.sphere", "Nat", "Nat.AtLeastTwo", "NormedAddCommGroup.toNormedAddGroup", "NormedAddGroup.toENormedAddMonoid", "NormedCommRing.toSeminormedCommRing", "NormedField.toNormedCommRing", "OfNat.ofNat", "PseudoMetricSpace.toUniformSpace", "Real", "Real.instAddGroup", "Real.instMul", "Real.instNatCast", "Real.instZero", "Real.lattice", "Real.measureSpace", "Real.pi", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Set", "Set.Elem", "Set.instMembership", "Subtype", "Subtype.mk", "UniformSpace.toTopologicalSpace", "Zero.toOfNat0", "abs", "circleMap", "circleMap_mem_sphere'", "instAddNat", "instHAdd", "instHMul", "instOfNatAtLeastTwo", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "d0883f7a9bd245e3183251a568b4b63f787fd0ad"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["def:circle-integral-input"]
+book_texts = ["[Integrable functions on a circle] For $c\\in\\mathbb C$ and $r\\in\\mathbb R$, let \\[ S=\\{z\\in\\mathbb C:|z-c|=|r|\\} \\] and define the parametrization $\\gamma:\\mathbb R\\to S$ by \\[ \\gamma(\\theta)=c+r e^{i\\theta}. \\] Let $\\mathcal C_{c,r}$ consist of functions $f:S\\to\\mathbb C$ for which \\[ \\theta\\mapsto i r e^{i\\theta}f(\\gamma(\\theta)) \\] is Lebesgue integrable on $[0,2\\pi]$. For $f\\in\\mathcal C_{c,r}$, define the circle integral \\[ \\mathcal I_{c,r}(f)=\\int_0^{2\\pi}i r e^{i\\theta}f(\\gamma(\\theta))\\,d\\theta. \\] Addition in $\\mathcal C_{c,r}$ is pointwise addition of functions. Reference: \\cite[proof of Theorem 8.1]{atap}."]
+
+[[statements]]
+name = "Complex.CircleIntegralInput.add"
+fingerprint = "1a2dcd768d71d0688a48322a120cfb7957205322e1b9f3a29e8cb623a588c8ff"
+rendered = "definition Complex.CircleIntegralInput.add : {c : ℂ} → {r : ℝ} → c.CircleIntegralInput r → c.CircleIntegralInput r → c.CircleIntegralInput r\n:= fun {c} {r} f g => ⟨fun z => ↑f z + ↑g z, ⋯⟩"
+external = ["Complex", "Complex.I", "Complex.instAdd", "Complex.instMul", "Complex.instNormedAddCommGroup", "Complex.instNormedField", "Complex.instZero", "HAdd.hAdd", "HMul.hMul", "IntervalIntegrable", "MeasureTheory.MeasureSpace.volume", "Membership.mem", "Metric.sphere", "Nat", "Nat.AtLeastTwo", "NormedAddCommGroup.toNormedAddGroup", "NormedAddGroup.toENormedAddMonoid", "NormedCommRing.toSeminormedCommRing", "NormedField.toNormedCommRing", "OfNat.ofNat", "PseudoMetricSpace.toUniformSpace", "Real", "Real.instAddGroup", "Real.instMul", "Real.instNatCast", "Real.instZero", "Real.lattice", "Real.measureSpace", "Real.pi", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Set", "Set.Elem", "Set.instMembership", "Subtype", "Subtype.mk", "Subtype.val", "UniformSpace.toTopologicalSpace", "Zero.toOfNat0", "abs", "circleMap", "circleMap_mem_sphere'", "instAddNat", "instHAdd", "instHMul", "instOfNatAtLeastTwo", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "d0883f7a9bd245e3183251a568b4b63f787fd0ad"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["def:circle-integral-input"]
+book_texts = ["[Integrable functions on a circle] For $c\\in\\mathbb C$ and $r\\in\\mathbb R$, let \\[ S=\\{z\\in\\mathbb C:|z-c|=|r|\\} \\] and define the parametrization $\\gamma:\\mathbb R\\to S$ by \\[ \\gamma(\\theta)=c+r e^{i\\theta}. \\] Let $\\mathcal C_{c,r}$ consist of functions $f:S\\to\\mathbb C$ for which \\[ \\theta\\mapsto i r e^{i\\theta}f(\\gamma(\\theta)) \\] is Lebesgue integrable on $[0,2\\pi]$. For $f\\in\\mathcal C_{c,r}$, define the circle integral \\[ \\mathcal I_{c,r}(f)=\\int_0^{2\\pi}i r e^{i\\theta}f(\\gamma(\\theta))\\,d\\theta. \\] Addition in $\\mathcal C_{c,r}$ is pointwise addition of functions. Reference: \\cite[proof of Theorem 8.1]{atap}."]
+
+[[statements]]
+name = "Complex.CircleIntegralInput.ofContinuous"
+fingerprint = "864e6c5e91fbfe8e84af2ab9f9f9add574fa50d0eb844bc75f2588424bed872b"
+rendered = "definition Complex.CircleIntegralInput.ofContinuous : {c : ℂ} → {r : ℝ} → (f : ↑(Metric.sphere c |r|) → ℂ) → Continuous f → c.CircleIntegralInput r\n:= fun {c} {r} f hf => ⟨f, ⋯⟩"
+external = ["Complex", "Complex.I", "Complex.instMul", "Complex.instNormedAddCommGroup", "Complex.instNormedField", "Complex.instZero", "Continuous", "HAdd.hAdd", "HMul.hMul", "IntervalIntegrable", "MeasureTheory.MeasureSpace.volume", "Membership.mem", "Metric.sphere", "Nat", "Nat.AtLeastTwo", "NormedAddCommGroup.toNormedAddGroup", "NormedAddGroup.toENormedAddMonoid", "NormedCommRing.toSeminormedCommRing", "NormedField.toNormedCommRing", "OfNat.ofNat", "PseudoMetricSpace.toUniformSpace", "Real", "Real.instAddGroup", "Real.instMul", "Real.instNatCast", "Real.instZero", "Real.lattice", "Real.measureSpace", "Real.pi", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Set", "Set.Elem", "Set.instMembership", "Subtype", "Subtype.mk", "UniformSpace.toTopologicalSpace", "Zero.toOfNat0", "abs", "circleMap", "circleMap_mem_sphere'", "instAddNat", "instHAdd", "instHMul", "instOfNatAtLeastTwo", "instOfNatNat", "instTopologicalSpaceSubtype"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "d0883f7a9bd245e3183251a568b4b63f787fd0ad"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["def:circle-integral-input"]
+book_texts = ["[Integrable functions on a circle] For $c\\in\\mathbb C$ and $r\\in\\mathbb R$, let \\[ S=\\{z\\in\\mathbb C:|z-c|=|r|\\} \\] and define the parametrization $\\gamma:\\mathbb R\\to S$ by \\[ \\gamma(\\theta)=c+r e^{i\\theta}. \\] Let $\\mathcal C_{c,r}$ consist of functions $f:S\\to\\mathbb C$ for which \\[ \\theta\\mapsto i r e^{i\\theta}f(\\gamma(\\theta)) \\] is Lebesgue integrable on $[0,2\\pi]$. For $f\\in\\mathcal C_{c,r}$, define the circle integral \\[ \\mathcal I_{c,r}(f)=\\int_0^{2\\pi}i r e^{i\\theta}f(\\gamma(\\theta))\\,d\\theta. \\] Addition in $\\mathcal C_{c,r}$ is pointwise addition of functions. Reference: \\cite[proof of Theorem 8.1]{atap}."]
+
+[[statements]]
+name = "Complex.CircleIntegralInput.ofContinuous_val"
+fingerprint = "49cf7e8348918d7d2662779b53c5834a6347fe3713721fa5f9ea30607188f092"
+rendered = "theorem Complex.CircleIntegralInput.ofContinuous_val : ∀ {c : ℂ} {r : ℝ} (f : ↑(Metric.sphere c |r|) → ℂ) (hf : Continuous f),\n  ↑(Complex.CircleIntegralInput.ofContinuous f hf) = f"
+external = ["Complex", "Complex.I", "Complex.instMul", "Complex.instNormedAddCommGroup", "Complex.instNormedField", "Complex.instZero", "Continuous", "Eq", "HAdd.hAdd", "HMul.hMul", "IntervalIntegrable", "MeasureTheory.MeasureSpace.volume", "Membership.mem", "Metric.sphere", "Nat", "Nat.AtLeastTwo", "NormedAddCommGroup.toNormedAddGroup", "NormedAddGroup.toENormedAddMonoid", "NormedCommRing.toSeminormedCommRing", "NormedField.toNormedCommRing", "OfNat.ofNat", "PseudoMetricSpace.toUniformSpace", "Real", "Real.instAddGroup", "Real.instMul", "Real.instNatCast", "Real.instZero", "Real.lattice", "Real.measureSpace", "Real.pi", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Set", "Set.Elem", "Set.instMembership", "Subtype", "Subtype.mk", "Subtype.val", "UniformSpace.toTopologicalSpace", "Zero.toOfNat0", "abs", "circleMap", "circleMap_mem_sphere'", "instAddNat", "instHAdd", "instHMul", "instOfNatAtLeastTwo", "instOfNatNat", "instTopologicalSpaceSubtype"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "d0883f7a9bd245e3183251a568b4b63f787fd0ad"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:circle-integral-input"]
+book_texts = ["[Circle-integral characterisation] Let $c\\in\\mathbb C$, $r\\in\\mathbb R$ and $S=\\{z\\in\\mathbb C:|z-c|=|r|\\}$. For $f\\in\\mathcal C_{c,r}$, the function \\[ \\theta\\mapsto i r e^{i\\theta}f(c+r e^{i\\theta}) \\] is Lebesgue integrable on $[0,2\\pi]$, and its integral equals $\\mathcal I_{c,r}(f)$. Every continuous function $f:S\\to\\mathbb C$ belongs to $\\mathcal C_{c,r}$, with its values on $S$ unchanged. For every $f\\in\\mathcal C_{c,0}$, \\[ \\mathcal I_{c,0}(f)=0. \\] Moreover, for all $f,g\\in\\mathcal C_{c,r}$, \\[ \\mathcal I_{c,r}(f+g)=\\mathcal I_{c,r}(f)+\\mathcal I_{c,r}(g). \\]"]
+
+[[statements]]
 name = "Complex.GammaOn"
 fingerprint = "135abf00ce181ff7edddd862e80f7f2f682dcfcac5fdd33a57073d1b5a48023a"
 rendered = "definition Complex.GammaOn : Complex.GammaPoint → ℂ\n:= fun z => Complex.Gamma ↑z"
@@ -54,6 +106,71 @@ book_nodes = ["def:gamma-function"]
 book_texts = ["[Gamma on its classical domain] Let $D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}$. For $z\\in D$, let $N=\\lfloor\\max(1-\\Re z,0)\\rfloor$ and define \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt, \\] where $t$ ranges over the strictly positive reals and the power uses the real logarithm of $t$. The real Gamma function is its restriction to $\\mathbb R\\setminus\\{0,-1,-2,\\ldots\\}$. Gamma has no assigned value at a pole. Reference: \\cite[5.2.1, 5.5.1]{dlmf}."]
 
 [[statements]]
+name = "Complex.circleIntegralOn"
+fingerprint = "a4c87b5f28cb85b7acd108e0bb378f3d46f32fb755d515f6fb9fa96e360d59b1"
+rendered = "definition Complex.circleIntegralOn : {c : ℂ} → {r : ℝ} → c.CircleIntegralInput r → ℂ\n:= fun {c} {r} f => ∫ (θ : ℝ) in 0..2 * Real.pi, circleMap 0 r θ * Complex.I * ↑f ⟨circleMap c r θ, ⋯⟩"
+external = ["Complex", "Complex.I", "Complex.instMul", "Complex.instNormedAddCommGroup", "Complex.instNormedField", "Complex.instZero", "HAdd.hAdd", "HMul.hMul", "InnerProductSpace.toNormedSpace", "IntervalIntegrable", "MeasureTheory.MeasureSpace.volume", "Membership.mem", "Metric.sphere", "Nat", "Nat.AtLeastTwo", "NormedAddCommGroup.toNormedAddGroup", "NormedAddCommGroup.toSeminormedAddCommGroup", "NormedAddGroup.toENormedAddMonoid", "NormedCommRing.toSeminormedCommRing", "NormedField.toNormedCommRing", "OfNat.ofNat", "PseudoMetricSpace.toUniformSpace", "Real", "Real.instAddGroup", "Real.instMul", "Real.instNatCast", "Real.instRCLike", "Real.instZero", "Real.lattice", "Real.measureSpace", "Real.pi", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Set", "Set.Elem", "Set.instMembership", "Subtype", "Subtype.mk", "Subtype.val", "UniformSpace.toTopologicalSpace", "Zero.toOfNat0", "abs", "circleMap", "circleMap_mem_sphere'", "instAddNat", "instHAdd", "instHMul", "instInnerProductSpaceRealComplex", "instOfNatAtLeastTwo", "instOfNatNat", "intervalIntegral"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "d0883f7a9bd245e3183251a568b4b63f787fd0ad"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["def:circle-integral-input"]
+book_texts = ["[Integrable functions on a circle] For $c\\in\\mathbb C$ and $r\\in\\mathbb R$, let \\[ S=\\{z\\in\\mathbb C:|z-c|=|r|\\} \\] and define the parametrization $\\gamma:\\mathbb R\\to S$ by \\[ \\gamma(\\theta)=c+r e^{i\\theta}. \\] Let $\\mathcal C_{c,r}$ consist of functions $f:S\\to\\mathbb C$ for which \\[ \\theta\\mapsto i r e^{i\\theta}f(\\gamma(\\theta)) \\] is Lebesgue integrable on $[0,2\\pi]$. For $f\\in\\mathcal C_{c,r}$, define the circle integral \\[ \\mathcal I_{c,r}(f)=\\int_0^{2\\pi}i r e^{i\\theta}f(\\gamma(\\theta))\\,d\\theta. \\] Addition in $\\mathcal C_{c,r}$ is pointwise addition of functions. Reference: \\cite[proof of Theorem 8.1]{atap}."]
+
+[[statements]]
+name = "Complex.circleIntegralOn_add"
+fingerprint = "3b2ef59ce5f90f088d9701b8be2d38d8085f9183b7e6d347e436bd80a1157571"
+rendered = "theorem Complex.circleIntegralOn_add : ∀ {c : ℂ} {r : ℝ} (f g : c.CircleIntegralInput r),\n  Complex.circleIntegralOn (f.add g) = Complex.circleIntegralOn f + Complex.circleIntegralOn g"
+external = ["Complex", "Complex.I", "Complex.instAdd", "Complex.instMul", "Complex.instNormedAddCommGroup", "Complex.instNormedField", "Complex.instZero", "Eq", "HAdd.hAdd", "HMul.hMul", "InnerProductSpace.toNormedSpace", "IntervalIntegrable", "MeasureTheory.MeasureSpace.volume", "Membership.mem", "Metric.sphere", "Nat", "Nat.AtLeastTwo", "NormedAddCommGroup.toNormedAddGroup", "NormedAddCommGroup.toSeminormedAddCommGroup", "NormedAddGroup.toENormedAddMonoid", "NormedCommRing.toSeminormedCommRing", "NormedField.toNormedCommRing", "OfNat.ofNat", "PseudoMetricSpace.toUniformSpace", "Real", "Real.instAddGroup", "Real.instMul", "Real.instNatCast", "Real.instRCLike", "Real.instZero", "Real.lattice", "Real.measureSpace", "Real.pi", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Set", "Set.Elem", "Set.instMembership", "Subtype", "Subtype.mk", "Subtype.val", "UniformSpace.toTopologicalSpace", "Zero.toOfNat0", "abs", "circleMap", "circleMap_mem_sphere'", "instAddNat", "instHAdd", "instHMul", "instInnerProductSpaceRealComplex", "instOfNatAtLeastTwo", "instOfNatNat", "intervalIntegral"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "d0883f7a9bd245e3183251a568b4b63f787fd0ad"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:circle-integral-input"]
+book_texts = ["[Circle-integral characterisation] Let $c\\in\\mathbb C$, $r\\in\\mathbb R$ and $S=\\{z\\in\\mathbb C:|z-c|=|r|\\}$. For $f\\in\\mathcal C_{c,r}$, the function \\[ \\theta\\mapsto i r e^{i\\theta}f(c+r e^{i\\theta}) \\] is Lebesgue integrable on $[0,2\\pi]$, and its integral equals $\\mathcal I_{c,r}(f)$. Every continuous function $f:S\\to\\mathbb C$ belongs to $\\mathcal C_{c,r}$, with its values on $S$ unchanged. For every $f\\in\\mathcal C_{c,0}$, \\[ \\mathcal I_{c,0}(f)=0. \\] Moreover, for all $f,g\\in\\mathcal C_{c,r}$, \\[ \\mathcal I_{c,r}(f+g)=\\mathcal I_{c,r}(f)+\\mathcal I_{c,r}(g). \\]"]
+
+[[statements]]
+name = "Complex.circleIntegralOn_radius_zero"
+fingerprint = "0b6df32b7bf296a80eff8a57f5890839dea4bd982a29647f558c1b6862a3c979"
+rendered = "theorem Complex.circleIntegralOn_radius_zero : ∀ {c : ℂ} (f : c.CircleIntegralInput 0), Complex.circleIntegralOn f = 0"
+external = ["Complex", "Complex.I", "Complex.instMul", "Complex.instNormedAddCommGroup", "Complex.instNormedField", "Complex.instZero", "Eq", "HAdd.hAdd", "HMul.hMul", "InnerProductSpace.toNormedSpace", "IntervalIntegrable", "MeasureTheory.MeasureSpace.volume", "Membership.mem", "Metric.sphere", "Nat", "Nat.AtLeastTwo", "NormedAddCommGroup.toNormedAddGroup", "NormedAddCommGroup.toSeminormedAddCommGroup", "NormedAddGroup.toENormedAddMonoid", "NormedCommRing.toSeminormedCommRing", "NormedField.toNormedCommRing", "OfNat.ofNat", "PseudoMetricSpace.toUniformSpace", "Real", "Real.instAddGroup", "Real.instMul", "Real.instNatCast", "Real.instRCLike", "Real.instZero", "Real.lattice", "Real.measureSpace", "Real.pi", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Set", "Set.Elem", "Set.instMembership", "Subtype", "Subtype.mk", "Subtype.val", "UniformSpace.toTopologicalSpace", "Zero.toOfNat0", "abs", "circleMap", "circleMap_mem_sphere'", "instAddNat", "instHAdd", "instHMul", "instInnerProductSpaceRealComplex", "instOfNatAtLeastTwo", "instOfNatNat", "intervalIntegral"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "d0883f7a9bd245e3183251a568b4b63f787fd0ad"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:circle-integral-input"]
+book_texts = ["[Circle-integral characterisation] Let $c\\in\\mathbb C$, $r\\in\\mathbb R$ and $S=\\{z\\in\\mathbb C:|z-c|=|r|\\}$. For $f\\in\\mathcal C_{c,r}$, the function \\[ \\theta\\mapsto i r e^{i\\theta}f(c+r e^{i\\theta}) \\] is Lebesgue integrable on $[0,2\\pi]$, and its integral equals $\\mathcal I_{c,r}(f)$. Every continuous function $f:S\\to\\mathbb C$ belongs to $\\mathcal C_{c,r}$, with its values on $S$ unchanged. For every $f\\in\\mathcal C_{c,0}$, \\[ \\mathcal I_{c,0}(f)=0. \\] Moreover, for all $f,g\\in\\mathcal C_{c,r}$, \\[ \\mathcal I_{c,r}(f+g)=\\mathcal I_{c,r}(f)+\\mathcal I_{c,r}(g). \\]"]
+
+[[statements]]
+name = "Complex.circleIntegralOn_spec"
+fingerprint = "9373a219f9cc062241848b791e12fdfe7f9549666a330ad338e12673e8e611ab"
+rendered = "theorem Complex.circleIntegralOn_spec : ∀ {c : ℂ} {r : ℝ} (f : c.CircleIntegralInput r),\n  IntervalIntegrable (fun θ => circleMap 0 r θ * Complex.I * ↑f ⟨circleMap c r θ, ⋯⟩) MeasureTheory.volume 0\n      (2 * Real.pi) ∧\n    Complex.circleIntegralOn f = ∫ (θ : ℝ) in 0..2 * Real.pi, circleMap 0 r θ * Complex.I * ↑f ⟨circleMap c r θ, ⋯⟩"
+external = ["And", "Complex", "Complex.I", "Complex.instMul", "Complex.instNormedAddCommGroup", "Complex.instNormedField", "Complex.instZero", "Eq", "HAdd.hAdd", "HMul.hMul", "InnerProductSpace.toNormedSpace", "IntervalIntegrable", "MeasureTheory.MeasureSpace.volume", "Membership.mem", "Metric.sphere", "Nat", "Nat.AtLeastTwo", "Nat.instAtLeastTwoHAddOfNat", "Nat.instNeZeroSucc", "NormedAddCommGroup.toNormedAddGroup", "NormedAddCommGroup.toSeminormedAddCommGroup", "NormedAddGroup.toENormedAddMonoid", "NormedCommRing.toSeminormedCommRing", "NormedField.toNormedCommRing", "OfNat.ofNat", "PseudoMetricSpace.toUniformSpace", "Real", "Real.instAddGroup", "Real.instMul", "Real.instNatCast", "Real.instRCLike", "Real.instZero", "Real.lattice", "Real.measureSpace", "Real.pi", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Set", "Set.Elem", "Set.instMembership", "Subtype", "Subtype.mk", "Subtype.val", "UniformSpace.toTopologicalSpace", "Zero.toOfNat0", "abs", "circleMap", "circleMap_mem_sphere'", "instAddNat", "instHAdd", "instHMul", "instInnerProductSpaceRealComplex", "instOfNatAtLeastTwo", "instOfNatNat", "intervalIntegral"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "d0883f7a9bd245e3183251a568b4b63f787fd0ad"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:circle-integral-input"]
+book_texts = ["[Circle-integral characterisation] Let $c\\in\\mathbb C$, $r\\in\\mathbb R$ and $S=\\{z\\in\\mathbb C:|z-c|=|r|\\}$. For $f\\in\\mathcal C_{c,r}$, the function \\[ \\theta\\mapsto i r e^{i\\theta}f(c+r e^{i\\theta}) \\] is Lebesgue integrable on $[0,2\\pi]$, and its integral equals $\\mathcal I_{c,r}(f)$. Every continuous function $f:S\\to\\mathbb C$ belongs to $\\mathcal C_{c,r}$, with its values on $S$ unchanged. For every $f\\in\\mathcal C_{c,0}$, \\[ \\mathcal I_{c,0}(f)=0. \\] Moreover, for all $f,g\\in\\mathcal C_{c,r}$, \\[ \\mathcal I_{c,r}(f+g)=\\mathcal I_{c,r}(f)+\\mathcal I_{c,r}(g). \\]"]
+
+[[statements]]
+name = "Complex.norm_circleIntegralOn_le"
+fingerprint = "75f8c23c99a27c57771e7d77f3bc159cbbb922e9dda31b9e83931978bc15ea19"
+rendered = "theorem Complex.norm_circleIntegralOn_le : ∀ {c : ℂ} {r M : ℝ} (f : c.CircleIntegralInput r),\n  (∀ (z : ↑(Metric.sphere c |r|)), ‖↑f z‖ ≤ M) → ‖Complex.circleIntegralOn f‖ ≤ 2 * Real.pi * |r| * M"
+external = ["Complex", "Complex.I", "Complex.instMul", "Complex.instNorm", "Complex.instNormedAddCommGroup", "Complex.instNormedField", "Complex.instZero", "HAdd.hAdd", "HMul.hMul", "InnerProductSpace.toNormedSpace", "IntervalIntegrable", "LE.le", "MeasureTheory.MeasureSpace.volume", "Membership.mem", "Metric.sphere", "Nat", "Nat.AtLeastTwo", "Nat.instAtLeastTwoHAddOfNat", "Nat.instNeZeroSucc", "Norm.norm", "NormedAddCommGroup.toNormedAddGroup", "NormedAddCommGroup.toSeminormedAddCommGroup", "NormedAddGroup.toENormedAddMonoid", "NormedCommRing.toSeminormedCommRing", "NormedField.toNormedCommRing", "OfNat.ofNat", "PseudoMetricSpace.toUniformSpace", "Real", "Real.instAddGroup", "Real.instLE", "Real.instMul", "Real.instNatCast", "Real.instRCLike", "Real.instZero", "Real.lattice", "Real.measureSpace", "Real.pi", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Set", "Set.Elem", "Set.instMembership", "Subtype", "Subtype.mk", "Subtype.val", "UniformSpace.toTopologicalSpace", "Zero.toOfNat0", "abs", "circleMap", "circleMap_mem_sphere'", "instAddNat", "instHAdd", "instHMul", "instInnerProductSpaceRealComplex", "instOfNatAtLeastTwo", "instOfNatNat", "intervalIntegral"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "d0883f7a9bd245e3183251a568b4b63f787fd0ad"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:circle-integral-bound"]
+book_texts = ["[Circle-integral norm bound] Let $c\\in\\mathbb C$, $r,M\\in\\mathbb R$ and $S=\\{z\\in\\mathbb C:|z-c|=|r|\\}$. If $f\\in\\mathcal C_{c,r}$ satisfies $|f(z)|\\le M$ for every $z\\in S$, then \\[ |\\mathcal I_{c,r}(f)|\\le 2\\pi |r| M. \\] Reference: \\cite[proof of Theorem 8.1]{atap}."]
+
+[[statements]]
 name = "Complex.reciprocalGamma"
 fingerprint = "3b10f665b42642a638e894d6864be0c20fa350a4ffdb94def04106a273734640"
 rendered = "definition Complex.reciprocalGamma : ℂ → ℂ\n:= fun z => if h : ∀ (n : ℕ), z ≠ -↑n then (Complex.GammaOn ⟨z, h⟩)⁻¹ else 0"
@@ -65,6 +182,32 @@ reviewer = "Timon S. Gutleb"
 date = "2026-10-16"
 book_nodes = ["def:reciprocal-gamma"]
 book_texts = ["[Reciprocal Gamma] Define $G:\\mathbb C\\to\\mathbb C$ by $G(z)=1/\\Gamma(z)$ for $z\\in D$ and $G(-n)=0$ for $n\\ge0$. Reference: \\cite[5.2(i)]{dlmf}."]
+
+[[statements]]
+name = "DerivativeJetPoint"
+fingerprint = "c024d05cc73e7bf50ee5277223f37905e39ebc019a54338efb0ecbe62463e2ad"
+rendered = "definition DerivativeJetPoint : {𝕜 : Type u_2} → [inst : NontriviallyNormedField 𝕜] → (U : TopologicalSpace.Opens 𝕜) → ℕ → (↥U → 𝕜) → Type (max 0 u_2)\n:= fun {𝕜} [NontriviallyNormedField 𝕜] U m f => { x // ∀ (k : Fin (m + 1)), ∃ d, HasIteratedDerivAtOnOpen U (↑k) f d x }"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Field.toDivisionRing", "Field.toSemifield", "Fin", "Fin.val", "HAdd.hAdd", "HasDerivAt", "LE.le", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PartialOrder.toPreorder", "Preorder.toLE", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.mk", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instPartialOrder", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "Unit", "Unit.unit", "instAddNat", "instHAdd", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "d0883f7a9bd245e3183251a568b4b63f787fd0ad"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["def:open-domain-derivative-jet"]
+book_texts = ["[Finite derivative jets] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, let $f:U\\to\\mathbb K$, and let $m\\in\\mathbb N$. Let $x\\in U$ be a point at which all derivatives of $f$ of orders $0,\\ldots,m$ exist in the pointwise sense. At such a point, for each $k\\in\\{0,\\ldots,m\\}$, define $J_kf(x)$ to be a value $d\\in\\mathbb K$ such that $f$ has derivative of order $k$ equal to $d$ at $x$."]
+
+[[statements]]
+name = "DerivativeJetPoint.ofIterated"
+fingerprint = "ab93c9ce721dad3db6cd0420fe6efcad2a2151a335ec9b0aeea15fc04396504e"
+rendered = "definition DerivativeJetPoint.ofIterated : {𝕜 : Type u_2} →\n  [inst : NontriviallyNormedField 𝕜] →\n    {U : TopologicalSpace.Opens 𝕜} → {m : ℕ} → (f : IteratedDerivInput U m) → ↥U → DerivativeJetPoint U m ↑f\n:= fun {𝕜} [NontriviallyNormedField 𝕜] {U} {m} f x => ⟨x, ⋯⟩"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Field.toDivisionRing", "Field.toSemifield", "Fin", "Fin.val", "HAdd.hAdd", "HasDerivAt", "LE.le", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PartialOrder.toPreorder", "Preorder.toLE", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.mk", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instPartialOrder", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "Unit", "Unit.unit", "instAddNat", "instHAdd", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "d0883f7a9bd245e3183251a568b4b63f787fd0ad"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:open-domain-derivative-jet"]
+book_texts = ["[Derivative-jet characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, let $f:U\\to\\mathbb K$, and let $m\\in\\mathbb N$. Suppose all derivatives of $f$ of orders $0,\\ldots,m$ exist at $x\\in U$ in the pointwise sense. For every $k\\in\\{0,\\ldots,m\\}$ and $d\\in\\mathbb K$, $J_kf(x)=d$ if and only if $f$ has derivative of order $k$ equal to $d$ at $x$. If $f$ admits a derivative chain $f=f_0,f_1,\\ldots,f_m$ on $U$, then all these pointwise derivatives exist at every $x\\in U$, and \\[ J_kf(x)=f_k(x),\\qquad k=0,\\ldots,m. \\]"]
 
 [[statements]]
 name = "HasDerivAtOnOpen"
@@ -1263,6 +1406,58 @@ book_nodes = ["def:gamma-function"]
 book_texts = ["[Gamma on its classical domain] Let $D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}$. For $z\\in D$, let $N=\\lfloor\\max(1-\\Re z,0)\\rfloor$ and define \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt, \\] where $t$ ranges over the strictly positive reals and the power uses the real logarithm of $t$. The real Gamma function is its restriction to $\\mathbb R\\setminus\\{0,-1,-2,\\ldots\\}$. Gamma has no assigned value at a pole. Reference: \\cite[5.2.1, 5.5.1]{dlmf}."]
 
 [[statements]]
+name = "Real.integrable_rpow_openInterval"
+fingerprint = "759a01932dad5618113f653880dcbfbf15c457743fa143ee04d59e1f94e274e2"
+rendered = "theorem Real.integrable_rpow_openInterval : ∀ (α : ↑(Set.Ioi (-1))) (a b : NNReal),\n  MeasureTheory.Integrable (fun t => ↑t ^ ↑α) (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume)"
+external = ["ESeminormedAddMonoid.toContinuousENorm", "HPow.hPow", "Max.max", "MeasureTheory.Integrable", "MeasureTheory.Measure.comap", "MeasureTheory.MeasureSpace.toMeasurableSpace", "MeasureTheory.MeasureSpace.volume", "Membership.mem", "Min.min", "NNReal", "NNReal.toReal", "Neg.neg", "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing", "NonUnitalSeminormedRing.toSeminormedAddCommGroup", "NormedCommRing.toSeminormedCommRing", "OfNat.ofNat", "One.toOfNat1", "PseudoMetricSpace.toUniformSpace", "Real", "Real.instMax", "Real.instMin", "Real.instNeg", "Real.instOne", "Real.instPow", "Real.instPreorder", "Real.measurableSpace", "Real.measureSpace", "Real.normedCommRing", "Real.pseudoMetricSpace", "SeminormedAddCommGroup.toSeminormedAddGroup", "SeminormedAddGroup.toESeminormedAddMonoid", "SeminormedCommRing.toNonUnitalSeminormedCommRing", "Set", "Set.Elem", "Set.Ioi", "Set.Ioo", "Set.instMembership", "Subtype.instMeasurableSpace", "Subtype.val", "UniformSpace.toTopologicalSpace", "instHPow"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "d0883f7a9bd245e3183251a568b4b63f787fd0ad"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:mathlib-power-integral"]
+book_texts = ["[Integrability and integral of a real power] Let $\\alpha>-1$ and $a,b\\ge0$, and set $I=(\\min(a,b),\\max(a,b))\\subseteq\\mathbb{R}$. Every $t\\in I$ is strictly positive, and the function $t\\mapsto t^\\alpha$ is integrable on $I$. Its oriented integral is $\\int_a^b t^\\alpha\\,dt=(b^{\\alpha+1}-a^{\\alpha+1})/(\\alpha+1)$. Here orientation means multiplying the integral on $I$ by $1$ when $a\\le b$ and by $-1$ otherwise. For every integer $n\\ge0$ the polynomial $t^n$ is integrable on arbitrary bounded real intervals, with $\\int_a^b t^n\\,dt=(b^{n+1}-a^{n+1})/(n+1)$."]
+
+[[statements]]
+name = "Real.integral_natPow_classical"
+fingerprint = "ebfc424747b61e267031ca33d3d450befce36a7d330157a4fed34b438a05afca"
+rendered = "theorem Real.integral_natPow_classical : ∀ (n : ℕ) (a b : ℝ),\n  IntervalIntegrable (fun t => t ^ n) MeasureTheory.volume a b ∧\n    ∫ (t : ℝ) in a..b, t ^ n = (b ^ (n + 1) - a ^ (n + 1)) / (↑n + 1)"
+external = ["And", "DivInvMonoid.toDiv", "Eq", "HAdd.hAdd", "HDiv.hDiv", "HPow.hPow", "HSub.hSub", "InnerProductSpace.toNormedSpace", "IntervalIntegrable", "MeasureTheory.MeasureSpace.volume", "Monoid.toNPow", "NPow.toPow", "Nat", "Nat.cast", "NormedAddCommGroup.toNormedAddGroup", "NormedAddCommGroup.toSeminormedAddCommGroup", "NormedAddGroup.toENormedAddMonoid", "OfNat.ofNat", "One.toOfNat1", "PseudoMetricSpace.toUniformSpace", "RCLike.toInnerProductSpaceReal", "Real", "Real.instAdd", "Real.instDivInvMonoid", "Real.instMonoid", "Real.instNatCast", "Real.instOne", "Real.instRCLike", "Real.instSub", "Real.measureSpace", "Real.normedAddCommGroup", "Real.pseudoMetricSpace", "UniformSpace.toTopologicalSpace", "instAddNat", "instHAdd", "instHDiv", "instHPow", "instHSub", "instOfNatNat", "intervalIntegral"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "d0883f7a9bd245e3183251a568b4b63f787fd0ad"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:mathlib-power-integral"]
+book_texts = ["[Integrability and integral of a real power] Let $\\alpha>-1$ and $a,b\\ge0$, and set $I=(\\min(a,b),\\max(a,b))\\subseteq\\mathbb{R}$. Every $t\\in I$ is strictly positive, and the function $t\\mapsto t^\\alpha$ is integrable on $I$. Its oriented integral is $\\int_a^b t^\\alpha\\,dt=(b^{\\alpha+1}-a^{\\alpha+1})/(\\alpha+1)$. Here orientation means multiplying the integral on $I$ by $1$ when $a\\le b$ and by $-1$ otherwise. For every integer $n\\ge0$ the polynomial $t^n$ is integrable on arbitrary bounded real intervals, with $\\int_a^b t^n\\,dt=(b^{n+1}-a^{n+1})/(n+1)$."]
+
+[[statements]]
+name = "Real.integral_rpow_openInterval"
+fingerprint = "f9c28e310c2ae67721e6fb8eac75356bbce0d3023142f818fdf4213767dc8933"
+rendered = "theorem Real.integral_rpow_openInterval : ∀ (α : ↑(Set.Ioi (-1))) (a b : NNReal),\n  (if a ≤ b then 1 else -1) *\n      ∫ (t : ↑(Set.Ioo (min ↑a ↑b) (max ↑a ↑b))),\n        ↑t ^ ↑α ∂MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume =\n    (↑b ^ (↑α + 1) - ↑a ^ (↑α + 1)) / (↑α + 1)"
+external = ["DivInvMonoid.toDiv", "Eq", "HAdd.hAdd", "HDiv.hDiv", "HMul.hMul", "HPow.hPow", "HSub.hSub", "InnerProductSpace.toNormedSpace", "LE.le", "LinearOrder.toDecidableLE", "Max.max", "MeasureTheory.Measure.comap", "MeasureTheory.MeasureSpace.toMeasurableSpace", "MeasureTheory.MeasureSpace.volume", "MeasureTheory.integral", "Membership.mem", "Min.min", "NNReal", "NNReal.instLinearOrder", "NNReal.instPartialOrder", "NNReal.toReal", "Neg.neg", "NormedAddCommGroup.toSeminormedAddCommGroup", "OfNat.ofNat", "One.toOfNat1", "PartialOrder.toPreorder", "Preorder.toLE", "RCLike.toInnerProductSpaceReal", "Real", "Real.instAdd", "Real.instDivInvMonoid", "Real.instMax", "Real.instMin", "Real.instMul", "Real.instNeg", "Real.instOne", "Real.instPow", "Real.instPreorder", "Real.instRCLike", "Real.instSub", "Real.measurableSpace", "Real.measureSpace", "Real.normedAddCommGroup", "Set", "Set.Elem", "Set.Ioi", "Set.Ioo", "Set.instMembership", "Subtype", "Subtype.instMeasurableSpace", "Subtype.val", "instHAdd", "instHDiv", "instHMul", "instHPow", "instHSub", "ite"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "d0883f7a9bd245e3183251a568b4b63f787fd0ad"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:mathlib-power-integral"]
+book_texts = ["[Integrability and integral of a real power] Let $\\alpha>-1$ and $a,b\\ge0$, and set $I=(\\min(a,b),\\max(a,b))\\subseteq\\mathbb{R}$. Every $t\\in I$ is strictly positive, and the function $t\\mapsto t^\\alpha$ is integrable on $I$. Its oriented integral is $\\int_a^b t^\\alpha\\,dt=(b^{\\alpha+1}-a^{\\alpha+1})/(\\alpha+1)$. Here orientation means multiplying the integral on $I$ by $1$ when $a\\le b$ and by $-1$ otherwise. For every integer $n\\ge0$ the polynomial $t^n$ is integrable on arbitrary bounded real intervals, with $\\int_a^b t^n\\,dt=(b^{n+1}-a^{n+1})/(n+1)$."]
+
+[[statements]]
+name = "Real.rpow_openInterval_base_pos"
+fingerprint = "28a736bd5e1fd27a2d6c9fb63145a744db1435b1f33ca82b01804fdea1276f86"
+rendered = "theorem Real.rpow_openInterval_base_pos : ∀ (a b : NNReal) (t : ↑(Set.Ioo (min ↑a ↑b) (max ↑a ↑b))), 0 < ↑t"
+external = ["LT.lt", "Max.max", "Membership.mem", "Min.min", "NNReal", "NNReal.toReal", "OfNat.ofNat", "Real", "Real.instLT", "Real.instMax", "Real.instMin", "Real.instPreorder", "Real.instZero", "Set", "Set.Elem", "Set.Ioo", "Set.instMembership", "Subtype.val", "Zero.toOfNat0"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "d0883f7a9bd245e3183251a568b4b63f787fd0ad"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:mathlib-power-integral"]
+book_texts = ["[Integrability and integral of a real power] Let $\\alpha>-1$ and $a,b\\ge0$, and set $I=(\\min(a,b),\\max(a,b))\\subseteq\\mathbb{R}$. Every $t\\in I$ is strictly positive, and the function $t\\mapsto t^\\alpha$ is integrable on $I$. Its oriented integral is $\\int_a^b t^\\alpha\\,dt=(b^{\\alpha+1}-a^{\\alpha+1})/(\\alpha+1)$. Here orientation means multiplying the integral on $I$ by $1$ when $a\\le b$ and by $-1$ otherwise. For every integer $n\\ge0$ the polynomial $t^n$ is integrable on arbitrary bounded real intervals, with $\\int_a^b t^n\\,dt=(b^{n+1}-a^{n+1})/(n+1)$."]
+
+[[statements]]
 name = "analyticOnOpen_iff"
 fingerprint = "29c644ff71a5f5cc3349c8ef5ef12bd3f13be855e863995c155f21504df27f68"
 rendered = "theorem analyticOnOpen_iff : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] (U : TopologicalSpace.Opens 𝕜) (f : ↥U → 𝕜) (g : 𝕜 → 𝕜),\n  (∀ (y : ↥U), g ↑y = f y) → (AnalyticOnOpen U f ↔ AnalyticOnNhd 𝕜 g ↑U)"
@@ -1274,6 +1469,58 @@ reviewer = "Timon S. Gutleb"
 date = "2027-01-01"
 book_nodes = ["thm:open-domain-analytic"]
 book_texts = ["[Open-domain analyticity characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, and let $f:U\\to\\mathbb K$. For every $F:\\mathbb K\\to\\mathbb K$ satisfying $F(y)=f(y)$ for all $y\\in U$, $f$ is analytic on $U$ if and only if $F$ is analytic at every point of $U$."]
+
+[[statements]]
+name = "derivativeJet"
+fingerprint = "bb73b68372f5961f7ad4f83ac1ef2261b3f7cb21eadd6ec5a90320b26e6bd569"
+rendered = "definition derivativeJet : {𝕜 : Type u_2} →\n  [inst : NontriviallyNormedField 𝕜] →\n    {U : TopologicalSpace.Opens 𝕜} → {m : ℕ} → {f : ↥U → 𝕜} → DerivativeJetPoint U m f → Fin (m + 1) → 𝕜\n:= fun {𝕜} [NontriviallyNormedField 𝕜] {U} {m} {f} x k => ⋯.choose"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Exists.choose", "Field.toDivisionRing", "Field.toSemifield", "Fin", "Fin.val", "HAdd.hAdd", "HasDerivAt", "LE.le", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PartialOrder.toPreorder", "Preorder.toLE", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.mk", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instPartialOrder", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "Unit", "Unit.unit", "instAddNat", "instHAdd", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "d0883f7a9bd245e3183251a568b4b63f787fd0ad"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["def:open-domain-derivative-jet"]
+book_texts = ["[Finite derivative jets] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, let $f:U\\to\\mathbb K$, and let $m\\in\\mathbb N$. Let $x\\in U$ be a point at which all derivatives of $f$ of orders $0,\\ldots,m$ exist in the pointwise sense. At such a point, for each $k\\in\\{0,\\ldots,m\\}$, define $J_kf(x)$ to be a value $d\\in\\mathbb K$ such that $f$ has derivative of order $k$ equal to $d$ at $x$."]
+
+[[statements]]
+name = "derivativeJet_eq_iff"
+fingerprint = "c1c3fe50bd3022f697b769e5b4be2aad456bfdf07a78b573d4b1b66a9b911eac"
+rendered = "theorem derivativeJet_eq_iff : ∀ {𝕜 : Type u_2} [inst : NontriviallyNormedField 𝕜] {U : TopologicalSpace.Opens 𝕜} {m : ℕ} {f : ↥U → 𝕜}\n  (x : DerivativeJetPoint U m f) (k : Fin (m + 1)) (d : 𝕜),\n  derivativeJet x k = d ↔ HasIteratedDerivAtOnOpen U (↑k) f d ↑x"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Exists.choose", "Field.toDivisionRing", "Field.toSemifield", "Fin", "Fin.val", "HAdd.hAdd", "HasDerivAt", "Iff", "LE.le", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PartialOrder.toPreorder", "Preorder.toLE", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.mk", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instPartialOrder", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "Unit", "Unit.unit", "instAddNat", "instHAdd", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "d0883f7a9bd245e3183251a568b4b63f787fd0ad"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:open-domain-derivative-jet"]
+book_texts = ["[Derivative-jet characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, let $f:U\\to\\mathbb K$, and let $m\\in\\mathbb N$. Suppose all derivatives of $f$ of orders $0,\\ldots,m$ exist at $x\\in U$ in the pointwise sense. For every $k\\in\\{0,\\ldots,m\\}$ and $d\\in\\mathbb K$, $J_kf(x)=d$ if and only if $f$ has derivative of order $k$ equal to $d$ at $x$. If $f$ admits a derivative chain $f=f_0,f_1,\\ldots,f_m$ on $U$, then all these pointwise derivatives exist at every $x\\in U$, and \\[ J_kf(x)=f_k(x),\\qquad k=0,\\ldots,m. \\]"]
+
+[[statements]]
+name = "derivativeJet_ofIterated"
+fingerprint = "99e38e319fed4e76bf644bb20db3d1e6d818a3139993cf373e643a500a1b2d33"
+rendered = "theorem derivativeJet_ofIterated : ∀ {𝕜 : Type u_2} [inst : NontriviallyNormedField 𝕜] {U : TopologicalSpace.Opens 𝕜} {m : ℕ} (f : IteratedDerivInput U m)\n  (x : ↥U) (k : Fin (m + 1)), derivativeJet (DerivativeJetPoint.ofIterated f x) k = iteratedDerivOnOpen (f.truncate ⋯) x"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Exists.choose", "Field.toDivisionRing", "Field.toSemifield", "Fin", "Fin.isLt", "Fin.val", "HAdd.hAdd", "HasDerivAt", "LE.le", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.le_of_lt_succ", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PartialOrder.toPreorder", "Preorder.toLE", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.mk", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instPartialOrder", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "Unit", "Unit.unit", "instAddNat", "instHAdd", "instLENat", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "d0883f7a9bd245e3183251a568b4b63f787fd0ad"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:open-domain-derivative-jet"]
+book_texts = ["[Derivative-jet characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, let $f:U\\to\\mathbb K$, and let $m\\in\\mathbb N$. Suppose all derivatives of $f$ of orders $0,\\ldots,m$ exist at $x\\in U$ in the pointwise sense. For every $k\\in\\{0,\\ldots,m\\}$ and $d\\in\\mathbb K$, $J_kf(x)=d$ if and only if $f$ has derivative of order $k$ equal to $d$ at $x$. If $f$ admits a derivative chain $f=f_0,f_1,\\ldots,f_m$ on $U$, then all these pointwise derivatives exist at every $x\\in U$, and \\[ J_kf(x)=f_k(x),\\qquad k=0,\\ldots,m. \\]"]
+
+[[statements]]
+name = "derivativeJet_spec"
+fingerprint = "756ba81176d3a7f4b055eff4b0c517c855fd217dc95e575ad9741932400c26e0"
+rendered = "theorem derivativeJet_spec : ∀ {𝕜 : Type u_2} [inst : NontriviallyNormedField 𝕜] {U : TopologicalSpace.Opens 𝕜} {m : ℕ} {f : ↥U → 𝕜}\n  (x : DerivativeJetPoint U m f) (k : Fin (m + 1)), HasIteratedDerivAtOnOpen U (↑k) f (derivativeJet x k) ↑x"
+external = ["AddCommGroup.toAddCommMonoid", "AddCommGroup.toAddGroup", "AddGroup.toSubNegMonoid", "AddMonoid.toAddZeroClass", "AddZero.toZero", "AddZeroClass.toAddZero", "And", "CommSemiring.toSemiring", "ContinuousSMul", "DistribMulAction.toDistribSMul", "DistribSMul.toSMulZeroClass", "DivisionRing.toRing", "Eq", "Exists", "Exists.choose", "Field.toDivisionRing", "Field.toSemifield", "Fin", "Fin.val", "HAdd.hAdd", "HasDerivAt", "LE.le", "Membership.mem", "Module.toDistribMulAction", "Nat", "Nat.below", "Nat.brecOn", "Nat.casesOn", "Nat.succ", "NontriviallyNormedField", "NontriviallyNormedField.toNormedField", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "PProd", "PartialOrder.toPreorder", "Preorder.toLE", "PseudoMetricSpace.toUniformSpace", "Ring.toAddCommGroup", "SMulZeroClass.toSMul", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toModule", "Semiring.toMonoid", "SetLike.instMembership", "SubNegMonoid.toAddMonoid", "Subtype", "Subtype.mk", "Subtype.val", "TopologicalSpace.Opens", "TopologicalSpace.Opens.instPartialOrder", "TopologicalSpace.Opens.instSetLike", "UniformSpace.toTopologicalSpace", "Unit", "Unit.unit", "instAddNat", "instHAdd", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "d0883f7a9bd245e3183251a568b4b63f787fd0ad"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:open-domain-derivative-jet"]
+book_texts = ["[Derivative-jet characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, let $f:U\\to\\mathbb K$, and let $m\\in\\mathbb N$. Suppose all derivatives of $f$ of orders $0,\\ldots,m$ exist at $x\\in U$ in the pointwise sense. For every $k\\in\\{0,\\ldots,m\\}$ and $d\\in\\mathbb K$, $J_kf(x)=d$ if and only if $f$ has derivative of order $k$ equal to $d$ at $x$. If $f$ admits a derivative chain $f=f_0,f_1,\\ldots,f_m$ on $U$, then all these pointwise derivatives exist at every $x\\in U$, and \\[ J_kf(x)=f_k(x),\\qquad k=0,\\ldots,m. \\]"]
 
 [[statements]]
 name = "hasDerivAtOnOpen_iff"
@@ -1392,4 +1639,13 @@ name = "gegenbauer-measure"
 reviewer = "Timon S. Gutleb"
 date = "2027-01-01"
 git_commit = "a19e134b0a1f5d1fcdcdacd2e4551aa0db0da1f4"
+
+[[groups]]
+members = ["thm:open-domain-derivative-restriction", "def:open-domain-pointwise-derivative", "thm:open-domain-pointwise-derivative", "def:open-domain-derivative-jet", "thm:open-domain-derivative-jet"]
+text = "\\textbf{Derivatives at a point and finite jets.} Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), $U\\subseteq\\mathbb K$ open, $f:U\\to\\mathbb K$ and $x\\in U$. Order zero gives $f(x)$. For order $k+1$, take a chain of $k$ derivatives of $f$ on an open neighbourhood $V\\subseteq U$ of $x$. If its last function $g$ has $g'(x)=d$, we call $d$ the derivative of order $k+1$ at $x$. The last derivative is required only at $x$ (\\ref{def:open-domain-pointwise-derivative}). If $V\\subseteq U$ is open, restricting a function to $V$ preserves its derivatives at every point of $V$. Likewise, a derivative chain on $U$ restricts to a derivative chain on $V$. A chain of order $n$ can also be truncated to any order $k\\le n$, so that $\\mathcal D^n(U)\\subseteq\\mathcal D^k(U)$ (\\ref{thm:open-domain-derivative-restriction}). Pointwise derivatives are unique whenever they exist (\\ref{thm:open-domain-pointwise-derivative}). Where all derivatives through order $m$ exist, write $J_kf(x)$ for the value of the derivative of order $k$, $0\\le k\\le m$ (\\ref{def:open-domain-derivative-jet}). Thus $J_kf(x)=d$ exactly when $d$ is that pointwise derivative. Given a derivative chain $f=f_0,f_1,\\ldots,f_m$ on $U$, these values exist everywhere on $U$ and $J_kf(x)=f_k(x)$, $k=0,\\ldots,m$ (\\ref{thm:open-domain-derivative-jet})."
+fingerprint = "5525f290db73295bbf033bcf45bf27edd7183083760874165867d6c6a6c48ed1"
+name = "pointwise-derivatives"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+git_commit = "d0883f7a9bd245e3183251a568b4b63f787fd0ad"
 
