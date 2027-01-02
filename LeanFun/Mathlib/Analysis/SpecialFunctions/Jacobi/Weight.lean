@@ -11,8 +11,9 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic.Ring
 
 /-! # Calculus of the Jacobi weight
-The shifted weight vanishes at both endpoints, even when the original weight
-is singular there. Reference: DLMF Tables 18.3.1 and 18.8.1.
+The weight with parameters (α + 1, β + 1) tends to zero at the right endpoint
+when α > −1 and at the left endpoint when β > −1. Each limit allows any value
+of the other parameter. See DLMF Tables 18.3.1 and 18.8.1.
 -/
 public section
 open Set Real Filter MeasureTheory
@@ -57,18 +58,20 @@ theorem jacobiWeightClosed_apply (α β : ℝ≥0) (x : Icc (-1 : ℝ) 1) :
     (jacobiWeightClosed α β x : ℝ) = (1 - (x : ℝ)) ^ (α : ℝ) *
       (1 + (x : ℝ)) ^ (β : ℝ) := rfl
 
-/-- The closed extension agrees with the original weight on its open domain. -/
+/-- For nonnegative exponents the closed-interval extension agrees with the Jacobi weight of
+DLMF Table 18.3.1 on the interior. -/
 theorem jacobiWeightClosed_restrict (α β : ℝ≥0) (x : Ioo (-1 : ℝ) 1) :
     (jacobiWeightClosed α β ⟨x, Ioo_subset_Icc_self x.property⟩ : ℝ) =
       (jacobiWeight α β x : ℝ) := rfl
 
-/-- Multiplying by `1-x²` shifts both parameters on the classical domain. -/
+/-- Multiplication by `1 - x²` raises both Jacobi exponents by one (DLMF Table 18.3.1). -/
 theorem jacobiWeight_add_one (α β : ℝ) (x : Ioo (-1 : ℝ) 1) :
     (jacobiWeight (α + 1) (β + 1) x : ℝ) =
       (1 - (x : ℝ) ^ 2) * (jacobiWeight α β x : ℝ) :=
   jacobiWeight_add_one_rpow α β x.property
 
-/-- The Pearson identity is an actual derivative of the open-domain weight. -/
+/-- The Pearson derivative identity for the shifted Jacobi weight on the open interval (DLMF
+Tables 18.3.1 and 18.8.1). -/
 theorem hasDerivAt_jacobiWeight_add_one (α β : ℝ) (x : Ioo (-1 : ℝ) 1) :
     HasDerivAtOnOpen ⟨Ioo (-1 : ℝ) 1, isOpen_Ioo⟩
       (fun y ↦ (jacobiWeight (α + 1) (β + 1) y : ℝ))
@@ -85,7 +88,8 @@ theorem hasDerivAt_jacobiWeight_add_one (α β : ℝ) (x : Ioo (-1 : ℝ) 1) :
     simp [ht, jacobiWeight_apply]
   exact (hasDerivAt_jacobiWeight_add_one_rpow α β x.property).congr_of_eventuallyEq hev.symm
 
-/-- The right endpoint limit exists with no condition on the opposite exponent. -/
+/-- The shifted Jacobi weight tends to zero at the right endpoint for α > −1, independently of
+β (DLMF Table 18.3.1). -/
 theorem tendsto_jacobiWeight_add_one_one {α β : ℝ} (hα : -1 < α) :
     Tendsto (fun x : Ioo (-1 : ℝ) 1 ↦ (jacobiWeight (α + 1) (β + 1) x : ℝ))
       (Filter.comap Subtype.val (𝓝 (1 : ℝ))) (𝓝 0) := by
@@ -111,7 +115,8 @@ theorem tendsto_jacobiWeight_add_one_one {α β : ℝ} (hα : -1 < α) :
   rw [zero_mul] at h
   exact h
 
-/-- The left endpoint limit exists with no condition on the opposite exponent. -/
+/-- The shifted Jacobi weight tends to zero at the left endpoint for β > −1, independently of
+α (DLMF Table 18.3.1). -/
 theorem tendsto_jacobiWeight_add_one_neg_one {α β : ℝ} (hβ : -1 < β) :
     Tendsto (fun x : Ioo (-1 : ℝ) 1 ↦ (jacobiWeight (α + 1) (β + 1) x : ℝ))
       (Filter.comap Subtype.val (𝓝 (-1 : ℝ))) (𝓝 0) := by
@@ -137,7 +142,8 @@ theorem tendsto_jacobiWeight_add_one_neg_one {α β : ℝ} (hβ : -1 < β) :
   rw [mul_zero] at h
   exact h
 
-/-- The right endpoint value of the regular continuous extension. -/
+/-- At the right endpoint the extended Jacobi weight is zero unless α is zero, in which case
+it is two to the power β (DLMF Table 18.3.1). -/
 theorem jacobiWeightClosed_one (α β : ℝ≥0) :
     (jacobiWeightClosed α β ⟨1, by constructor <;> norm_num⟩ : ℝ) =
       if α = 0 then (2 : ℝ) ^ (β : ℝ) else 0 := by
@@ -147,7 +153,8 @@ theorem jacobiWeightClosed_one (α β : ℝ≥0) :
   · have hr : (α : ℝ) ≠ 0 := by exact_mod_cast h
     simp [jacobiWeightClosed_apply, h, Real.zero_rpow hr]
 
-/-- The left endpoint value of the regular continuous extension. -/
+/-- At the left endpoint the extended Jacobi weight is zero unless β is zero, in which case it
+is two to the power α (DLMF Table 18.3.1). -/
 theorem jacobiWeightClosed_neg_one (α β : ℝ≥0) :
     (jacobiWeightClosed α β ⟨-1, by constructor <;> norm_num⟩ : ℝ) =
       if β = 0 then (2 : ℝ) ^ (α : ℝ) else 0 := by

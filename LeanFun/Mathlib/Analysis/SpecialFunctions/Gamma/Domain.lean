@@ -16,10 +16,10 @@ positive real integration variables. Reference: DLMF 5.2.1 and 5.5.1.
 open MeasureTheory Set Polynomial
 namespace Complex
 
-/-- The complex plane with the Gamma poles removed. -/
+/-- Complex arguments outside the poles of the Gamma function (DLMF §5.2(i)). -/
 abbrev GammaPoint := {z : ℂ // ∀ n : ℕ, z ≠ -(n : ℂ)}
 
-/-- Gamma evaluated only at a non-pole. -/
+/-- The Gamma function on the complex plane with its poles removed (DLMF 5.2.1 and 5.5.1). -/
 def GammaOn (z : GammaPoint) : ℂ := Gamma z.val
 
 /-- The right half-plane is contained in the classical Gamma domain. -/
@@ -96,10 +96,10 @@ theorem GammaOn_euler_shift (z : GammaPoint) (n : ℕ) (hn : 0 < (z.val + n).re)
 end Complex
 namespace Real
 
-/-- The real line with the Gamma poles removed. -/
+/-- The real line with the nonpositive integer poles of Gamma removed (DLMF §5.2(i)). -/
 abbrev GammaPoint := {x : ℝ // ∀ n : ℕ, x ≠ -(n : ℝ)}
 
-/-- Real Gamma evaluated only at a non-pole. -/
+/-- The real Gamma function on its classical domain (DLMF 5.2.1 and 5.5.1). -/
 def GammaOn (x : GammaPoint) : ℝ := Gamma x.val
 
 /-- Positive reals are in the classical Gamma domain. -/
@@ -137,8 +137,8 @@ open Filter
 open scoped Topology
 namespace Complex
 
-/-- The entire reciprocal Gamma function: its zeros at the poles of Gamma are
-classical extension values, and inversion is used only at nonzero Gamma values. -/
+/-- The entire reciprocal Gamma function. At poles of Gamma it is zero, and elsewhere Gamma is
+nonzero and can be inverted (DLMF §5.2(i)). -/
 def reciprocalGamma (z : ℂ) : ℂ := by
   classical
   exact if h : ∀ n : ℕ, z ≠ -(n : ℂ) then (GammaOn ⟨z, h⟩)⁻¹ else 0

@@ -18,11 +18,13 @@ open Set Filter
 open scoped Topology
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
-/-- Analyticity of a function with an open domain in its point type. -/
+/-- Analyticity at each point of an open domain, expressed using local power series of
+extensions. See DLMF §1.9(vi) for complex power series. -/
 def AnalyticOnOpen (U : TopologicalSpace.Opens 𝕜) (f : U → 𝕜) : Prop :=
   ∀ x : U, ∃ g : 𝕜 → 𝕜, (∀ y : U, g y = f y) ∧ AnalyticAt 𝕜 g x
 
-/-- Analyticity does not depend on how values are assigned outside the open domain. -/
+/-- Analyticity on the open set is independent of the values of the extension elsewhere. See
+DLMF §1.9(vi) for the local power series description over the complex numbers. -/
 theorem analyticOnOpen_iff (U : TopologicalSpace.Opens 𝕜) (f : U → 𝕜)
     (g : 𝕜 → 𝕜) (hg : ∀ y : U, g y = f y) :
     AnalyticOnOpen U f ↔ AnalyticOnNhd 𝕜 g U := by

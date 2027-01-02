@@ -27,7 +27,7 @@ namespace Polynomial
 noncomputable def gegenbauerWeight (lam : ℝ) : C(Ioo (-1 : ℝ) 1, ℝ≥0) :=
   jacobiWeight (lam - 1 / 2) (lam - 1 / 2)
 
-/-- The Gegenbauer measure, obtained from its domain-typed density. -/
+/-- The Gegenbauer measure obtained from its density on the open interval (DLMF Table 18.3.1). -/
 noncomputable def gegenbauerMeasure (lam : ℝ) : Measure ℝ :=
   openIntervalWeightMeasure (-1) 1 (gegenbauerWeight lam)
 
@@ -36,7 +36,8 @@ noncomputable def gegenbauerMeasure (lam : ℝ) : Measure ℝ :=
 theorem gegenbauerMeasure_eq_jacobiMeasure (lam : ℝ) :
     gegenbauerMeasure lam = jacobiMeasure (lam - 1 / 2) (lam - 1 / 2) := rfl
 
-/-- The density formula at an interior point has a strictly positive power base. -/
+/-- At an interior point the Gegenbauer density is a real power of the positive base `1 - x²`
+(DLMF Table 18.3.1). -/
 theorem gegenbauerWeight_apply (lam : ℝ) (x : Ioo (-1 : ℝ) 1) :
     (gegenbauerWeight lam x : ℝ) = (1 - (x : ℝ) ^ 2) ^ (lam - 1 / 2) := by
   change (jacobiWeight (lam - 1 / 2) (lam - 1 / 2) x : ℝ) = _
@@ -47,13 +48,15 @@ theorem gegenbauerWeight_apply (lam : ℝ) (x : Ioo (-1 : ℝ) 1) :
   ring
 
 
-/-- Integrability is equivalent to integrability of the classical density product. -/
+/-- Gegenbauer integrability is equivalent to Lebesgue integrability of the product with the
+weight on the open interval (DLMF 1.4.23_2 and Table 18.3.1). -/
 theorem integrable_gegenbauerMeasure_iff (lam : ℝ) (f : ℝ → ℝ) :
     Integrable f (gegenbauerMeasure lam) ↔
       Integrable (fun x : Ioo (-1 : ℝ) 1 ↦ (gegenbauerWeight lam x : ℝ) * f x) volume :=
   integrable_openIntervalWeightMeasure_iff _ _ _ _
 
-/-- Integral transport for an input bundled with its integrability witness. -/
+/-- The Gegenbauer integral as an integral against the density on the open interval (DLMF
+1.4.23_2 and Table 18.3.1). -/
 theorem integral_gegenbauerMeasure (lam : ℝ)
     (f : IntegrableInput (gegenbauerMeasure lam)) :
     ∫ x, f.val x ∂gegenbauerMeasure lam =
@@ -98,7 +101,8 @@ theorem hasPositiveDefiniteIntegral_gegenbauerMeasure {lam : ℝ}
   rw [gegenbauerMeasure_eq_jacobiMeasure]
   exact hasPositiveDefiniteIntegral_jacobiMeasure (by linarith) (by linarith)
 
-/-- The symmetric Jacobi identity is an equality of domain-typed weights. -/
+/-- The Gegenbauer weight is the symmetric Jacobi weight with both exponents equal to λ − 1/2
+(DLMF Table 18.3.1). -/
 theorem gegenbauerWeight_eq_jacobiWeight (lam : ℝ) :
     gegenbauerWeight lam = jacobiWeight (lam - 1 / 2) (lam - 1 / 2) := rfl
 

@@ -26,7 +26,8 @@ open scoped NNReal ENNReal
 attribute [local instance] Measure.Subtype.measureSpace
 namespace Polynomial
 
-/-- The Jacobi weight on its open interval, with nonnegative values. -/
+/-- The Jacobi density of DLMF Table 18.3.1 on the open interval, where the formula makes
+sense for all real parameters. -/
 noncomputable def jacobiWeight (α β : ℝ) : C(Ioo (-1 : ℝ) 1, ℝ≥0) where
   toFun x := ⟨(1 - (x : ℝ)) ^ α * (1 + (x : ℝ)) ^ β,
     mul_nonneg (Real.rpow_nonneg (by linarith [x.property.2]) _)
@@ -39,7 +40,8 @@ noncomputable def jacobiWeight (α β : ℝ) : C(Ioo (-1 : ℝ) 1, ℝ≥0) wher
     · exact (continuous_const.add continuous_subtype_val).rpow_const
         (fun x ↦ Or.inl (by change 1 + (x : ℝ) ≠ 0; linarith [x.property.1]))
 
-/-- The classical Jacobi measure: subtype density followed by inclusion. -/
+/-- The measure obtained by pushing the Jacobi density of DLMF Table 18.3.1 forward along the
+inclusion of the open interval. -/
 noncomputable def jacobiMeasure (α β : ℝ) : Measure ℝ :=
   openIntervalWeightMeasure (-1) 1 (jacobiWeight α β)
 
@@ -51,17 +53,20 @@ instance jacobiMeasure_sfinite (α β : ℝ) : SFinite (jacobiMeasure α β) := 
   unfold jacobiMeasure openIntervalWeightMeasure
   infer_instance
 
-/-- The defining weight formula only has strictly positive power bases. -/
+/-- The Jacobi density formula at a point where both power bases are positive (DLMF Table
+18.3.1). -/
 theorem jacobiWeight_apply (α β : ℝ) (x : Ioo (-1 : ℝ) 1) :
     (jacobiWeight α β x : ℝ) = (1 - (x : ℝ)) ^ α * (1 + (x : ℝ)) ^ β := rfl
 
-/-- Characterization of integrability against the classical Jacobi measure. -/
+/-- Jacobi integrability is equivalent to Lebesgue integrability of the product with the
+weight on the open interval (DLMF 1.4.23_2 and Table 18.3.1). -/
 theorem integrable_jacobiMeasure_iff (α β : ℝ) (f : ℝ → ℝ) :
     Integrable f (jacobiMeasure α β) ↔
       Integrable (fun x : Ioo (-1 : ℝ) 1 ↦ (jacobiWeight α β x : ℝ) * f x) volume :=
   integrable_openIntervalWeightMeasure_iff _ _ _ _
 
-/-- Characterization of its integral for a bundled integrable input. -/
+/-- The Jacobi integral as an integral against the density on the open interval (DLMF 1.4.23_2
+and Table 18.3.1). -/
 theorem integral_jacobiMeasure (α β : ℝ)
     (f : IntegrableInput (jacobiMeasure α β)) :
     ∫ x, f.val x ∂jacobiMeasure α β =
@@ -192,7 +197,7 @@ theorem hasPositiveDefiniteIntegral_jacobiMeasure {α β : ℝ} (hα : -1 < α) 
 theorem measurable_jacobiWeight (α β : ℝ) : Measurable (jacobiWeight α β) :=
   (jacobiWeight α β).continuous.measurable
 
-/-- Nonnegativity is part of the codomain, without any endpoint evaluation. -/
+/-- The Jacobi density is nonnegative throughout the open interval (DLMF Table 18.3.1). -/
 theorem jacobiWeight_nonneg (α β : ℝ) (x : Ioo (-1 : ℝ) 1) :
     0 ≤ (jacobiWeight α β x : ℝ) := (jacobiWeight α β x).property
 

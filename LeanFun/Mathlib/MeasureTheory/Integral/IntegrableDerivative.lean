@@ -21,7 +21,9 @@ absolutely continuous functions; ATAP Chapter 7; Linz, Volterra equations.
 open MeasureTheory Set Filter
 open scoped Topology
 
-/-- An integrable representative of a derivative, with existence certified a.e. -/
+/-- An integrable representative that agrees with the derivative almost everywhere for the
+given measure. For the Lebesgue case, see Folland, Real Analysis, Theorem 3.35, and the
+smoothness assumptions in ATAP, Chapter 7. -/
 structure IntegrableDerivative (f : ℝ → ℝ) (μ : Measure ℝ) where
   input : IntegrableInput μ
   hasDerivAt : ∀ᵐ x ∂μ, HasDerivAt f (input.val x) x
@@ -30,9 +32,13 @@ namespace IntegrableDerivative
 instance {f : ℝ → ℝ} {μ : Measure ℝ} : CoeFun (IntegrableDerivative f μ) (fun _ => ℝ → ℝ) :=
   ⟨fun g => g.input.val⟩
 
+/-- The representative is integrable for its specified measure, as needed when integrating
+derivatives in the coefficient estimates of ATAP, Chapter 7. -/
 theorem integrable {f : ℝ → ℝ} {μ : Measure ℝ} (g : IntegrableDerivative f μ) :
     Integrable g μ := g.input.property
 
+/-- Two representatives agree almost everywhere by pointwise uniqueness of the derivative
+(DLMF 1.4.4). -/
 theorem unique {f : ℝ → ℝ} {μ : Measure ℝ} (g h : IntegrableDerivative f μ) :
     (g : ℝ → ℝ) =ᵐ[μ] h := by
   filter_upwards [g.hasDerivAt,h.hasDerivAt] with x hg hh
@@ -110,7 +116,9 @@ private theorem bv_representative {f : ℝ → ℝ} {a b : ℝ}
   filter_upwards [dp.hasDerivAt, dq.hasDerivAt] with x hx hy
   exact hx.sub hy
 
-/-- Absolute continuity supplies classical integrable derivative data. -/
+/-- An absolutely continuous function has an integrable derivative representative on the
+interval between the endpoints (Folland, Real Analysis, Theorem 3.35). For an application
+to Chebyshev coefficients, see ATAP, Chapter 7. -/
 theorem nonempty_of_absolutelyContinuous {f : ℝ → ℝ} {a b : ℝ}
     (hf : AbsolutelyContinuousOnInterval f a b) :
     Nonempty (IntegrableDerivative f (volume.restrict (uIcc a b))) := by

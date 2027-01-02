@@ -18,7 +18,8 @@ arXiv:2011.00045, Section2.
 open MeasureTheory Set Filter
 open scoped NNReal Topology
 namespace Real
-/-- Real powers are integrated only at positive bases; endpoints may be zero. -/
+/-- For exponents greater than −1 the power is integrable between nonnegative endpoints,
+including when one endpoint is zero (DLMF 1.4.17 and §1.4(v)). -/
 theorem integrable_rpow_openInterval (α : Ioi (-1 : ℝ)) (a b : ℝ≥0) :
     Integrable (fun t : Ioo (min (a : ℝ) (b : ℝ)) (max (a : ℝ) (b : ℝ)) ↦ t.val^α.val)
       (Measure.comap Subtype.val volume) := by
@@ -30,7 +31,8 @@ theorem integrable_rpow_openInterval (α : Ioi (-1 : ℝ)) (a b : ℝ≥0) :
       Ioo_eq_empty_of_le ((le_of_not_gt h).trans (le_min a.property b.property))
     rw [he]
     exact integrableOn_empty
-/-- All bases in this integration domain are strictly positive. -/
+/-- Every point strictly between nonnegative endpoints is a positive base for the real power
+in DLMF 1.4.17. -/
 theorem rpow_openInterval_base_pos (a b : ℝ≥0)
     (t : Ioo (min (a : ℝ) (b : ℝ)) (max (a : ℝ) (b : ℝ))) : 0 < t.val :=
   (le_min a.property b.property).trans_lt t.property.1
@@ -76,7 +78,8 @@ private theorem positive_primitive (α : Ioi (-1 : ℝ)) (a b : ℝ≥0) (hab : 
     _ = F b - F a := hj
     _ = _ := by rw [hF b b.coe_nonneg,hF a a.coe_nonneg]; ring
 
-/-- The oriented primitive formula on nonnegative endpoints, using an open integration domain. -/
+/-- The oriented real-power integral with nonnegative endpoints, using the open interval for
+the integrand (DLMF 1.4.17, 1.4.20 and 1.4.26). -/
 theorem integral_rpow_openInterval (α : Ioi (-1 : ℝ)) (a b : ℝ≥0) :
     (if a ≤ b then (1 : ℝ) else -1) *
       (∫ t : Ioo (min (a : ℝ) (b : ℝ)) (max (a : ℝ) (b : ℝ)),
@@ -90,7 +93,7 @@ theorem integral_rpow_openInterval (α : Ioi (-1 : ℝ)) (a b : ℝ≥0) :
     erw [ite_eq_right h,min_eq_right hr,max_eq_left hr]
     rw [positive_primitive α b a (le_of_lt (lt_of_not_ge h))]
     ring
-/-- Integer powers also have their classical primitive on arbitrary real intervals. -/
+/-- The integral of a natural power between arbitrary real endpoints (DLMF 1.4.17 and 1.4.26). -/
 theorem integral_natPow_classical (n : ℕ) (a b : ℝ) :
     IntervalIntegrable (fun t : ℝ ↦ t^n) volume a b ∧
     (∫ t in a..b, t^n) = (b^(n+1)-a^(n+1))/(n+1) := by

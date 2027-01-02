@@ -17,12 +17,13 @@ open scoped NNReal ENNReal
 attribute [local instance] Measure.Subtype.measureSpace
 namespace Polynomial.Chebyshev
 
-/-- The second-kind density on its classical domain. -/
+/-- The second-kind Chebyshev density on the open interval (DLMF Table 18.3.1). -/
 def weightU : C(Ioo (-1 : ℝ) 1, ℝ≥0) where
   toFun x := ⟨√(1 - (x : ℝ) ^ 2), sqrt_nonneg _⟩
   continuous_toFun := by apply Continuous.subtype_mk; fun_prop
 
-/-- The first-kind density on its classical domain. -/
+/-- The first-kind Chebyshev density on the open interval, where the square root is strictly
+positive (DLMF Table 18.3.1). -/
 def weightT : C(Ioo (-1 : ℝ) 1, ℝ≥0) where
   toFun x := ⟨(√(1 - (x : ℝ) ^ 2))⁻¹, inv_nonneg.mpr (sqrt_nonneg _)⟩
   continuous_toFun := by
@@ -32,10 +33,12 @@ def weightT : C(Ioo (-1 : ℝ) 1, ℝ≥0) where
     apply (sqrt_pos.2 ?_).ne'
     nlinarith [x.property.1, x.property.2, sq_nonneg ((x : ℝ) + 1)]
 
-/-- The second-kind measure obtained from the subtype density. -/
+/-- The second-kind Chebyshev measure obtained from the open-interval density (DLMF Table
+18.3.1). -/
 def measureU : Measure ℝ := openIntervalWeightMeasure (-1) 1 weightU
 
-/-- The first-kind measure obtained from the subtype density. -/
+/-- The first-kind Chebyshev measure obtained from the open-interval density (DLMF Table
+18.3.1). -/
 def classicalMeasureT : Measure ℝ := openIntervalWeightMeasure (-1) 1 weightT
 
 /-- Internal compatibility with the existing first-kind measure. -/
@@ -46,7 +49,8 @@ theorem classicalMeasureT_eq : classicalMeasureT = measureT := by
   simp only [weightT, sqrt_inv]
   rfl
 
-/-- Characterization of the two classical densities. -/
+/-- The second- and first-kind Chebyshev density formulas at an interior point (DLMF Table
+18.3.1). -/
 theorem weightUT_apply (x : Ioo (-1 : ℝ) 1) :
     (weightU x : ℝ) = √(1 - (x : ℝ) ^ 2) ∧
       (weightT x : ℝ) = (√(1 - (x : ℝ) ^ 2))⁻¹ := ⟨rfl, rfl⟩

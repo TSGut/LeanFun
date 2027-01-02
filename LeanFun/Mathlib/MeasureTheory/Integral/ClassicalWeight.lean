@@ -27,7 +27,8 @@ attribute [local instance] Measure.Subtype.measureSpace
 abbrev IntegrableInput {X : Type*} [MeasurableSpace X] (μ : Measure X) :=
   {f : X → ℝ // Integrable f μ}
 
-/-- A bundled input has a genuine finite integral. -/
+/-- Membership in the space of integrable functions supplies integrability for the given
+measure. See Folland, Real Analysis, §2.3, and DLMF §18.2(i) for weighted integrals. -/
 theorem IntegrableInput.integrable {X : Type*} [MeasurableSpace X] {μ : Measure X}
     (f : IntegrableInput μ) : Integrable f.val μ := f.property
 
@@ -36,7 +37,8 @@ Reference: DLMF 18.2(i). -/
 def openIntervalWeightMeasure (a b : ℝ) (w : C(Ioo a b, ℝ≥0)) : Measure ℝ :=
   Measure.map Subtype.val (volume.withDensity fun x : Ioo a b ↦ (w x : ℝ≥0∞))
 
-/-- Integrability is exactly integrability of the weighted subtype function. -/
+/-- Integrability against the measure is equivalent to Lebesgue integrability of the density
+times the function on the open interval. See DLMF 1.4.23_2 for the density formula. -/
 theorem integrable_openIntervalWeightMeasure_iff (a b : ℝ) (w : C(Ioo a b, ℝ≥0))
     (f : ℝ → ℝ) :
     Integrable f (openIntervalWeightMeasure a b w) ↔
@@ -46,7 +48,8 @@ theorem integrable_openIntervalWeightMeasure_iff (a b : ℝ) (w : C(Ioo a b, ℝ
     integrable_withDensity_iff_integrable_coe_smul w.continuous.measurable]
   rfl
 
-/-- The integral formula, with a domain that excludes nonintegrable inputs. -/
+/-- Integrate against the density on its open domain by pulling back the integrand along the
+inclusion (DLMF 1.4.23_2). -/
 theorem integral_openIntervalWeightMeasure (a b : ℝ) (w : C(Ioo a b, ℝ≥0))
     (f : IntegrableInput (openIntervalWeightMeasure a b w)) :
     ∫ x, f.val x ∂openIntervalWeightMeasure a b w =

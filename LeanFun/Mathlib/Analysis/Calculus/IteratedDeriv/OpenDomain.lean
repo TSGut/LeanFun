@@ -20,20 +20,21 @@ differentiation; ATAP, Chapter 21.
 open Set
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
-/-- Functions possessing a derivative chain of the specified order. -/
+/-- Functions admitting a chain of `n` derivatives on the given open domain (DLMF 1.4.9). -/
 abbrev IteratedDerivInput (U : TopologicalSpace.Opens 𝕜) (n : ℕ) :=
   {f : U → 𝕜 // ∃ g, HasIteratedDerivOnOpen U n f g}
 
-/-- The unique final function of the certified derivative chain. -/
+/-- The derivative of order `n`, given by the last function of the chain in DLMF 1.4.9. -/
 def iteratedDerivOnOpen {U : TopologicalSpace.Opens 𝕜} {n : ℕ}
     (f : IteratedDerivInput U n) : U → 𝕜 := f.property.choose
 
-/-- The classical value belongs to an actual derivative chain. -/
+/-- The chosen derivative completes a chain of the specified order (DLMF 1.4.9). -/
 theorem iteratedDerivOnOpen_spec {U : TopologicalSpace.Opens 𝕜} {n : ℕ}
     (f : IteratedDerivInput U n) :
     HasIteratedDerivOnOpen U n f.val (iteratedDerivOnOpen f) := f.property.choose_spec
 
-/-- Every certified chain gives the same classical derivative value. -/
+/-- The derivative of order `n` equals `g` precisely when a chain of `n` derivatives ends at
+`g` (DLMF 1.4.9). -/
 theorem iteratedDerivOnOpen_eq_iff {U : TopologicalSpace.Opens 𝕜} {n : ℕ}
     (f : IteratedDerivInput U n) (g : U → 𝕜) :
     iteratedDerivOnOpen f = g ↔ HasIteratedDerivOnOpen U n f.val g := by
@@ -43,29 +44,40 @@ theorem iteratedDerivOnOpen_eq_iff {U : TopologicalSpace.Opens 𝕜} {n : ℕ}
     exact iteratedDerivOnOpen_spec f
   · exact (iteratedDerivOnOpen_spec f).unique
 
-/-- Order zero gives the original function. -/
+/-- Differentiation of order zero is the identity, the initial case of DLMF 1.4.9. -/
 theorem iteratedDerivOnOpen_zero {U : TopologicalSpace.Opens 𝕜}
     (f : IteratedDerivInput U 0) : iteratedDerivOnOpen f = f.val :=
   (iteratedDerivOnOpen_spec f).symm
 
 variable [CompleteSpace 𝕜]
 
-/-- Analyticity supplies every derivative chain on the open domain. -/
+open Filter
+open scoped Topology
+
+/-- An analytic extension supplies every derivative chain on the open domain.
+For the complex power series formula, see DLMF 1.9.48. -/
 theorem hasIteratedDerivOnOpen_of_analytic_extension
     (U : TopologicalSpace.Opens 𝕜) (F : 𝕜 → 𝕜)
     (hF : AnalyticOnNhd 𝕜 F U) (n : ℕ) :
     HasIteratedDerivOnOpen U n (fun x ↦ F x) (fun x ↦ iteratedDeriv n F x) := by
+  classical
   induction n with
   | zero => simp only [hasIteratedDerivOnOpen_zero, iteratedDeriv_zero]
   | succ n ih =>
     refine ⟨_, ih, fun x ↦ ?_⟩
-    refine ⟨iteratedDeriv n F, fun _ ↦ rfl, ?_⟩
+    -- The derivative is guaranteed only on U. Extend it by zero for this witness.
+    let G : 𝕜 → 𝕜 := fun y ↦ if y ∈ U then iteratedDeriv n F y else 0
+    refine ⟨G, fun y ↦ ite_eq_left y.property, ?_⟩
+    have he : G =ᶠ[𝓝 (x : 𝕜)] iteratedDeriv n F := by
+      filter_upwards [U.isOpen.mem_nhds x.property] with y hy
+      exact ite_eq_left hy
     rw [iteratedDeriv_succ]
     have ha : AnalyticAt 𝕜 (iteratedDeriv n F) x := by
       simpa only [iteratedDeriv_eq_iterate] using (hF.iterated_deriv n) x x.property
-    exact ha.differentiableAt.hasDerivAt
+    exact ha.differentiableAt.hasDerivAt.congr_of_eventuallyEq he
 
-/-- An analytic function on an open domain has derivatives of every order. -/
+/-- Over a complete field, an analytic function has derivative chains of every order. For the
+complex power series formula, see DLMF 1.9.48. -/
 theorem AnalyticOnOpen.exists_iteratedDeriv {U : TopologicalSpace.Opens 𝕜}
     {f : U → 𝕜} (hf : AnalyticOnOpen U f) (n : ℕ) :
     ∃ g, HasIteratedDerivOnOpen U n f g := by
@@ -84,8 +96,8 @@ theorem AnalyticOnOpen.exists_iteratedDeriv {U : TopologicalSpace.Opens 𝕜}
     | zero => rfl
     | succ n ih => exact ⟨f, ih, fun x ↦ isEmptyElim x⟩
 
-/-- Given analytic `f` on an open set `U`, construct an `IteratedDerivInput U n`
-for any `n`. -/
+/-- Regard an analytic function as a function admitting `n` successive derivatives. See DLMF
+1.9.48 for the complex case. -/
 def IteratedDerivInput.ofAnalytic {U : TopologicalSpace.Opens 𝕜}
     (f : U → 𝕜) (hf : AnalyticOnOpen U f) (n : ℕ) : IteratedDerivInput U n :=
   ⟨f, hf.exists_iteratedDeriv n⟩

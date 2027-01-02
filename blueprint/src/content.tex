@@ -617,7 +617,7 @@ these zeros, and $G(z)\Gamma(z)=1$ on $D$ (\ref{thm:reciprocal-gamma}).
 \end{readingtext}
 
 \begin{definition}[Reciprocal Gamma]
-\label{def:reciprocal-gamma}\uses{def:gamma-function}
+\label{def:reciprocal-gamma}\uses{thm:gamma-function}
 \lean{Complex.reciprocalGamma}\leanok
 Define $G:\mathbb C\to\mathbb C$ by $G(z)=1/\Gamma(z)$ for $z\in D$ and
 $G(-n)=0$ for $n\ge0$.
@@ -626,7 +626,7 @@ Reference: \cite[5.2(i)]{dlmf}.
 \end{definition}
 
 \begin{theorem}[Reciprocal Gamma characterisation]
-\label{thm:reciprocal-gamma}\uses{def:reciprocal-gamma,thm:gamma-function,def:polynomial-linear-maps}
+\label{thm:reciprocal-gamma}\uses{def:reciprocal-gamma,def:polynomial-linear-maps}
 \lean{Complex.reciprocalGamma_mul_GammaOn, Complex.reciprocalGamma_eq_zero_iff, Complex.differentiable_reciprocalGamma}\leanok
 The function $G$ is complex differentiable everywhere. Its zeros are exactly
 $0,-1,-2,\ldots$, and $G(z)\Gamma(z)=1$ for every $z\in D$.
@@ -806,7 +806,7 @@ Reference: \cite[15.2.2, 16.2]{dlmf}.
 \end{readinggroup}
 
 \begin{theorem}[Regularized and ordinary Gauss functions]
-\label{thm:regularized-gauss}\uses{thm:regularized-hypergeometric,thm:ordinary-hypergeometric,thm:gamma-function,thm:regularized-hypergeometric-coefficients}
+\label{thm:regularized-gauss}\uses{thm:regularized-hypergeometric,thm:ordinary-hypergeometric,thm:regularized-hypergeometric-coefficients}
 \lean{Complex.regularizedHGFunCoeffOn_eq_gauss_div_Gamma,Complex.RegularizedHGSeriesPoint.ofGauss,Complex.ordinaryHypergeometricOn_div_Gamma_eq}\leanok
 If $c$ is not a nonpositive integer and the classical ordinary Gauss series
 converges at $z$, then the regularized series also converges there and
