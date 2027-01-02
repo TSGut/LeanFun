@@ -274,6 +274,23 @@
       ],
       "aliases": []
     },
+    "def:rising-factorial": {
+      "chapter": "chap:special-functions",
+      "chapter_title": "Gamma and hypergeometric functions",
+      "section": "Gamma and reciprocal Gamma",
+      "role": "main",
+      "topics": [
+        "Hypergeometric functions",
+        "Gamma",
+        "Gamma and hypergeometric functions",
+        "Gamma and reciprocal Gamma"
+      ],
+      "aliases": [
+        "Pochhammer symbol",
+        "Ascending factorial",
+        "Rising factorial polynomial"
+      ]
+    },
     "def:gamma-function": {
       "chapter": "chap:special-functions",
       "chapter_title": "Gamma and hypergeometric functions",
@@ -301,7 +318,9 @@
         "Gamma and reciprocal Gamma"
       ],
       "aliases": [
-        "The Gamma function away from its poles"
+        "Euler integral",
+        "Gamma recurrence",
+        "Gamma ratio"
       ]
     },
     "def:reciprocal-gamma": {

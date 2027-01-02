@@ -93,6 +93,84 @@ book_nodes = ["def:gamma-function"]
 book_texts = ["[Gamma on its classical domain] Let $D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}$. For $z\\in D$, let $N=\\lfloor\\max(1-\\Re z,0)\\rfloor$ and define \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt, \\] where $t$ ranges over the strictly positive reals and the power uses the real logarithm of $t$. The real Gamma function is its restriction to $\\mathbb R\\setminus\\{0,-1,-2,\\ldots\\}$. Gamma has no assigned value at a pole. Reference: \\cite[5.2.1, 5.5.1]{dlmf}."]
 
 [[statements]]
+name = "Complex.GammaOn_add_nat_div"
+fingerprint = "cbdf010df201d93db37ccaa4e12a00c136a70e25e99b1b4863064ca6210a824b"
+rendered = "theorem Complex.GammaOn_add_nat_div : ∀ (z : Complex.GammaPoint) (n : ℕ),\n  Complex.GammaOn (z.addNat n) / Complex.GammaOn z = Polynomial.eval (↑z) (ascPochhammer ℂ n)"
+external = ["Complex", "Complex.Gamma", "Complex.instAdd", "Complex.instDivInvMonoid", "Complex.instNatCast", "Complex.instNeg", "Complex.instSemiring", "DivInvMonoid.toDiv", "Eq", "False", "HAdd.hAdd", "HDiv.hDiv", "Nat", "Nat.cast", "Ne", "Neg.neg", "Polynomial.eval", "Subtype", "Subtype.mk", "Subtype.val", "ascPochhammer", "instHAdd", "instHDiv"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gamma-function"]
+book_texts = ["[Gamma characterisation on the pole-free domain] Let \\[ D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}. \\] The open right half-plane is contained in $D$, and $z+n\\in D$ for every $z\\in D$ and $n\\in\\mathbb N$. For every $z\\in D$, there exists $N\\in\\mathbb N$ such that $\\Re(z+N)>0$. For every such $N$, the rising factorial $(z)_N$ is nonzero, the following integral converges absolutely, and \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt. \\] In particular, for $\\Re z>0$, \\[ \\Gamma(z)=\\int_0^\\infty e^{-t}t^{z-1}\\,dt. \\] The Gamma function has no zeros on $D$, satisfies $\\Gamma(1)=1$, and obeys the functional equations \\[ \\Gamma(z+1)=z\\Gamma(z),\\qquad \\frac{\\Gamma(z+n)}{\\Gamma(z)}=(z)_n \\] for every $z\\in D$ and $n\\in\\mathbb N$. The real Gamma function is nonzero throughout its domain and agrees there with the restriction of the complex Gamma function. For every real $x>0$, the Euler integral converges absolutely and \\[ \\Gamma(x)=\\int_0^\\infty e^{-t}t^{x-1}\\,dt>0. \\] Reference: \\cite[\\S5.2(i), 5.2.5 and 5.5.1]{dlmf}."]
+
+[[statements]]
+name = "Complex.GammaOn_add_one"
+fingerprint = "0882992225d3982304d2c273a7bc3df28ed96a286f03b601aa4459dde8dce8e0"
+rendered = "theorem Complex.GammaOn_add_one : ∀ (z : Complex.GammaPoint), Complex.GammaOn (z.addNat 1) = ↑z * Complex.GammaOn z"
+external = ["Complex", "Complex.Gamma", "Complex.instAdd", "Complex.instMul", "Complex.instNatCast", "Complex.instNeg", "Eq", "False", "HAdd.hAdd", "HMul.hMul", "Nat", "Nat.cast", "Ne", "Neg.neg", "OfNat.ofNat", "Subtype", "Subtype.mk", "Subtype.val", "instHAdd", "instHMul", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gamma-function"]
+book_texts = ["[Gamma characterisation on the pole-free domain] Let \\[ D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}. \\] The open right half-plane is contained in $D$, and $z+n\\in D$ for every $z\\in D$ and $n\\in\\mathbb N$. For every $z\\in D$, there exists $N\\in\\mathbb N$ such that $\\Re(z+N)>0$. For every such $N$, the rising factorial $(z)_N$ is nonzero, the following integral converges absolutely, and \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt. \\] In particular, for $\\Re z>0$, \\[ \\Gamma(z)=\\int_0^\\infty e^{-t}t^{z-1}\\,dt. \\] The Gamma function has no zeros on $D$, satisfies $\\Gamma(1)=1$, and obeys the functional equations \\[ \\Gamma(z+1)=z\\Gamma(z),\\qquad \\frac{\\Gamma(z+n)}{\\Gamma(z)}=(z)_n \\] for every $z\\in D$ and $n\\in\\mathbb N$. The real Gamma function is nonzero throughout its domain and agrees there with the restriction of the complex Gamma function. For every real $x>0$, the Euler integral converges absolutely and \\[ \\Gamma(x)=\\int_0^\\infty e^{-t}t^{x-1}\\,dt>0. \\] Reference: \\cite[\\S5.2(i), 5.2.5 and 5.5.1]{dlmf}."]
+
+[[statements]]
+name = "Complex.GammaOn_euler"
+fingerprint = "a0fe9f01914ad7867596dc9ffef523175b81d53b26fd621a059a99c1540f588c"
+rendered = "theorem Complex.GammaOn_euler : ∀ (z : Complex.GammaPoint),\n  0 < (↑z).re →\n    MeasureTheory.Integrable (fun t => ↑(Real.exp (-↑t)) * ↑↑t ^ (↑z - 1))\n        (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume) ∧\n      Complex.GammaOn z =\n        ∫ (t : ↑(Set.Ioi 0)),\n          ↑(Real.exp (-↑t)) * ↑↑t ^ (↑z - 1) ∂MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume"
+external = ["And", "Complex", "Complex.Gamma", "Complex.instMul", "Complex.instNatCast", "Complex.instNeg", "Complex.instNormedAddCommGroup", "Complex.instNormedField", "Complex.instOne", "Complex.instPow", "Complex.instSub", "Complex.ofReal", "Complex.re", "ESeminormedAddMonoid.toContinuousENorm", "Eq", "HMul.hMul", "HPow.hPow", "HSub.hSub", "InnerProductSpace.toNormedSpace", "LT.lt", "MeasureTheory.Integrable", "MeasureTheory.Measure.comap", "MeasureTheory.MeasureSpace.toMeasurableSpace", "MeasureTheory.MeasureSpace.volume", "MeasureTheory.integral", "Membership.mem", "Nat", "Nat.cast", "Ne", "Neg.neg", "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing", "NonUnitalSeminormedRing.toSeminormedAddCommGroup", "NormedAddCommGroup.toSeminormedAddCommGroup", "NormedCommRing.toSeminormedCommRing", "NormedField.toNormedCommRing", "OfNat.ofNat", "One.toOfNat1", "PseudoMetricSpace.toUniformSpace", "Real", "Real.exp", "Real.instLT", "Real.instNeg", "Real.instPreorder", "Real.instRCLike", "Real.instZero", "Real.measurableSpace", "Real.measureSpace", "SeminormedAddCommGroup.toSeminormedAddGroup", "SeminormedAddGroup.toESeminormedAddMonoid", "SeminormedCommRing.toNonUnitalSeminormedCommRing", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Set", "Set.Elem", "Set.Ioi", "Set.instMembership", "Subtype", "Subtype.instMeasurableSpace", "Subtype.val", "UniformSpace.toTopologicalSpace", "Zero.toOfNat0", "instHMul", "instHPow", "instHSub", "instInnerProductSpaceRealComplex"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gamma-function"]
+book_texts = ["[Gamma characterisation on the pole-free domain] Let \\[ D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}. \\] The open right half-plane is contained in $D$, and $z+n\\in D$ for every $z\\in D$ and $n\\in\\mathbb N$. For every $z\\in D$, there exists $N\\in\\mathbb N$ such that $\\Re(z+N)>0$. For every such $N$, the rising factorial $(z)_N$ is nonzero, the following integral converges absolutely, and \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt. \\] In particular, for $\\Re z>0$, \\[ \\Gamma(z)=\\int_0^\\infty e^{-t}t^{z-1}\\,dt. \\] The Gamma function has no zeros on $D$, satisfies $\\Gamma(1)=1$, and obeys the functional equations \\[ \\Gamma(z+1)=z\\Gamma(z),\\qquad \\frac{\\Gamma(z+n)}{\\Gamma(z)}=(z)_n \\] for every $z\\in D$ and $n\\in\\mathbb N$. The real Gamma function is nonzero throughout its domain and agrees there with the restriction of the complex Gamma function. For every real $x>0$, the Euler integral converges absolutely and \\[ \\Gamma(x)=\\int_0^\\infty e^{-t}t^{x-1}\\,dt>0. \\] Reference: \\cite[\\S5.2(i), 5.2.5 and 5.5.1]{dlmf}."]
+
+[[statements]]
+name = "Complex.GammaOn_euler_shift"
+fingerprint = "df781558194594a5ea7c543496399bc249caa7d5c5bf6fd2bd9b4e9108645864"
+rendered = "theorem Complex.GammaOn_euler_shift : ∀ (z : Complex.GammaPoint) (n : ℕ),\n  0 < (↑z + ↑n).re →\n    Polynomial.eval (↑z) (ascPochhammer ℂ n) ≠ 0 ∧\n      MeasureTheory.Integrable (fun t => ↑(Real.exp (-↑t)) * ↑↑t ^ (↑z + ↑n - 1))\n          (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume) ∧\n        Complex.GammaOn z =\n          (∫ (t : ↑(Set.Ioi 0)),\n              ↑(Real.exp (-↑t)) * ↑↑t ^ (↑z + ↑n - 1) ∂MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume) /\n            Polynomial.eval (↑z) (ascPochhammer ℂ n)"
+external = ["And", "Complex", "Complex.Gamma", "Complex.instAdd", "Complex.instDivInvMonoid", "Complex.instMul", "Complex.instNatCast", "Complex.instNeg", "Complex.instNormedAddCommGroup", "Complex.instNormedField", "Complex.instOne", "Complex.instPow", "Complex.instSemiring", "Complex.instSub", "Complex.instZero", "Complex.ofReal", "Complex.re", "DivInvMonoid.toDiv", "ESeminormedAddMonoid.toContinuousENorm", "Eq", "HAdd.hAdd", "HDiv.hDiv", "HMul.hMul", "HPow.hPow", "HSub.hSub", "InnerProductSpace.toNormedSpace", "LT.lt", "MeasureTheory.Integrable", "MeasureTheory.Measure.comap", "MeasureTheory.MeasureSpace.toMeasurableSpace", "MeasureTheory.MeasureSpace.volume", "MeasureTheory.integral", "Membership.mem", "Nat", "Nat.cast", "Ne", "Neg.neg", "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing", "NonUnitalSeminormedRing.toSeminormedAddCommGroup", "NormedAddCommGroup.toSeminormedAddCommGroup", "NormedCommRing.toSeminormedCommRing", "NormedField.toNormedCommRing", "OfNat.ofNat", "One.toOfNat1", "Polynomial.eval", "PseudoMetricSpace.toUniformSpace", "Real", "Real.exp", "Real.instLT", "Real.instNeg", "Real.instPreorder", "Real.instRCLike", "Real.instZero", "Real.measurableSpace", "Real.measureSpace", "SeminormedAddCommGroup.toSeminormedAddGroup", "SeminormedAddGroup.toESeminormedAddMonoid", "SeminormedCommRing.toNonUnitalSeminormedCommRing", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Set", "Set.Elem", "Set.Ioi", "Set.instMembership", "Subtype", "Subtype.instMeasurableSpace", "Subtype.val", "UniformSpace.toTopologicalSpace", "Zero.toOfNat0", "ascPochhammer", "instHAdd", "instHDiv", "instHMul", "instHPow", "instHSub", "instInnerProductSpaceRealComplex"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gamma-function"]
+book_texts = ["[Gamma characterisation on the pole-free domain] Let \\[ D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}. \\] The open right half-plane is contained in $D$, and $z+n\\in D$ for every $z\\in D$ and $n\\in\\mathbb N$. For every $z\\in D$, there exists $N\\in\\mathbb N$ such that $\\Re(z+N)>0$. For every such $N$, the rising factorial $(z)_N$ is nonzero, the following integral converges absolutely, and \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt. \\] In particular, for $\\Re z>0$, \\[ \\Gamma(z)=\\int_0^\\infty e^{-t}t^{z-1}\\,dt. \\] The Gamma function has no zeros on $D$, satisfies $\\Gamma(1)=1$, and obeys the functional equations \\[ \\Gamma(z+1)=z\\Gamma(z),\\qquad \\frac{\\Gamma(z+n)}{\\Gamma(z)}=(z)_n \\] for every $z\\in D$ and $n\\in\\mathbb N$. The real Gamma function is nonzero throughout its domain and agrees there with the restriction of the complex Gamma function. For every real $x>0$, the Euler integral converges absolutely and \\[ \\Gamma(x)=\\int_0^\\infty e^{-t}t^{x-1}\\,dt>0. \\] Reference: \\cite[\\S5.2(i), 5.2.5 and 5.5.1]{dlmf}."]
+
+[[statements]]
+name = "Complex.GammaOn_ne_zero"
+fingerprint = "b7a2fea040fec6d7cd50b1d8b318af3e8ce2fcbd363925f462d35f7312d2eebf"
+rendered = "theorem Complex.GammaOn_ne_zero : ∀ (z : Complex.GammaPoint), Complex.GammaOn z ≠ 0"
+external = ["Complex", "Complex.Gamma", "Complex.instNatCast", "Complex.instNeg", "Complex.instZero", "Nat", "Nat.cast", "Ne", "Neg.neg", "OfNat.ofNat", "Subtype", "Subtype.val", "Zero.toOfNat0"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gamma-function"]
+book_texts = ["[Gamma characterisation on the pole-free domain] Let \\[ D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}. \\] The open right half-plane is contained in $D$, and $z+n\\in D$ for every $z\\in D$ and $n\\in\\mathbb N$. For every $z\\in D$, there exists $N\\in\\mathbb N$ such that $\\Re(z+N)>0$. For every such $N$, the rising factorial $(z)_N$ is nonzero, the following integral converges absolutely, and \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt. \\] In particular, for $\\Re z>0$, \\[ \\Gamma(z)=\\int_0^\\infty e^{-t}t^{z-1}\\,dt. \\] The Gamma function has no zeros on $D$, satisfies $\\Gamma(1)=1$, and obeys the functional equations \\[ \\Gamma(z+1)=z\\Gamma(z),\\qquad \\frac{\\Gamma(z+n)}{\\Gamma(z)}=(z)_n \\] for every $z\\in D$ and $n\\in\\mathbb N$. The real Gamma function is nonzero throughout its domain and agrees there with the restriction of the complex Gamma function. For every real $x>0$, the Euler integral converges absolutely and \\[ \\Gamma(x)=\\int_0^\\infty e^{-t}t^{x-1}\\,dt>0. \\] Reference: \\cite[\\S5.2(i), 5.2.5 and 5.5.1]{dlmf}."]
+
+[[statements]]
+name = "Complex.GammaOn_one"
+fingerprint = "54edc55b72d5cb29bdb0a97575ff67e50fa486356ee43b42cb0c084bfe960707"
+rendered = "theorem Complex.GammaOn_one : Complex.GammaOn (Complex.GammaPoint.ofRePos 1 Complex.GammaOn_one._proof_1) = 1"
+external = ["Complex", "Complex.Gamma", "Complex.instNatCast", "Complex.instNeg", "Complex.instOne", "Complex.re", "Eq", "False", "LT.lt", "Nat", "Nat.cast", "Ne", "Neg.neg", "OfNat.ofNat", "One.toOfNat1", "Real", "Real.instLT", "Real.instZero", "Subtype", "Subtype.mk", "Subtype.val", "Zero.toOfNat0"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gamma-function"]
+book_texts = ["[Gamma characterisation on the pole-free domain] Let \\[ D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}. \\] The open right half-plane is contained in $D$, and $z+n\\in D$ for every $z\\in D$ and $n\\in\\mathbb N$. For every $z\\in D$, there exists $N\\in\\mathbb N$ such that $\\Re(z+N)>0$. For every such $N$, the rising factorial $(z)_N$ is nonzero, the following integral converges absolutely, and \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt. \\] In particular, for $\\Re z>0$, \\[ \\Gamma(z)=\\int_0^\\infty e^{-t}t^{z-1}\\,dt. \\] The Gamma function has no zeros on $D$, satisfies $\\Gamma(1)=1$, and obeys the functional equations \\[ \\Gamma(z+1)=z\\Gamma(z),\\qquad \\frac{\\Gamma(z+n)}{\\Gamma(z)}=(z)_n \\] for every $z\\in D$ and $n\\in\\mathbb N$. The real Gamma function is nonzero throughout its domain and agrees there with the restriction of the complex Gamma function. For every real $x>0$, the Euler integral converges absolutely and \\[ \\Gamma(x)=\\int_0^\\infty e^{-t}t^{x-1}\\,dt>0. \\] Reference: \\cite[\\S5.2(i), 5.2.5 and 5.5.1]{dlmf}."]
+
+[[statements]]
 name = "Complex.GammaPoint"
 fingerprint = "8ce6b17b7dc59e1406e3f37e646e0623b1bc915539d83060381c73849470823d"
 rendered = "definition Complex.GammaPoint : Type\n:= { z // ∀ (n : ℕ), z ≠ -↑n }"
@@ -104,6 +182,58 @@ reviewer = "Timon S. Gutleb"
 date = "2026-10-16"
 book_nodes = ["def:gamma-function"]
 book_texts = ["[Gamma on its classical domain] Let $D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}$. For $z\\in D$, let $N=\\lfloor\\max(1-\\Re z,0)\\rfloor$ and define \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt, \\] where $t$ ranges over the strictly positive reals and the power uses the real logarithm of $t$. The real Gamma function is its restriction to $\\mathbb R\\setminus\\{0,-1,-2,\\ldots\\}$. Gamma has no assigned value at a pole. Reference: \\cite[5.2.1, 5.5.1]{dlmf}."]
+
+[[statements]]
+name = "Complex.GammaPoint.addNat"
+fingerprint = "d553d1b12b0ac0ddd5de8ca3a4c8c9cadc484a1065871790fe0cfb0efd475ebe"
+rendered = "definition Complex.GammaPoint.addNat : Complex.GammaPoint → ℕ → Complex.GammaPoint\n:= fun z n => ⟨↑z + ↑n, ⋯⟩"
+external = ["Complex", "Complex.instAdd", "Complex.instNatCast", "Complex.instNeg", "Eq", "False", "HAdd.hAdd", "Nat", "Nat.cast", "Ne", "Neg.neg", "Subtype", "Subtype.mk", "Subtype.val", "instHAdd"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gamma-function"]
+book_texts = ["[Gamma characterisation on the pole-free domain] Let \\[ D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}. \\] The open right half-plane is contained in $D$, and $z+n\\in D$ for every $z\\in D$ and $n\\in\\mathbb N$. For every $z\\in D$, there exists $N\\in\\mathbb N$ such that $\\Re(z+N)>0$. For every such $N$, the rising factorial $(z)_N$ is nonzero, the following integral converges absolutely, and \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt. \\] In particular, for $\\Re z>0$, \\[ \\Gamma(z)=\\int_0^\\infty e^{-t}t^{z-1}\\,dt. \\] The Gamma function has no zeros on $D$, satisfies $\\Gamma(1)=1$, and obeys the functional equations \\[ \\Gamma(z+1)=z\\Gamma(z),\\qquad \\frac{\\Gamma(z+n)}{\\Gamma(z)}=(z)_n \\] for every $z\\in D$ and $n\\in\\mathbb N$. The real Gamma function is nonzero throughout its domain and agrees there with the restriction of the complex Gamma function. For every real $x>0$, the Euler integral converges absolutely and \\[ \\Gamma(x)=\\int_0^\\infty e^{-t}t^{x-1}\\,dt>0. \\] Reference: \\cite[\\S5.2(i), 5.2.5 and 5.5.1]{dlmf}."]
+
+[[statements]]
+name = "Complex.GammaPoint.addNat_val"
+fingerprint = "da3ea77672f1521b4510ff0dad03d430bc72358f403625ba9a8abee4d788f398"
+rendered = "theorem Complex.GammaPoint.addNat_val : ∀ (z : Complex.GammaPoint) (n : ℕ), ↑(z.addNat n) = ↑z + ↑n"
+external = ["Complex", "Complex.instAdd", "Complex.instNatCast", "Complex.instNeg", "Eq", "False", "HAdd.hAdd", "Nat", "Nat.cast", "Ne", "Neg.neg", "Subtype", "Subtype.mk", "Subtype.val", "instHAdd"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gamma-function"]
+book_texts = ["[Gamma characterisation on the pole-free domain] Let \\[ D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}. \\] The open right half-plane is contained in $D$, and $z+n\\in D$ for every $z\\in D$ and $n\\in\\mathbb N$. For every $z\\in D$, there exists $N\\in\\mathbb N$ such that $\\Re(z+N)>0$. For every such $N$, the rising factorial $(z)_N$ is nonzero, the following integral converges absolutely, and \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt. \\] In particular, for $\\Re z>0$, \\[ \\Gamma(z)=\\int_0^\\infty e^{-t}t^{z-1}\\,dt. \\] The Gamma function has no zeros on $D$, satisfies $\\Gamma(1)=1$, and obeys the functional equations \\[ \\Gamma(z+1)=z\\Gamma(z),\\qquad \\frac{\\Gamma(z+n)}{\\Gamma(z)}=(z)_n \\] for every $z\\in D$ and $n\\in\\mathbb N$. The real Gamma function is nonzero throughout its domain and agrees there with the restriction of the complex Gamma function. For every real $x>0$, the Euler integral converges absolutely and \\[ \\Gamma(x)=\\int_0^\\infty e^{-t}t^{x-1}\\,dt>0. \\] Reference: \\cite[\\S5.2(i), 5.2.5 and 5.5.1]{dlmf}."]
+
+[[statements]]
+name = "Complex.GammaPoint.exists_positive_shift"
+fingerprint = "87d3faff9ad2d14008fa4a6bef0a978cbe1acac73203e0afccbe591db177338c"
+rendered = "theorem Complex.GammaPoint.exists_positive_shift : ∀ (z : Complex.GammaPoint), ∃ n, 0 < (↑z + ↑n).re"
+external = ["Complex", "Complex.instAdd", "Complex.instNatCast", "Complex.instNeg", "Complex.re", "Exists", "HAdd.hAdd", "LT.lt", "Nat", "Nat.cast", "Ne", "Neg.neg", "OfNat.ofNat", "Real", "Real.instLT", "Real.instZero", "Subtype", "Subtype.val", "Zero.toOfNat0", "instHAdd"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gamma-function"]
+book_texts = ["[Gamma characterisation on the pole-free domain] Let \\[ D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}. \\] The open right half-plane is contained in $D$, and $z+n\\in D$ for every $z\\in D$ and $n\\in\\mathbb N$. For every $z\\in D$, there exists $N\\in\\mathbb N$ such that $\\Re(z+N)>0$. For every such $N$, the rising factorial $(z)_N$ is nonzero, the following integral converges absolutely, and \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt. \\] In particular, for $\\Re z>0$, \\[ \\Gamma(z)=\\int_0^\\infty e^{-t}t^{z-1}\\,dt. \\] The Gamma function has no zeros on $D$, satisfies $\\Gamma(1)=1$, and obeys the functional equations \\[ \\Gamma(z+1)=z\\Gamma(z),\\qquad \\frac{\\Gamma(z+n)}{\\Gamma(z)}=(z)_n \\] for every $z\\in D$ and $n\\in\\mathbb N$. The real Gamma function is nonzero throughout its domain and agrees there with the restriction of the complex Gamma function. For every real $x>0$, the Euler integral converges absolutely and \\[ \\Gamma(x)=\\int_0^\\infty e^{-t}t^{x-1}\\,dt>0. \\] Reference: \\cite[\\S5.2(i), 5.2.5 and 5.5.1]{dlmf}."]
+
+[[statements]]
+name = "Complex.GammaPoint.ofRePos"
+fingerprint = "5f8ae45f080268c42a3ef773ae9d3e4ae6f6b7be86681c83c44fd76e2dd28ea4"
+rendered = "definition Complex.GammaPoint.ofRePos : (z : ℂ) → 0 < z.re → Complex.GammaPoint\n:= fun z hz => ⟨z, ⋯⟩"
+external = ["Complex", "Complex.instNatCast", "Complex.instNeg", "Complex.re", "Eq", "False", "LT.lt", "Nat", "Nat.cast", "Ne", "Neg.neg", "OfNat.ofNat", "Real", "Real.instLT", "Real.instZero", "Subtype", "Subtype.mk", "Zero.toOfNat0"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gamma-function"]
+book_texts = ["[Gamma characterisation on the pole-free domain] Let \\[ D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}. \\] The open right half-plane is contained in $D$, and $z+n\\in D$ for every $z\\in D$ and $n\\in\\mathbb N$. For every $z\\in D$, there exists $N\\in\\mathbb N$ such that $\\Re(z+N)>0$. For every such $N$, the rising factorial $(z)_N$ is nonzero, the following integral converges absolutely, and \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt. \\] In particular, for $\\Re z>0$, \\[ \\Gamma(z)=\\int_0^\\infty e^{-t}t^{z-1}\\,dt. \\] The Gamma function has no zeros on $D$, satisfies $\\Gamma(1)=1$, and obeys the functional equations \\[ \\Gamma(z+1)=z\\Gamma(z),\\qquad \\frac{\\Gamma(z+n)}{\\Gamma(z)}=(z)_n \\] for every $z\\in D$ and $n\\in\\mathbb N$. The real Gamma function is nonzero throughout its domain and agrees there with the restriction of the complex Gamma function. For every real $x>0$, the Euler integral converges absolutely and \\[ \\Gamma(x)=\\int_0^\\infty e^{-t}t^{x-1}\\,dt>0. \\] Reference: \\cite[\\S5.2(i), 5.2.5 and 5.5.1]{dlmf}."]
 
 [[statements]]
 name = "Complex.circleIntegralOn"
@@ -208,6 +338,201 @@ reviewer = "Timon S. Gutleb"
 date = "2027-01-02"
 book_nodes = ["thm:open-domain-derivative-jet"]
 book_texts = ["[Derivative-jet characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, let $f:U\\to\\mathbb K$, and let $m\\in\\mathbb N$. Suppose all derivatives of $f$ of orders $0,\\ldots,m$ exist at $x\\in U$ in the pointwise sense. For every $k\\in\\{0,\\ldots,m\\}$ and $d\\in\\mathbb K$, $J_kf(x)=d$ if and only if $f$ has derivative of order $k$ equal to $d$ at $x$. If $f$ admits a derivative chain $f=f_0,f_1,\\ldots,f_m$ on $U$, then all these pointwise derivatives exist at every $x\\in U$, and \\[ J_kf(x)=f_k(x),\\qquad k=0,\\ldots,m. \\]"]
+
+[[statements]]
+name = "GaussParameters"
+fingerprint = "4145c06301f3ee7d4a7eaf3fbbe295460f9906968e4e491b54830b0786397438"
+rendered = "inductive GaussParameters : (K : Type u_2) → [inst : Field K] → [CharZero K] → Type u_2\nGaussParameters : (K : Type u_2) → [inst : Field K] → [CharZero K] → Type u_2\nGaussParameters.mk : {K : Type u_2} →\n  [inst : Field K] →\n    [inst_1 : CharZero K] →\n      (a b c : K) →\n        (∀ (n : ℕ),\n            Polynomial.eval c (ascPochhammer K n) = 0 →\n              Polynomial.eval a (ascPochhammer K n) * Polynomial.eval b (ascPochhammer K n) = 0) →\n          GaussParameters K"
+external = ["AddGroupWithOne.toAddMonoidWithOne", "CharZero", "CommSemiring.toSemiring", "Distrib.toMul", "DivisionRing.toRing", "Eq", "Field", "Field.toDivisionRing", "Field.toSemifield", "HMul.hMul", "MulZeroClass.toZero", "Nat", "OfNat.ofNat", "Polynomial.eval", "Ring.toAddGroupWithOne", "Semifield.toCommSemiring", "Zero.toOfNat0", "ascPochhammer", "instDistribOfSemiring", "instHMul", "instMulZeroClassOfSemiring"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["def:gauss-coefficients"]
+book_texts = ["[Admissible Gauss coefficients] Let $K$ be a field of characteristic zero. In the formal Gauss hypergeometric series \\[ {}_2F_1(a,b;c;z)=\\sum_{n=0}^{\\infty}u_n(a,b;c)\\,z^n, \\] $a,b\\in K$ are the numerator parameters and $c\\in K$ is the denominator parameter. Call $(a,b,c)$ \\emph{admissible} if, for every $n\\in\\mathbb N$, \\[ (c)_n=0\\quad\\Longrightarrow\\quad(a)_n(b)_n=0. \\] For an admissible triple, define the coefficient of $z^n$ in this series by \\[ u_n(a,b;c)= \\begin{cases} 0,& (a)_n(b)_n=0,\\\\[4pt] \\displaystyle\\frac{(a)_n(b)_n}{(c)_n\\,n!},& \\text{otherwise}. \\end{cases} \\] The first case applies even when $(c)_n=0$. We do not cancel coincident numerator and denominator parameters before applying this rule. Reference: \\cite[15.2.1, 15.2.4--15.2.6]{dlmf}."]
+
+[[statements]]
+name = "GaussParameters.c_ne_zero"
+fingerprint = "e77e4f8cb9dacbb6967e2c8b0f9521ad551362c24df6e2658a223ea8cd1c98e5"
+rendered = "theorem GaussParameters.c_ne_zero : ∀ {K : Type u_1} [inst : Field K] [inst_1 : CharZero K] (p : GaussParameters K), p.a * p.b ≠ 0 → p.c ≠ 0"
+external = ["AddGroupWithOne.toAddMonoidWithOne", "CharZero", "CommSemiring.toSemiring", "Distrib.toMul", "DivisionRing.toRing", "Eq", "Field", "Field.toDivisionRing", "Field.toSemifield", "HMul.hMul", "MulZeroClass.toZero", "Nat", "Ne", "OfNat.ofNat", "Polynomial.eval", "Ring.toAddGroupWithOne", "Semifield.toCommSemiring", "Zero.toOfNat0", "ascPochhammer", "instDistribOfSemiring", "instHMul", "instMulZeroClassOfSemiring"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gauss-coefficients"]
+book_texts = ["[Admissibility and recurrence of Gauss coefficients] Let $K$ be a field of characteristic zero (for example $\\mathbb Q$, $\\mathbb R$ or $\\mathbb C$) and let $a,b,c\\in K$. If $c\\notin\\{0,-1,-2,\\ldots\\}$, then $(a,b,c)$ is admissible. Exchanging $a$ and $b$ preserves admissibility. If $a=-k$ or $b=-k$ for some $k\\in\\mathbb N$, the single condition $(c)_k\\ne0$ suffices for admissibility, since it implies $(c)_j\\ne0$ for every $0\\le j\\le k$. In particular, $c=-m$ is allowed whenever $m\\in\\mathbb N$ and $k\\le m$, since $(-m)_k\\ne0$. Now suppose $(a,b,c)$ is admissible. For $n\\in\\mathbb N$, a nonzero numerator $(a)_n(b)_n$ implies a nonzero denominator $(c)_n\\,n!$. Whenever $(c)_n\\ne0$, \\[ u_n(a,b;c)=\\frac{(a)_n(b)_n}{(c)_n\\,n!}. \\] If $(a)_n(b)_n=0$, then $u_n(a,b;c)=0$ even when $(c)_n=0$. If $ab=0$, all positive-degree coefficients vanish. If $ab\\ne0$, then $c\\ne0$, the shifted triple $(a+1,b+1,c+1)$ is admissible, and for every $n\\in\\mathbb N$, \\[ (n+1)u_{n+1}(a,b;c)=\\frac{ab}{c}\\,u_n(a+1,b+1;c+1). \\] Finally, for $n\\in\\mathbb N$, one of $-n/2$ and $(1-n)/2$ equals $-\\lfloor n/2\\rfloor$. Consequently, the triple \\[ \\left(-\\frac n2,\\frac{1-n}{2},c\\right) \\] is admissible whenever $(c)_{\\lfloor n/2\\rfloor}\\ne0$. Reference: \\cite[5.2.4, 15.2.1, 15.2.4--15.2.5, 15.5.1 and 18.5.10]{dlmf}."]
+
+[[statements]]
+name = "GaussParameters.denominator_ne_zero"
+fingerprint = "c9fa707759678a3f2fdf4310c637b79d5d31096bb1c316ea62d99709d3e1d877"
+rendered = "theorem GaussParameters.denominator_ne_zero : ∀ {K : Type u_1} [inst : Field K] [inst_1 : CharZero K] (p : GaussParameters K) (n : ℕ),\n  Polynomial.eval p.a (ascPochhammer K n) * Polynomial.eval p.b (ascPochhammer K n) ≠ 0 →\n    Polynomial.eval p.c (ascPochhammer K n) * ↑n.factorial ≠ 0"
+external = ["AddGroupWithOne.toAddMonoidWithOne", "AddMonoidWithOne.toNatCast", "CharZero", "CommSemiring.toSemiring", "Distrib.toMul", "DivisionRing.toRing", "Eq", "Field", "Field.toDivisionRing", "Field.toSemifield", "HMul.hMul", "MulZeroClass.toZero", "Nat", "Nat.cast", "Nat.factorial", "Ne", "OfNat.ofNat", "Polynomial.eval", "Ring.toAddGroupWithOne", "Semifield.toCommSemiring", "Zero.toOfNat0", "ascPochhammer", "instDistribOfSemiring", "instHMul", "instMulZeroClassOfSemiring"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gauss-coefficients"]
+book_texts = ["[Admissibility and recurrence of Gauss coefficients] Let $K$ be a field of characteristic zero (for example $\\mathbb Q$, $\\mathbb R$ or $\\mathbb C$) and let $a,b,c\\in K$. If $c\\notin\\{0,-1,-2,\\ldots\\}$, then $(a,b,c)$ is admissible. Exchanging $a$ and $b$ preserves admissibility. If $a=-k$ or $b=-k$ for some $k\\in\\mathbb N$, the single condition $(c)_k\\ne0$ suffices for admissibility, since it implies $(c)_j\\ne0$ for every $0\\le j\\le k$. In particular, $c=-m$ is allowed whenever $m\\in\\mathbb N$ and $k\\le m$, since $(-m)_k\\ne0$. Now suppose $(a,b,c)$ is admissible. For $n\\in\\mathbb N$, a nonzero numerator $(a)_n(b)_n$ implies a nonzero denominator $(c)_n\\,n!$. Whenever $(c)_n\\ne0$, \\[ u_n(a,b;c)=\\frac{(a)_n(b)_n}{(c)_n\\,n!}. \\] If $(a)_n(b)_n=0$, then $u_n(a,b;c)=0$ even when $(c)_n=0$. If $ab=0$, all positive-degree coefficients vanish. If $ab\\ne0$, then $c\\ne0$, the shifted triple $(a+1,b+1,c+1)$ is admissible, and for every $n\\in\\mathbb N$, \\[ (n+1)u_{n+1}(a,b;c)=\\frac{ab}{c}\\,u_n(a+1,b+1;c+1). \\] Finally, for $n\\in\\mathbb N$, one of $-n/2$ and $(1-n)/2$ equals $-\\lfloor n/2\\rfloor$. Consequently, the triple \\[ \\left(-\\frac n2,\\frac{1-n}{2},c\\right) \\] is admissible whenever $(c)_{\\lfloor n/2\\rfloor}\\ne0$. Reference: \\cite[5.2.4, 15.2.1, 15.2.4--15.2.5, 15.5.1 and 18.5.10]{dlmf}."]
+
+[[statements]]
+name = "GaussParameters.ofNoPole"
+fingerprint = "c4ae0db9595db80df2aba8d778c13e413202f7368ac92f163940918fa0008b3a"
+rendered = "definition GaussParameters.ofNoPole : {K : Type u_1} → [inst : Field K] → [inst_1 : CharZero K] → K → K → (c : K) → (∀ (k : ℕ), c ≠ -↑k) → GaussParameters K\n:= fun {K} [Field K] [CharZero K] a b c hc => { a := a, b := b, c := c, denominator := ⋯ }"
+external = ["AddCommGroup.toDivisionAddCommMonoid", "AddGroupWithOne.toAddMonoidWithOne", "AddMonoidWithOne.toNatCast", "CharZero", "CommSemiring.toSemiring", "Distrib.toMul", "DivisionRing.toRing", "Eq", "Field", "Field.toDivisionRing", "Field.toSemifield", "HMul.hMul", "MulZeroClass.toZero", "Nat", "Nat.cast", "Ne", "Neg.neg", "NegZeroClass.toNeg", "OfNat.ofNat", "Polynomial.eval", "Ring.toAddCommGroup", "Ring.toAddGroupWithOne", "Semifield.toCommSemiring", "SubNegZeroMonoid.toNegZeroClass", "SubtractionCommMonoid.toSubtractionMonoid", "SubtractionMonoid.toSubNegZeroMonoid", "Zero.toOfNat0", "ascPochhammer", "instDistribOfSemiring", "instHMul", "instMulZeroClassOfSemiring"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gauss-coefficients"]
+book_texts = ["[Admissibility and recurrence of Gauss coefficients] Let $K$ be a field of characteristic zero (for example $\\mathbb Q$, $\\mathbb R$ or $\\mathbb C$) and let $a,b,c\\in K$. If $c\\notin\\{0,-1,-2,\\ldots\\}$, then $(a,b,c)$ is admissible. Exchanging $a$ and $b$ preserves admissibility. If $a=-k$ or $b=-k$ for some $k\\in\\mathbb N$, the single condition $(c)_k\\ne0$ suffices for admissibility, since it implies $(c)_j\\ne0$ for every $0\\le j\\le k$. In particular, $c=-m$ is allowed whenever $m\\in\\mathbb N$ and $k\\le m$, since $(-m)_k\\ne0$. Now suppose $(a,b,c)$ is admissible. For $n\\in\\mathbb N$, a nonzero numerator $(a)_n(b)_n$ implies a nonzero denominator $(c)_n\\,n!$. Whenever $(c)_n\\ne0$, \\[ u_n(a,b;c)=\\frac{(a)_n(b)_n}{(c)_n\\,n!}. \\] If $(a)_n(b)_n=0$, then $u_n(a,b;c)=0$ even when $(c)_n=0$. If $ab=0$, all positive-degree coefficients vanish. If $ab\\ne0$, then $c\\ne0$, the shifted triple $(a+1,b+1,c+1)$ is admissible, and for every $n\\in\\mathbb N$, \\[ (n+1)u_{n+1}(a,b;c)=\\frac{ab}{c}\\,u_n(a+1,b+1;c+1). \\] Finally, for $n\\in\\mathbb N$, one of $-n/2$ and $(1-n)/2$ equals $-\\lfloor n/2\\rfloor$. Consequently, the triple \\[ \\left(-\\frac n2,\\frac{1-n}{2},c\\right) \\] is admissible whenever $(c)_{\\lfloor n/2\\rfloor}\\ne0$. Reference: \\cite[5.2.4, 15.2.1, 15.2.4--15.2.5, 15.5.1 and 18.5.10]{dlmf}."]
+
+[[statements]]
+name = "GaussParameters.ofTerminating"
+fingerprint = "6dc15cf5bd50d3db19316d3847e534bf6c4ac6f6221353853aad347fcef597f8"
+rendered = "definition GaussParameters.ofTerminating : {K : Type u_1} →\n  [inst : Field K] →\n    [inst_1 : CharZero K] →\n      (a b c : K) → (k : ℕ) → a = -↑k ∨ b = -↑k → Polynomial.eval c (ascPochhammer K k) ≠ 0 → GaussParameters K\n:= fun {K} [Field K] [CharZero K] a b c k hk hc => { a := a, b := b, c := c, denominator := ⋯ }"
+external = ["AddCommGroup.toDivisionAddCommMonoid", "AddGroupWithOne.toAddMonoidWithOne", "AddMonoidWithOne.toNatCast", "CharZero", "CommSemiring.toSemiring", "Distrib.toMul", "DivisionRing.toRing", "Eq", "Field", "Field.toDivisionRing", "Field.toSemifield", "HMul.hMul", "MulZeroClass.toZero", "Nat", "Nat.cast", "Ne", "Neg.neg", "NegZeroClass.toNeg", "OfNat.ofNat", "Or", "Polynomial.eval", "Ring.toAddCommGroup", "Ring.toAddGroupWithOne", "Semifield.toCommSemiring", "SubNegZeroMonoid.toNegZeroClass", "SubtractionCommMonoid.toSubtractionMonoid", "SubtractionMonoid.toSubNegZeroMonoid", "Zero.toOfNat0", "ascPochhammer", "instDistribOfSemiring", "instHMul", "instMulZeroClassOfSemiring"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gauss-coefficients"]
+book_texts = ["[Admissibility and recurrence of Gauss coefficients] Let $K$ be a field of characteristic zero (for example $\\mathbb Q$, $\\mathbb R$ or $\\mathbb C$) and let $a,b,c\\in K$. If $c\\notin\\{0,-1,-2,\\ldots\\}$, then $(a,b,c)$ is admissible. Exchanging $a$ and $b$ preserves admissibility. If $a=-k$ or $b=-k$ for some $k\\in\\mathbb N$, the single condition $(c)_k\\ne0$ suffices for admissibility, since it implies $(c)_j\\ne0$ for every $0\\le j\\le k$. In particular, $c=-m$ is allowed whenever $m\\in\\mathbb N$ and $k\\le m$, since $(-m)_k\\ne0$. Now suppose $(a,b,c)$ is admissible. For $n\\in\\mathbb N$, a nonzero numerator $(a)_n(b)_n$ implies a nonzero denominator $(c)_n\\,n!$. Whenever $(c)_n\\ne0$, \\[ u_n(a,b;c)=\\frac{(a)_n(b)_n}{(c)_n\\,n!}. \\] If $(a)_n(b)_n=0$, then $u_n(a,b;c)=0$ even when $(c)_n=0$. If $ab=0$, all positive-degree coefficients vanish. If $ab\\ne0$, then $c\\ne0$, the shifted triple $(a+1,b+1,c+1)$ is admissible, and for every $n\\in\\mathbb N$, \\[ (n+1)u_{n+1}(a,b;c)=\\frac{ab}{c}\\,u_n(a+1,b+1;c+1). \\] Finally, for $n\\in\\mathbb N$, one of $-n/2$ and $(1-n)/2$ equals $-\\lfloor n/2\\rfloor$. Consequently, the triple \\[ \\left(-\\frac n2,\\frac{1-n}{2},c\\right) \\] is admissible whenever $(c)_{\\lfloor n/2\\rfloor}\\ne0$. Reference: \\cite[5.2.4, 15.2.1, 15.2.4--15.2.5, 15.5.1 and 18.5.10]{dlmf}."]
+
+[[statements]]
+name = "GaussParameters.ofTerminatingLeft"
+fingerprint = "8e28a722a069d4a19512435231d442a8ef1ad0768eb08c9e0c289b43d9282dff"
+rendered = "definition GaussParameters.ofTerminatingLeft : {K : Type u_1} →\n  [inst : Field K] →\n    [inst_1 : CharZero K] →\n      K → (c : K) → (k : ℕ) → (∀ n ≤ k, Polynomial.eval c (ascPochhammer K n) ≠ 0) → GaussParameters K\n:= fun {K} [Field K] [CharZero K] b c k hc => (GaussParameters.ofTerminatingRight b c k hc).swap"
+external = ["AddCommGroup.toDivisionAddCommMonoid", "AddGroupWithOne.toAddMonoidWithOne", "AddMonoidWithOne.toNatCast", "CharZero", "CommSemiring.toSemiring", "Distrib.toMul", "DivisionRing.toRing", "Eq", "Field", "Field.toDivisionRing", "Field.toSemifield", "HMul.hMul", "LE.le", "MulZeroClass.toZero", "Nat", "Nat.cast", "Ne", "Neg.neg", "NegZeroClass.toNeg", "OfNat.ofNat", "Polynomial.eval", "Ring.toAddCommGroup", "Ring.toAddGroupWithOne", "Semifield.toCommSemiring", "SubNegZeroMonoid.toNegZeroClass", "SubtractionCommMonoid.toSubtractionMonoid", "SubtractionMonoid.toSubNegZeroMonoid", "Zero.toOfNat0", "ascPochhammer", "instDistribOfSemiring", "instHMul", "instLENat", "instMulZeroClassOfSemiring"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gauss-coefficients"]
+book_texts = ["[Admissibility and recurrence of Gauss coefficients] Let $K$ be a field of characteristic zero (for example $\\mathbb Q$, $\\mathbb R$ or $\\mathbb C$) and let $a,b,c\\in K$. If $c\\notin\\{0,-1,-2,\\ldots\\}$, then $(a,b,c)$ is admissible. Exchanging $a$ and $b$ preserves admissibility. If $a=-k$ or $b=-k$ for some $k\\in\\mathbb N$, the single condition $(c)_k\\ne0$ suffices for admissibility, since it implies $(c)_j\\ne0$ for every $0\\le j\\le k$. In particular, $c=-m$ is allowed whenever $m\\in\\mathbb N$ and $k\\le m$, since $(-m)_k\\ne0$. Now suppose $(a,b,c)$ is admissible. For $n\\in\\mathbb N$, a nonzero numerator $(a)_n(b)_n$ implies a nonzero denominator $(c)_n\\,n!$. Whenever $(c)_n\\ne0$, \\[ u_n(a,b;c)=\\frac{(a)_n(b)_n}{(c)_n\\,n!}. \\] If $(a)_n(b)_n=0$, then $u_n(a,b;c)=0$ even when $(c)_n=0$. If $ab=0$, all positive-degree coefficients vanish. If $ab\\ne0$, then $c\\ne0$, the shifted triple $(a+1,b+1,c+1)$ is admissible, and for every $n\\in\\mathbb N$, \\[ (n+1)u_{n+1}(a,b;c)=\\frac{ab}{c}\\,u_n(a+1,b+1;c+1). \\] Finally, for $n\\in\\mathbb N$, one of $-n/2$ and $(1-n)/2$ equals $-\\lfloor n/2\\rfloor$. Consequently, the triple \\[ \\left(-\\frac n2,\\frac{1-n}{2},c\\right) \\] is admissible whenever $(c)_{\\lfloor n/2\\rfloor}\\ne0$. Reference: \\cite[5.2.4, 15.2.1, 15.2.4--15.2.5, 15.5.1 and 18.5.10]{dlmf}."]
+
+[[statements]]
+name = "GaussParameters.ofTerminatingRight"
+fingerprint = "41d6f2417709b6c15de232fe3c3cf86f7c391bc0407de1fa94a8aa5f3ac2f18f"
+rendered = "definition GaussParameters.ofTerminatingRight : {K : Type u_1} →\n  [inst : Field K] →\n    [inst_1 : CharZero K] →\n      K → (c : K) → (k : ℕ) → (∀ n ≤ k, Polynomial.eval c (ascPochhammer K n) ≠ 0) → GaussParameters K\n:= fun {K} [Field K] [CharZero K] a c k hc => { a := a, b := -↑k, c := c, denominator := ⋯ }"
+external = ["AddCommGroup.toDivisionAddCommMonoid", "AddGroupWithOne.toAddMonoidWithOne", "AddMonoidWithOne.toNatCast", "CharZero", "CommSemiring.toSemiring", "Distrib.toMul", "DivisionRing.toRing", "Eq", "Field", "Field.toDivisionRing", "Field.toSemifield", "HMul.hMul", "LE.le", "MulZeroClass.toZero", "Nat", "Nat.cast", "Ne", "Neg.neg", "NegZeroClass.toNeg", "OfNat.ofNat", "Polynomial.eval", "Ring.toAddCommGroup", "Ring.toAddGroupWithOne", "Semifield.toCommSemiring", "SubNegZeroMonoid.toNegZeroClass", "SubtractionCommMonoid.toSubtractionMonoid", "SubtractionMonoid.toSubNegZeroMonoid", "Zero.toOfNat0", "ascPochhammer", "instDistribOfSemiring", "instHMul", "instLENat", "instMulZeroClassOfSemiring"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gauss-coefficients"]
+book_texts = ["[Admissibility and recurrence of Gauss coefficients] Let $K$ be a field of characteristic zero (for example $\\mathbb Q$, $\\mathbb R$ or $\\mathbb C$) and let $a,b,c\\in K$. If $c\\notin\\{0,-1,-2,\\ldots\\}$, then $(a,b,c)$ is admissible. Exchanging $a$ and $b$ preserves admissibility. If $a=-k$ or $b=-k$ for some $k\\in\\mathbb N$, the single condition $(c)_k\\ne0$ suffices for admissibility, since it implies $(c)_j\\ne0$ for every $0\\le j\\le k$. In particular, $c=-m$ is allowed whenever $m\\in\\mathbb N$ and $k\\le m$, since $(-m)_k\\ne0$. Now suppose $(a,b,c)$ is admissible. For $n\\in\\mathbb N$, a nonzero numerator $(a)_n(b)_n$ implies a nonzero denominator $(c)_n\\,n!$. Whenever $(c)_n\\ne0$, \\[ u_n(a,b;c)=\\frac{(a)_n(b)_n}{(c)_n\\,n!}. \\] If $(a)_n(b)_n=0$, then $u_n(a,b;c)=0$ even when $(c)_n=0$. If $ab=0$, all positive-degree coefficients vanish. If $ab\\ne0$, then $c\\ne0$, the shifted triple $(a+1,b+1,c+1)$ is admissible, and for every $n\\in\\mathbb N$, \\[ (n+1)u_{n+1}(a,b;c)=\\frac{ab}{c}\\,u_n(a+1,b+1;c+1). \\] Finally, for $n\\in\\mathbb N$, one of $-n/2$ and $(1-n)/2$ equals $-\\lfloor n/2\\rfloor$. Consequently, the triple \\[ \\left(-\\frac n2,\\frac{1-n}{2},c\\right) \\] is admissible whenever $(c)_{\\lfloor n/2\\rfloor}\\ne0$. Reference: \\cite[5.2.4, 15.2.1, 15.2.4--15.2.5, 15.5.1 and 18.5.10]{dlmf}."]
+
+[[statements]]
+name = "GaussParameters.pochhammer_ne_zero_of_le"
+fingerprint = "0decbea4192b6d97cf37cd048c507ffeb3080f518d7b900f17052efe30582c58"
+rendered = "theorem GaussParameters.pochhammer_ne_zero_of_le : ∀ {K : Type u_1} [inst : Field K] (c : K) {k n : ℕ},\n  Polynomial.eval c (ascPochhammer K k) ≠ 0 → n ≤ k → Polynomial.eval c (ascPochhammer K n) ≠ 0"
+external = ["CommSemiring.toSemiring", "Field", "Field.toSemifield", "LE.le", "MulZeroClass.toZero", "Nat", "Ne", "OfNat.ofNat", "Polynomial.eval", "Semifield.toCommSemiring", "Zero.toOfNat0", "ascPochhammer", "instLENat", "instMulZeroClassOfSemiring"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gauss-coefficients"]
+book_texts = ["[Admissibility and recurrence of Gauss coefficients] Let $K$ be a field of characteristic zero (for example $\\mathbb Q$, $\\mathbb R$ or $\\mathbb C$) and let $a,b,c\\in K$. If $c\\notin\\{0,-1,-2,\\ldots\\}$, then $(a,b,c)$ is admissible. Exchanging $a$ and $b$ preserves admissibility. If $a=-k$ or $b=-k$ for some $k\\in\\mathbb N$, the single condition $(c)_k\\ne0$ suffices for admissibility, since it implies $(c)_j\\ne0$ for every $0\\le j\\le k$. In particular, $c=-m$ is allowed whenever $m\\in\\mathbb N$ and $k\\le m$, since $(-m)_k\\ne0$. Now suppose $(a,b,c)$ is admissible. For $n\\in\\mathbb N$, a nonzero numerator $(a)_n(b)_n$ implies a nonzero denominator $(c)_n\\,n!$. Whenever $(c)_n\\ne0$, \\[ u_n(a,b;c)=\\frac{(a)_n(b)_n}{(c)_n\\,n!}. \\] If $(a)_n(b)_n=0$, then $u_n(a,b;c)=0$ even when $(c)_n=0$. If $ab=0$, all positive-degree coefficients vanish. If $ab\\ne0$, then $c\\ne0$, the shifted triple $(a+1,b+1,c+1)$ is admissible, and for every $n\\in\\mathbb N$, \\[ (n+1)u_{n+1}(a,b;c)=\\frac{ab}{c}\\,u_n(a+1,b+1;c+1). \\] Finally, for $n\\in\\mathbb N$, one of $-n/2$ and $(1-n)/2$ equals $-\\lfloor n/2\\rfloor$. Consequently, the triple \\[ \\left(-\\frac n2,\\frac{1-n}{2},c\\right) \\] is admissible whenever $(c)_{\\lfloor n/2\\rfloor}\\ne0$. Reference: \\cite[5.2.4, 15.2.1, 15.2.4--15.2.5, 15.5.1 and 18.5.10]{dlmf}."]
+
+[[statements]]
+name = "GaussParameters.pochhammer_neg_nat_ne_zero"
+fingerprint = "77af791ed59b0a1c862d67bb93130d68f8e8595fec1c52a5a85e6fca9c26de6e"
+rendered = "theorem GaussParameters.pochhammer_neg_nat_ne_zero : ∀ {K : Type u_1} [inst : Field K] [CharZero K] (m k : ℕ), k ≤ m → Polynomial.eval (-↑m) (ascPochhammer K k) ≠ 0"
+external = ["AddCommGroup.toDivisionAddCommMonoid", "AddGroupWithOne.toAddMonoidWithOne", "AddMonoidWithOne.toNatCast", "CharZero", "CommSemiring.toSemiring", "DivisionRing.toRing", "Field", "Field.toDivisionRing", "Field.toSemifield", "LE.le", "MulZeroClass.toZero", "Nat", "Nat.cast", "Ne", "Neg.neg", "NegZeroClass.toNeg", "OfNat.ofNat", "Polynomial.eval", "Ring.toAddCommGroup", "Ring.toAddGroupWithOne", "Semifield.toCommSemiring", "SubNegZeroMonoid.toNegZeroClass", "SubtractionCommMonoid.toSubtractionMonoid", "SubtractionMonoid.toSubNegZeroMonoid", "Zero.toOfNat0", "ascPochhammer", "instLENat", "instMulZeroClassOfSemiring"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gauss-coefficients"]
+book_texts = ["[Admissibility and recurrence of Gauss coefficients] Let $K$ be a field of characteristic zero (for example $\\mathbb Q$, $\\mathbb R$ or $\\mathbb C$) and let $a,b,c\\in K$. If $c\\notin\\{0,-1,-2,\\ldots\\}$, then $(a,b,c)$ is admissible. Exchanging $a$ and $b$ preserves admissibility. If $a=-k$ or $b=-k$ for some $k\\in\\mathbb N$, the single condition $(c)_k\\ne0$ suffices for admissibility, since it implies $(c)_j\\ne0$ for every $0\\le j\\le k$. In particular, $c=-m$ is allowed whenever $m\\in\\mathbb N$ and $k\\le m$, since $(-m)_k\\ne0$. Now suppose $(a,b,c)$ is admissible. For $n\\in\\mathbb N$, a nonzero numerator $(a)_n(b)_n$ implies a nonzero denominator $(c)_n\\,n!$. Whenever $(c)_n\\ne0$, \\[ u_n(a,b;c)=\\frac{(a)_n(b)_n}{(c)_n\\,n!}. \\] If $(a)_n(b)_n=0$, then $u_n(a,b;c)=0$ even when $(c)_n=0$. If $ab=0$, all positive-degree coefficients vanish. If $ab\\ne0$, then $c\\ne0$, the shifted triple $(a+1,b+1,c+1)$ is admissible, and for every $n\\in\\mathbb N$, \\[ (n+1)u_{n+1}(a,b;c)=\\frac{ab}{c}\\,u_n(a+1,b+1;c+1). \\] Finally, for $n\\in\\mathbb N$, one of $-n/2$ and $(1-n)/2$ equals $-\\lfloor n/2\\rfloor$. Consequently, the triple \\[ \\left(-\\frac n2,\\frac{1-n}{2},c\\right) \\] is admissible whenever $(c)_{\\lfloor n/2\\rfloor}\\ne0$. Reference: \\cite[5.2.4, 15.2.1, 15.2.4--15.2.5, 15.5.1 and 18.5.10]{dlmf}."]
+
+[[statements]]
+name = "GaussParameters.quadratic"
+fingerprint = "06a943d391c7fa845c327648238fdb41d7b965b0e9e00c75a73d7282ee6637eb"
+rendered = "definition GaussParameters.quadratic : {K : Type u_1} →\n  [inst : Field K] →\n    [inst_1 : CharZero K] → (n : ℕ) → (c : K) → Polynomial.eval c (ascPochhammer K (n / 2)) ≠ 0 → GaussParameters K\n:= fun {K} [Field K] [CharZero K] n c hc => GaussParameters.ofTerminating (-↑n / 2) ((1 - ↑n) / 2) c (n / 2) ⋯ hc"
+external = ["AddCommGroup.toDivisionAddCommMonoid", "AddGroup.toSubNegMonoid", "AddGroupWithOne.toAddGroup", "AddGroupWithOne.toAddMonoidWithOne", "AddMonoidWithOne.toNatCast", "AddMonoidWithOne.toOne", "CharZero", "CommSemiring.toSemiring", "Distrib.toMul", "DivInvMonoid.toDiv", "DivisionRing.toDivInvMonoid", "DivisionRing.toRing", "Eq", "Field", "Field.toDivisionRing", "Field.toSemifield", "HAdd.hAdd", "HDiv.hDiv", "HMul.hMul", "HSub.hSub", "MulZeroClass.toZero", "Nat", "Nat.AtLeastTwo", "Nat.cast", "Nat.instAtLeastTwoHAddOfNat", "Nat.instDiv", "Nat.instNeZeroSucc", "Ne", "Neg.neg", "NegZeroClass.toNeg", "OfNat.ofNat", "One.toOfNat1", "Or", "Polynomial.eval", "Ring.toAddCommGroup", "Ring.toAddGroupWithOne", "Semifield.toCommSemiring", "SubNegMonoid.toSub", "SubNegZeroMonoid.toNegZeroClass", "SubtractionCommMonoid.toSubtractionMonoid", "SubtractionMonoid.toSubNegZeroMonoid", "Zero.toOfNat0", "ascPochhammer", "instAddNat", "instDistribOfSemiring", "instHAdd", "instHDiv", "instHMul", "instHSub", "instMulZeroClassOfSemiring", "instOfNatAtLeastTwo", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gauss-coefficients"]
+book_texts = ["[Admissibility and recurrence of Gauss coefficients] Let $K$ be a field of characteristic zero (for example $\\mathbb Q$, $\\mathbb R$ or $\\mathbb C$) and let $a,b,c\\in K$. If $c\\notin\\{0,-1,-2,\\ldots\\}$, then $(a,b,c)$ is admissible. Exchanging $a$ and $b$ preserves admissibility. If $a=-k$ or $b=-k$ for some $k\\in\\mathbb N$, the single condition $(c)_k\\ne0$ suffices for admissibility, since it implies $(c)_j\\ne0$ for every $0\\le j\\le k$. In particular, $c=-m$ is allowed whenever $m\\in\\mathbb N$ and $k\\le m$, since $(-m)_k\\ne0$. Now suppose $(a,b,c)$ is admissible. For $n\\in\\mathbb N$, a nonzero numerator $(a)_n(b)_n$ implies a nonzero denominator $(c)_n\\,n!$. Whenever $(c)_n\\ne0$, \\[ u_n(a,b;c)=\\frac{(a)_n(b)_n}{(c)_n\\,n!}. \\] If $(a)_n(b)_n=0$, then $u_n(a,b;c)=0$ even when $(c)_n=0$. If $ab=0$, all positive-degree coefficients vanish. If $ab\\ne0$, then $c\\ne0$, the shifted triple $(a+1,b+1,c+1)$ is admissible, and for every $n\\in\\mathbb N$, \\[ (n+1)u_{n+1}(a,b;c)=\\frac{ab}{c}\\,u_n(a+1,b+1;c+1). \\] Finally, for $n\\in\\mathbb N$, one of $-n/2$ and $(1-n)/2$ equals $-\\lfloor n/2\\rfloor$. Consequently, the triple \\[ \\left(-\\frac n2,\\frac{1-n}{2},c\\right) \\] is admissible whenever $(c)_{\\lfloor n/2\\rfloor}\\ne0$. Reference: \\cite[5.2.4, 15.2.1, 15.2.4--15.2.5, 15.5.1 and 18.5.10]{dlmf}."]
+
+[[statements]]
+name = "GaussParameters.quadratic_has_termination"
+fingerprint = "fad3a56c99499bbba18acee3d6be9af6edda622a66c4c8fc5604f0f73e41dade"
+rendered = "theorem GaussParameters.quadratic_has_termination : ∀ {K : Type u_1} [inst : Field K] [inst_1 : CharZero K] (n : ℕ) (c : K)\n  (hc : Polynomial.eval c (ascPochhammer K (n / 2)) ≠ 0),\n  (GaussParameters.quadratic n c hc).a = -↑(n / 2) ∨ (GaussParameters.quadratic n c hc).b = -↑(n / 2)"
+external = ["AddCommGroup.toDivisionAddCommMonoid", "AddGroup.toSubNegMonoid", "AddGroupWithOne.toAddGroup", "AddGroupWithOne.toAddMonoidWithOne", "AddMonoidWithOne.toNatCast", "AddMonoidWithOne.toOne", "CharZero", "CommSemiring.toSemiring", "Distrib.toMul", "DivInvMonoid.toDiv", "DivisionRing.toDivInvMonoid", "DivisionRing.toRing", "Eq", "Field", "Field.toDivisionRing", "Field.toSemifield", "HAdd.hAdd", "HDiv.hDiv", "HMul.hMul", "HSub.hSub", "MulZeroClass.toZero", "Nat", "Nat.AtLeastTwo", "Nat.cast", "Nat.instAtLeastTwoHAddOfNat", "Nat.instDiv", "Nat.instNeZeroSucc", "Ne", "Neg.neg", "NegZeroClass.toNeg", "OfNat.ofNat", "One.toOfNat1", "Or", "Polynomial.eval", "Ring.toAddCommGroup", "Ring.toAddGroupWithOne", "Semifield.toCommSemiring", "SubNegMonoid.toSub", "SubNegZeroMonoid.toNegZeroClass", "SubtractionCommMonoid.toSubtractionMonoid", "SubtractionMonoid.toSubNegZeroMonoid", "Zero.toOfNat0", "ascPochhammer", "instAddNat", "instDistribOfSemiring", "instHAdd", "instHDiv", "instHMul", "instHSub", "instMulZeroClassOfSemiring", "instOfNatAtLeastTwo", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gauss-coefficients"]
+book_texts = ["[Admissibility and recurrence of Gauss coefficients] Let $K$ be a field of characteristic zero (for example $\\mathbb Q$, $\\mathbb R$ or $\\mathbb C$) and let $a,b,c\\in K$. If $c\\notin\\{0,-1,-2,\\ldots\\}$, then $(a,b,c)$ is admissible. Exchanging $a$ and $b$ preserves admissibility. If $a=-k$ or $b=-k$ for some $k\\in\\mathbb N$, the single condition $(c)_k\\ne0$ suffices for admissibility, since it implies $(c)_j\\ne0$ for every $0\\le j\\le k$. In particular, $c=-m$ is allowed whenever $m\\in\\mathbb N$ and $k\\le m$, since $(-m)_k\\ne0$. Now suppose $(a,b,c)$ is admissible. For $n\\in\\mathbb N$, a nonzero numerator $(a)_n(b)_n$ implies a nonzero denominator $(c)_n\\,n!$. Whenever $(c)_n\\ne0$, \\[ u_n(a,b;c)=\\frac{(a)_n(b)_n}{(c)_n\\,n!}. \\] If $(a)_n(b)_n=0$, then $u_n(a,b;c)=0$ even when $(c)_n=0$. If $ab=0$, all positive-degree coefficients vanish. If $ab\\ne0$, then $c\\ne0$, the shifted triple $(a+1,b+1,c+1)$ is admissible, and for every $n\\in\\mathbb N$, \\[ (n+1)u_{n+1}(a,b;c)=\\frac{ab}{c}\\,u_n(a+1,b+1;c+1). \\] Finally, for $n\\in\\mathbb N$, one of $-n/2$ and $(1-n)/2$ equals $-\\lfloor n/2\\rfloor$. Consequently, the triple \\[ \\left(-\\frac n2,\\frac{1-n}{2},c\\right) \\] is admissible whenever $(c)_{\\lfloor n/2\\rfloor}\\ne0$. Reference: \\cite[5.2.4, 15.2.1, 15.2.4--15.2.5, 15.5.1 and 18.5.10]{dlmf}."]
+
+[[statements]]
+name = "GaussParameters.quadratic_terminates"
+fingerprint = "a8a5dba503e07ea5b5dee232db5425472c9e0913d901c9babeeae0910693d1f2"
+rendered = "theorem GaussParameters.quadratic_terminates : ∀ {K : Type u_1} [inst : Field K] [CharZero K] (n : ℕ), -↑n / 2 = -↑(n / 2) ∨ (1 - ↑n) / 2 = -↑(n / 2)"
+external = ["AddCommGroup.toDivisionAddCommMonoid", "AddGroup.toSubNegMonoid", "AddGroupWithOne.toAddGroup", "AddGroupWithOne.toAddMonoidWithOne", "AddMonoidWithOne.toNatCast", "AddMonoidWithOne.toOne", "CharZero", "DivInvMonoid.toDiv", "DivisionRing.toDivInvMonoid", "DivisionRing.toRing", "Eq", "Field", "Field.toDivisionRing", "HDiv.hDiv", "HSub.hSub", "Nat", "Nat.cast", "Nat.instAtLeastTwoHAddOfNat", "Nat.instDiv", "Nat.instNeZeroSucc", "Neg.neg", "NegZeroClass.toNeg", "OfNat.ofNat", "One.toOfNat1", "Or", "Ring.toAddCommGroup", "Ring.toAddGroupWithOne", "SubNegMonoid.toSub", "SubNegZeroMonoid.toNegZeroClass", "SubtractionCommMonoid.toSubtractionMonoid", "SubtractionMonoid.toSubNegZeroMonoid", "instHDiv", "instHSub", "instOfNatAtLeastTwo", "instOfNatNat"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gauss-coefficients"]
+book_texts = ["[Admissibility and recurrence of Gauss coefficients] Let $K$ be a field of characteristic zero (for example $\\mathbb Q$, $\\mathbb R$ or $\\mathbb C$) and let $a,b,c\\in K$. If $c\\notin\\{0,-1,-2,\\ldots\\}$, then $(a,b,c)$ is admissible. Exchanging $a$ and $b$ preserves admissibility. If $a=-k$ or $b=-k$ for some $k\\in\\mathbb N$, the single condition $(c)_k\\ne0$ suffices for admissibility, since it implies $(c)_j\\ne0$ for every $0\\le j\\le k$. In particular, $c=-m$ is allowed whenever $m\\in\\mathbb N$ and $k\\le m$, since $(-m)_k\\ne0$. Now suppose $(a,b,c)$ is admissible. For $n\\in\\mathbb N$, a nonzero numerator $(a)_n(b)_n$ implies a nonzero denominator $(c)_n\\,n!$. Whenever $(c)_n\\ne0$, \\[ u_n(a,b;c)=\\frac{(a)_n(b)_n}{(c)_n\\,n!}. \\] If $(a)_n(b)_n=0$, then $u_n(a,b;c)=0$ even when $(c)_n=0$. If $ab=0$, all positive-degree coefficients vanish. If $ab\\ne0$, then $c\\ne0$, the shifted triple $(a+1,b+1,c+1)$ is admissible, and for every $n\\in\\mathbb N$, \\[ (n+1)u_{n+1}(a,b;c)=\\frac{ab}{c}\\,u_n(a+1,b+1;c+1). \\] Finally, for $n\\in\\mathbb N$, one of $-n/2$ and $(1-n)/2$ equals $-\\lfloor n/2\\rfloor$. Consequently, the triple \\[ \\left(-\\frac n2,\\frac{1-n}{2},c\\right) \\] is admissible whenever $(c)_{\\lfloor n/2\\rfloor}\\ne0$. Reference: \\cite[5.2.4, 15.2.1, 15.2.4--15.2.5, 15.5.1 and 18.5.10]{dlmf}."]
+
+[[statements]]
+name = "GaussParameters.shift"
+fingerprint = "281a773942676dbf8307ce7dec60ccaec643227265c991e895bd22e5797bcbf6"
+rendered = "definition GaussParameters.shift : {K : Type u_1} → [inst : Field K] → [inst_1 : CharZero K] → (p : GaussParameters K) → p.a * p.b ≠ 0 → GaussParameters K\n:= fun {K} [Field K] [CharZero K] p h => { a := p.a + 1, b := p.b + 1, c := p.c + 1, denominator := ⋯ }"
+external = ["AddGroupWithOne.toAddMonoidWithOne", "AddMonoidWithOne.toOne", "CharZero", "CommSemiring.toSemiring", "Distrib.toAdd", "Distrib.toMul", "DivisionRing.toRing", "Eq", "Field", "Field.toDivisionRing", "Field.toSemifield", "HAdd.hAdd", "HMul.hMul", "MulZeroClass.toZero", "Nat", "Ne", "OfNat.ofNat", "One.toOfNat1", "Polynomial.eval", "Ring.toAddGroupWithOne", "Semifield.toCommSemiring", "Zero.toOfNat0", "ascPochhammer", "instDistribOfSemiring", "instHAdd", "instHMul", "instMulZeroClassOfSemiring"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gauss-coefficients"]
+book_texts = ["[Admissibility and recurrence of Gauss coefficients] Let $K$ be a field of characteristic zero (for example $\\mathbb Q$, $\\mathbb R$ or $\\mathbb C$) and let $a,b,c\\in K$. If $c\\notin\\{0,-1,-2,\\ldots\\}$, then $(a,b,c)$ is admissible. Exchanging $a$ and $b$ preserves admissibility. If $a=-k$ or $b=-k$ for some $k\\in\\mathbb N$, the single condition $(c)_k\\ne0$ suffices for admissibility, since it implies $(c)_j\\ne0$ for every $0\\le j\\le k$. In particular, $c=-m$ is allowed whenever $m\\in\\mathbb N$ and $k\\le m$, since $(-m)_k\\ne0$. Now suppose $(a,b,c)$ is admissible. For $n\\in\\mathbb N$, a nonzero numerator $(a)_n(b)_n$ implies a nonzero denominator $(c)_n\\,n!$. Whenever $(c)_n\\ne0$, \\[ u_n(a,b;c)=\\frac{(a)_n(b)_n}{(c)_n\\,n!}. \\] If $(a)_n(b)_n=0$, then $u_n(a,b;c)=0$ even when $(c)_n=0$. If $ab=0$, all positive-degree coefficients vanish. If $ab\\ne0$, then $c\\ne0$, the shifted triple $(a+1,b+1,c+1)$ is admissible, and for every $n\\in\\mathbb N$, \\[ (n+1)u_{n+1}(a,b;c)=\\frac{ab}{c}\\,u_n(a+1,b+1;c+1). \\] Finally, for $n\\in\\mathbb N$, one of $-n/2$ and $(1-n)/2$ equals $-\\lfloor n/2\\rfloor$. Consequently, the triple \\[ \\left(-\\frac n2,\\frac{1-n}{2},c\\right) \\] is admissible whenever $(c)_{\\lfloor n/2\\rfloor}\\ne0$. Reference: \\cite[5.2.4, 15.2.1, 15.2.4--15.2.5, 15.5.1 and 18.5.10]{dlmf}."]
+
+[[statements]]
+name = "GaussParameters.swap"
+fingerprint = "06d9b36b8129dedbfe8cd9eaf018245b231c3803ee270162700cbca5fa6e95c1"
+rendered = "definition GaussParameters.swap : {K : Type u_1} → [inst : Field K] → [inst_1 : CharZero K] → GaussParameters K → GaussParameters K\n:= fun {K} [Field K] [CharZero K] p => { a := p.b, b := p.a, c := p.c, denominator := ⋯ }"
+external = ["AddGroupWithOne.toAddMonoidWithOne", "CharZero", "CommSemiring.toSemiring", "Distrib.toMul", "DivisionRing.toRing", "Eq", "Field", "Field.toDivisionRing", "Field.toSemifield", "HMul.hMul", "MulZeroClass.toZero", "Nat", "OfNat.ofNat", "Polynomial.eval", "Ring.toAddGroupWithOne", "Semifield.toCommSemiring", "Zero.toOfNat0", "ascPochhammer", "instDistribOfSemiring", "instHMul", "instMulZeroClassOfSemiring"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gauss-coefficients"]
+book_texts = ["[Admissibility and recurrence of Gauss coefficients] Let $K$ be a field of characteristic zero (for example $\\mathbb Q$, $\\mathbb R$ or $\\mathbb C$) and let $a,b,c\\in K$. If $c\\notin\\{0,-1,-2,\\ldots\\}$, then $(a,b,c)$ is admissible. Exchanging $a$ and $b$ preserves admissibility. If $a=-k$ or $b=-k$ for some $k\\in\\mathbb N$, the single condition $(c)_k\\ne0$ suffices for admissibility, since it implies $(c)_j\\ne0$ for every $0\\le j\\le k$. In particular, $c=-m$ is allowed whenever $m\\in\\mathbb N$ and $k\\le m$, since $(-m)_k\\ne0$. Now suppose $(a,b,c)$ is admissible. For $n\\in\\mathbb N$, a nonzero numerator $(a)_n(b)_n$ implies a nonzero denominator $(c)_n\\,n!$. Whenever $(c)_n\\ne0$, \\[ u_n(a,b;c)=\\frac{(a)_n(b)_n}{(c)_n\\,n!}. \\] If $(a)_n(b)_n=0$, then $u_n(a,b;c)=0$ even when $(c)_n=0$. If $ab=0$, all positive-degree coefficients vanish. If $ab\\ne0$, then $c\\ne0$, the shifted triple $(a+1,b+1,c+1)$ is admissible, and for every $n\\in\\mathbb N$, \\[ (n+1)u_{n+1}(a,b;c)=\\frac{ab}{c}\\,u_n(a+1,b+1;c+1). \\] Finally, for $n\\in\\mathbb N$, one of $-n/2$ and $(1-n)/2$ equals $-\\lfloor n/2\\rfloor$. Consequently, the triple \\[ \\left(-\\frac n2,\\frac{1-n}{2},c\\right) \\] is admissible whenever $(c)_{\\lfloor n/2\\rfloor}\\ne0$. Reference: \\cite[5.2.4, 15.2.1, 15.2.4--15.2.5, 15.5.1 and 18.5.10]{dlmf}."]
+
+[[statements]]
+name = "GaussSeriesPoint"
+fingerprint = "aac46cb3dba128ab27bda0ebd415bdc11a877075deaada07c61c722ce62e820a"
+rendered = "definition GaussSeriesPoint : {K : Type u_1} → [inst : RCLike K] → GaussParameters K → Type (max 0 u_1)\n:= fun {K} [RCLike K] p =>\n  { z //\n    ∃ s,\n      Filter.Tendsto (fun N => ∑ n ∈ Finset.range N, ordinaryHypergeometricCoefficientOn p n * z ^ n) Filter.atTop\n        (nhds s) }"
+external = ["AddGroupWithOne.toAddMonoidWithOne", "AddMonoidWithOne.toNatCast", "CharZero", "Classical.propDecidable", "CommSemiring.toSemiring", "DenselyNormedField.toNormedField", "Distrib.toMul", "DivInvMonoid.toDiv", "DivisionRing.toDivInvMonoid", "DivisionRing.toRing", "Eq", "Exists", "Field", "Field.toDivisionRing", "Field.toSemifield", "Filter.Tendsto", "Filter.atTop", "Finset.range", "Finset.sum", "HDiv.hDiv", "HMul.hMul", "HPow.hPow", "Monoid.toNPow", "MulZeroClass.toZero", "NPow.toPow", "Nat", "Nat.cast", "Nat.factorial", "Nat.instPreorder", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "Polynomial.eval", "PseudoMetricSpace.toUniformSpace", "RCLike", "RCLike.charZero_rclike", "RCLike.toDenselyNormedField", "Ring.toAddGroupWithOne", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toAddCommMonoid", "Semiring.toMonoid", "Subtype", "UniformSpace.toTopologicalSpace", "Zero.toOfNat0", "ascPochhammer", "instDistribOfSemiring", "instHDiv", "instHMul", "instHPow", "instMulZeroClassOfSemiring", "ite", "nhds"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["def:ordinary-hypergeometric"]
+book_texts = ["[Ordinary hypergeometric function] Let $K=\\mathbb R$ or $\\mathbb C$, and let $(a,b,c)\\in K^3$ be admissible. For $z\\in K$, write \\[ S_N(z)=\\sum_{n=0}^{N-1}u_n(a,b;c)\\,z^n, \\] where the coefficients are those of Definition~\\ref{def:gauss-coefficients}. Define the Gauss hypergeometric function by \\[ {}_2F_1(a,b;c;z)=\\lim_{N\\to\\infty}S_N(z) \\] on precisely the set of $z\\in K$ for which this limit exists. Reference: \\cite[15.2.1, 15.2.4--15.2.5]{dlmf}."]
 
 [[statements]]
 name = "HasDerivAtOnOpen"
@@ -1393,6 +1718,58 @@ book_nodes = ["def:gamma-function"]
 book_texts = ["[Gamma on its classical domain] Let $D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}$. For $z\\in D$, let $N=\\lfloor\\max(1-\\Re z,0)\\rfloor$ and define \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt, \\] where $t$ ranges over the strictly positive reals and the power uses the real logarithm of $t$. The real Gamma function is its restriction to $\\mathbb R\\setminus\\{0,-1,-2,\\ldots\\}$. Gamma has no assigned value at a pole. Reference: \\cite[5.2.1, 5.5.1]{dlmf}."]
 
 [[statements]]
+name = "Real.GammaOn_euler"
+fingerprint = "0d472effcc651499e6614b58cc686fbe9e76817ef2bf8540925c3765ab5712a3"
+rendered = "theorem Real.GammaOn_euler : ∀ (x : Real.GammaPoint),\n  0 < ↑x →\n    MeasureTheory.Integrable (fun t => Real.exp (-↑t) * ↑t ^ (↑x - 1))\n        (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume) ∧\n      Real.GammaOn x =\n        ∫ (t : ↑(Set.Ioi 0)),\n          Real.exp (-↑t) * ↑t ^ (↑x - 1) ∂MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume"
+external = ["And", "ESeminormedAddMonoid.toContinuousENorm", "Eq", "HMul.hMul", "HPow.hPow", "HSub.hSub", "InnerProductSpace.toNormedSpace", "LT.lt", "MeasureTheory.Integrable", "MeasureTheory.Measure.comap", "MeasureTheory.MeasureSpace.toMeasurableSpace", "MeasureTheory.MeasureSpace.volume", "MeasureTheory.integral", "Membership.mem", "Nat", "Nat.cast", "Ne", "Neg.neg", "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing", "NonUnitalSeminormedRing.toSeminormedAddCommGroup", "NormedAddCommGroup.toSeminormedAddCommGroup", "NormedCommRing.toSeminormedCommRing", "OfNat.ofNat", "One.toOfNat1", "PseudoMetricSpace.toUniformSpace", "RCLike.toInnerProductSpaceReal", "Real", "Real.Gamma", "Real.exp", "Real.instLT", "Real.instMul", "Real.instNatCast", "Real.instNeg", "Real.instOne", "Real.instPow", "Real.instPreorder", "Real.instRCLike", "Real.instSub", "Real.instZero", "Real.measurableSpace", "Real.measureSpace", "Real.normedAddCommGroup", "Real.normedCommRing", "Real.pseudoMetricSpace", "SeminormedAddCommGroup.toSeminormedAddGroup", "SeminormedAddGroup.toESeminormedAddMonoid", "SeminormedCommRing.toNonUnitalSeminormedCommRing", "Set", "Set.Elem", "Set.Ioi", "Set.instMembership", "Subtype", "Subtype.instMeasurableSpace", "Subtype.val", "UniformSpace.toTopologicalSpace", "Zero.toOfNat0", "instHMul", "instHPow", "instHSub"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gamma-function"]
+book_texts = ["[Gamma characterisation on the pole-free domain] Let \\[ D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}. \\] The open right half-plane is contained in $D$, and $z+n\\in D$ for every $z\\in D$ and $n\\in\\mathbb N$. For every $z\\in D$, there exists $N\\in\\mathbb N$ such that $\\Re(z+N)>0$. For every such $N$, the rising factorial $(z)_N$ is nonzero, the following integral converges absolutely, and \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt. \\] In particular, for $\\Re z>0$, \\[ \\Gamma(z)=\\int_0^\\infty e^{-t}t^{z-1}\\,dt. \\] The Gamma function has no zeros on $D$, satisfies $\\Gamma(1)=1$, and obeys the functional equations \\[ \\Gamma(z+1)=z\\Gamma(z),\\qquad \\frac{\\Gamma(z+n)}{\\Gamma(z)}=(z)_n \\] for every $z\\in D$ and $n\\in\\mathbb N$. The real Gamma function is nonzero throughout its domain and agrees there with the restriction of the complex Gamma function. For every real $x>0$, the Euler integral converges absolutely and \\[ \\Gamma(x)=\\int_0^\\infty e^{-t}t^{x-1}\\,dt>0. \\] Reference: \\cite[\\S5.2(i), 5.2.5 and 5.5.1]{dlmf}."]
+
+[[statements]]
+name = "Real.GammaOn_ne_zero"
+fingerprint = "e85f83cfee9f442d8eba7ffb86626fe273d3f5f21d074948aac3a6cb0871335a"
+rendered = "theorem Real.GammaOn_ne_zero : ∀ (x : Real.GammaPoint), Real.GammaOn x ≠ 0"
+external = ["Nat", "Nat.cast", "Ne", "Neg.neg", "OfNat.ofNat", "Real", "Real.Gamma", "Real.instNatCast", "Real.instNeg", "Real.instZero", "Subtype", "Subtype.val", "Zero.toOfNat0"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gamma-function"]
+book_texts = ["[Gamma characterisation on the pole-free domain] Let \\[ D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}. \\] The open right half-plane is contained in $D$, and $z+n\\in D$ for every $z\\in D$ and $n\\in\\mathbb N$. For every $z\\in D$, there exists $N\\in\\mathbb N$ such that $\\Re(z+N)>0$. For every such $N$, the rising factorial $(z)_N$ is nonzero, the following integral converges absolutely, and \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt. \\] In particular, for $\\Re z>0$, \\[ \\Gamma(z)=\\int_0^\\infty e^{-t}t^{z-1}\\,dt. \\] The Gamma function has no zeros on $D$, satisfies $\\Gamma(1)=1$, and obeys the functional equations \\[ \\Gamma(z+1)=z\\Gamma(z),\\qquad \\frac{\\Gamma(z+n)}{\\Gamma(z)}=(z)_n \\] for every $z\\in D$ and $n\\in\\mathbb N$. The real Gamma function is nonzero throughout its domain and agrees there with the restriction of the complex Gamma function. For every real $x>0$, the Euler integral converges absolutely and \\[ \\Gamma(x)=\\int_0^\\infty e^{-t}t^{x-1}\\,dt>0. \\] Reference: \\cite[\\S5.2(i), 5.2.5 and 5.5.1]{dlmf}."]
+
+[[statements]]
+name = "Real.GammaOn_pos"
+fingerprint = "2db59ff5de5794d4fb6036759cbd7a10c2b9fca7aab1521990ad6d01e51f73a8"
+rendered = "theorem Real.GammaOn_pos : ∀ (x : Real.GammaPoint), 0 < ↑x → 0 < Real.GammaOn x"
+external = ["LT.lt", "Nat", "Nat.cast", "Ne", "Neg.neg", "OfNat.ofNat", "Real", "Real.Gamma", "Real.instLT", "Real.instNatCast", "Real.instNeg", "Real.instZero", "Subtype", "Subtype.val", "Zero.toOfNat0"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gamma-function"]
+book_texts = ["[Gamma characterisation on the pole-free domain] Let \\[ D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}. \\] The open right half-plane is contained in $D$, and $z+n\\in D$ for every $z\\in D$ and $n\\in\\mathbb N$. For every $z\\in D$, there exists $N\\in\\mathbb N$ such that $\\Re(z+N)>0$. For every such $N$, the rising factorial $(z)_N$ is nonzero, the following integral converges absolutely, and \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt. \\] In particular, for $\\Re z>0$, \\[ \\Gamma(z)=\\int_0^\\infty e^{-t}t^{z-1}\\,dt. \\] The Gamma function has no zeros on $D$, satisfies $\\Gamma(1)=1$, and obeys the functional equations \\[ \\Gamma(z+1)=z\\Gamma(z),\\qquad \\frac{\\Gamma(z+n)}{\\Gamma(z)}=(z)_n \\] for every $z\\in D$ and $n\\in\\mathbb N$. The real Gamma function is nonzero throughout its domain and agrees there with the restriction of the complex Gamma function. For every real $x>0$, the Euler integral converges absolutely and \\[ \\Gamma(x)=\\int_0^\\infty e^{-t}t^{x-1}\\,dt>0. \\] Reference: \\cite[\\S5.2(i), 5.2.5 and 5.5.1]{dlmf}."]
+
+[[statements]]
+name = "Real.GammaOn_toComplex"
+fingerprint = "4dcef65f3c89055e08b7ac8aaec17d3a559c5793d20be189c169933ce2564680"
+rendered = "theorem Real.GammaOn_toComplex : ∀ (x : Real.GammaPoint), Complex.GammaOn x.toComplex = ↑(Real.GammaOn x)"
+external = ["Complex", "Complex.Gamma", "Complex.instNatCast", "Complex.instNeg", "Complex.ofReal", "Eq", "False", "Nat", "Nat.cast", "Ne", "Neg.neg", "Real", "Real.Gamma", "Real.instNatCast", "Real.instNeg", "Subtype", "Subtype.mk", "Subtype.val"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gamma-function"]
+book_texts = ["[Gamma characterisation on the pole-free domain] Let \\[ D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}. \\] The open right half-plane is contained in $D$, and $z+n\\in D$ for every $z\\in D$ and $n\\in\\mathbb N$. For every $z\\in D$, there exists $N\\in\\mathbb N$ such that $\\Re(z+N)>0$. For every such $N$, the rising factorial $(z)_N$ is nonzero, the following integral converges absolutely, and \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt. \\] In particular, for $\\Re z>0$, \\[ \\Gamma(z)=\\int_0^\\infty e^{-t}t^{z-1}\\,dt. \\] The Gamma function has no zeros on $D$, satisfies $\\Gamma(1)=1$, and obeys the functional equations \\[ \\Gamma(z+1)=z\\Gamma(z),\\qquad \\frac{\\Gamma(z+n)}{\\Gamma(z)}=(z)_n \\] for every $z\\in D$ and $n\\in\\mathbb N$. The real Gamma function is nonzero throughout its domain and agrees there with the restriction of the complex Gamma function. For every real $x>0$, the Euler integral converges absolutely and \\[ \\Gamma(x)=\\int_0^\\infty e^{-t}t^{x-1}\\,dt>0. \\] Reference: \\cite[\\S5.2(i), 5.2.5 and 5.5.1]{dlmf}."]
+
+[[statements]]
 name = "Real.GammaPoint"
 fingerprint = "11f50ca366da3b2dcbf263b2aeaca04738109e75e53acf0754b92ff70d1b5cb1"
 rendered = "definition Real.GammaPoint : Type\n:= { x // ∀ (n : ℕ), x ≠ -↑n }"
@@ -1404,6 +1781,32 @@ reviewer = "Timon S. Gutleb"
 date = "2026-10-16"
 book_nodes = ["def:gamma-function"]
 book_texts = ["[Gamma on its classical domain] Let $D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}$. For $z\\in D$, let $N=\\lfloor\\max(1-\\Re z,0)\\rfloor$ and define \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt, \\] where $t$ ranges over the strictly positive reals and the power uses the real logarithm of $t$. The real Gamma function is its restriction to $\\mathbb R\\setminus\\{0,-1,-2,\\ldots\\}$. Gamma has no assigned value at a pole. Reference: \\cite[5.2.1, 5.5.1]{dlmf}."]
+
+[[statements]]
+name = "Real.GammaPoint.ofPos"
+fingerprint = "eda7bdee571a77cc96eb5f00d8c5d94e2807e4bc06b0eafeb7ddc5a7a1cbaacc"
+rendered = "definition Real.GammaPoint.ofPos : (x : ℝ) → 0 < x → Real.GammaPoint\n:= fun x hx => ⟨x, ⋯⟩"
+external = ["Eq", "False", "LT.lt", "Nat", "Nat.cast", "Ne", "Neg.neg", "OfNat.ofNat", "Real", "Real.instLT", "Real.instNatCast", "Real.instNeg", "Real.instZero", "Subtype", "Subtype.mk", "Zero.toOfNat0"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gamma-function"]
+book_texts = ["[Gamma characterisation on the pole-free domain] Let \\[ D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}. \\] The open right half-plane is contained in $D$, and $z+n\\in D$ for every $z\\in D$ and $n\\in\\mathbb N$. For every $z\\in D$, there exists $N\\in\\mathbb N$ such that $\\Re(z+N)>0$. For every such $N$, the rising factorial $(z)_N$ is nonzero, the following integral converges absolutely, and \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt. \\] In particular, for $\\Re z>0$, \\[ \\Gamma(z)=\\int_0^\\infty e^{-t}t^{z-1}\\,dt. \\] The Gamma function has no zeros on $D$, satisfies $\\Gamma(1)=1$, and obeys the functional equations \\[ \\Gamma(z+1)=z\\Gamma(z),\\qquad \\frac{\\Gamma(z+n)}{\\Gamma(z)}=(z)_n \\] for every $z\\in D$ and $n\\in\\mathbb N$. The real Gamma function is nonzero throughout its domain and agrees there with the restriction of the complex Gamma function. For every real $x>0$, the Euler integral converges absolutely and \\[ \\Gamma(x)=\\int_0^\\infty e^{-t}t^{x-1}\\,dt>0. \\] Reference: \\cite[\\S5.2(i), 5.2.5 and 5.5.1]{dlmf}."]
+
+[[statements]]
+name = "Real.GammaPoint.toComplex"
+fingerprint = "97ca8d3979d178e577253f985a2d9fd02337b39da802e402b0ae742e7a98aed0"
+rendered = "definition Real.GammaPoint.toComplex : Real.GammaPoint → Complex.GammaPoint\n:= fun x => ⟨↑↑x, ⋯⟩"
+external = ["Complex", "Complex.instNatCast", "Complex.instNeg", "Complex.ofReal", "Eq", "False", "Nat", "Nat.cast", "Ne", "Neg.neg", "Real", "Real.instNatCast", "Real.instNeg", "Subtype", "Subtype.mk", "Subtype.val"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gamma-function"]
+book_texts = ["[Gamma characterisation on the pole-free domain] Let \\[ D=\\mathbb C\\setminus\\{0,-1,-2,\\ldots\\}. \\] The open right half-plane is contained in $D$, and $z+n\\in D$ for every $z\\in D$ and $n\\in\\mathbb N$. For every $z\\in D$, there exists $N\\in\\mathbb N$ such that $\\Re(z+N)>0$. For every such $N$, the rising factorial $(z)_N$ is nonzero, the following integral converges absolutely, and \\[ \\Gamma(z)=\\frac{1}{(z)_N}\\int_0^\\infty e^{-t}t^{z+N-1}\\,dt. \\] In particular, for $\\Re z>0$, \\[ \\Gamma(z)=\\int_0^\\infty e^{-t}t^{z-1}\\,dt. \\] The Gamma function has no zeros on $D$, satisfies $\\Gamma(1)=1$, and obeys the functional equations \\[ \\Gamma(z+1)=z\\Gamma(z),\\qquad \\frac{\\Gamma(z+n)}{\\Gamma(z)}=(z)_n \\] for every $z\\in D$ and $n\\in\\mathbb N$. The real Gamma function is nonzero throughout its domain and agrees there with the restriction of the complex Gamma function. For every real $x>0$, the Euler integral converges absolutely and \\[ \\Gamma(x)=\\int_0^\\infty e^{-t}t^{x-1}\\,dt>0. \\] Reference: \\cite[\\S5.2(i), 5.2.5 and 5.5.1]{dlmf}."]
 
 [[statements]]
 name = "Real.integrable_rpow_openInterval"
@@ -1469,6 +1872,19 @@ reviewer = "Timon S. Gutleb"
 date = "2027-01-01"
 book_nodes = ["thm:open-domain-analytic"]
 book_texts = ["[Open-domain analyticity characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, and let $f:U\\to\\mathbb K$. For every $F:\\mathbb K\\to\\mathbb K$ satisfying $F(y)=f(y)$ for all $y\\in U$, $f$ is analytic on $U$ if and only if $F$ is analytic at every point of $U$."]
+
+[[statements]]
+name = "ascPochhammer"
+fingerprint = "cf5a0592f8fddfdc28626373d1c9129e61128533656f0f455e4c257c3babdde0"
+rendered = "definition ascPochhammer : (S : Type u) → [inst : Semiring S] → ℕ → Polynomial S\n:= fun S [Semiring S] x => Nat.brecOn x (ascPochhammer._f S)"
+external = ["Nat", "Nat.brecOn", "Polynomial", "Semiring", "ascPochhammer._f"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["def:rising-factorial"]
+book_texts = ["[Rising factorial] Let $S$ be a semiring. For $n\\in\\mathbb N$, define the rising factorial polynomial $(X)_n\\in S[X]$ by \\[ (X)_0=1,\\qquad (X)_n=\\prod_{j=0}^{n-1}(X+j)\\quad(n\\ge 1). \\] For $a\\in S$, write $(a)_n$ for its value at $a$. Reference: \\cite[5.2.4]{dlmf}."]
 
 [[statements]]
 name = "derivativeJet"
@@ -1612,6 +2028,84 @@ reviewer = "Timon S. Gutleb"
 date = "2027-01-01"
 book_nodes = ["thm:open-domain-derivative-value"]
 book_texts = ["[Classical derivative value characterisation] Let $\\mathbb K$ be a nontrivially normed field (for example $\\mathbb R$ or $\\mathbb C$), let $U\\subseteq\\mathbb K$ be open, and let $n\\in\\mathbb N$. For $f\\in\\mathcal D^n(U)$, there exists a derivative chain of order $n$ from $f$ to $D_U^nf$. Moreover, for every $g:U\\to\\mathbb K$, \\[ D_U^nf=g \\quad\\Longleftrightarrow\\quad \\text{there exists a derivative chain of order }n\\text{ from }f\\text{ to }g. \\] In particular, $D_U^0f=f$."]
+
+[[statements]]
+name = "ordinaryHypergeometricCoefficientOn"
+fingerprint = "b4e9c85ac3ea5871783d85bc0423bde6cee320f02990ba7bb6d2f5717800c873"
+rendered = "definition ordinaryHypergeometricCoefficientOn : {K : Type u_1} → [inst : Field K] → [inst_1 : CharZero K] → GaussParameters K → ℕ → K\n:= fun {K} [Field K] [CharZero K] p n =>\n  if Polynomial.eval p.a (ascPochhammer K n) * Polynomial.eval p.b (ascPochhammer K n) = 0 then 0\n  else\n    Polynomial.eval p.a (ascPochhammer K n) * Polynomial.eval p.b (ascPochhammer K n) /\n      (Polynomial.eval p.c (ascPochhammer K n) * ↑n.factorial)"
+external = ["AddGroupWithOne.toAddMonoidWithOne", "AddMonoidWithOne.toNatCast", "CharZero", "Classical.propDecidable", "CommSemiring.toSemiring", "Distrib.toMul", "DivInvMonoid.toDiv", "DivisionRing.toDivInvMonoid", "DivisionRing.toRing", "Eq", "Field", "Field.toDivisionRing", "Field.toSemifield", "HDiv.hDiv", "HMul.hMul", "MulZeroClass.toZero", "Nat", "Nat.cast", "Nat.factorial", "OfNat.ofNat", "Polynomial.eval", "Ring.toAddGroupWithOne", "Semifield.toCommSemiring", "Zero.toOfNat0", "ascPochhammer", "instDistribOfSemiring", "instHDiv", "instHMul", "instMulZeroClassOfSemiring", "ite"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["def:gauss-coefficients"]
+book_texts = ["[Admissible Gauss coefficients] Let $K$ be a field of characteristic zero. In the formal Gauss hypergeometric series \\[ {}_2F_1(a,b;c;z)=\\sum_{n=0}^{\\infty}u_n(a,b;c)\\,z^n, \\] $a,b\\in K$ are the numerator parameters and $c\\in K$ is the denominator parameter. Call $(a,b,c)$ \\emph{admissible} if, for every $n\\in\\mathbb N$, \\[ (c)_n=0\\quad\\Longrightarrow\\quad(a)_n(b)_n=0. \\] For an admissible triple, define the coefficient of $z^n$ in this series by \\[ u_n(a,b;c)= \\begin{cases} 0,& (a)_n(b)_n=0,\\\\[4pt] \\displaystyle\\frac{(a)_n(b)_n}{(c)_n\\,n!},& \\text{otherwise}. \\end{cases} \\] The first case applies even when $(c)_n=0$. We do not cancel coincident numerator and denominator parameters before applying this rule. Reference: \\cite[15.2.1, 15.2.4--15.2.6]{dlmf}."]
+
+[[statements]]
+name = "ordinaryHypergeometricCoefficientOn_eq_div"
+fingerprint = "c0abb9a6b5457f337392556ffa13c1facaa3fa8eb7aedd3d8e9b6ecbd6085e8c"
+rendered = "theorem ordinaryHypergeometricCoefficientOn_eq_div : ∀ {K : Type u_1} [inst : Field K] [inst_1 : CharZero K] (p : GaussParameters K) (n : ℕ),\n  Polynomial.eval p.c (ascPochhammer K n) ≠ 0 →\n    ordinaryHypergeometricCoefficientOn p n =\n      Polynomial.eval p.a (ascPochhammer K n) * Polynomial.eval p.b (ascPochhammer K n) /\n        (Polynomial.eval p.c (ascPochhammer K n) * ↑n.factorial)"
+external = ["AddGroupWithOne.toAddMonoidWithOne", "AddMonoidWithOne.toNatCast", "CharZero", "Classical.propDecidable", "CommSemiring.toSemiring", "Distrib.toMul", "DivInvMonoid.toDiv", "DivisionRing.toDivInvMonoid", "DivisionRing.toRing", "Eq", "Field", "Field.toDivisionRing", "Field.toSemifield", "HDiv.hDiv", "HMul.hMul", "MulZeroClass.toZero", "Nat", "Nat.cast", "Nat.factorial", "Ne", "OfNat.ofNat", "Polynomial.eval", "Ring.toAddGroupWithOne", "Semifield.toCommSemiring", "Zero.toOfNat0", "ascPochhammer", "instDistribOfSemiring", "instHDiv", "instHMul", "instMulZeroClassOfSemiring", "ite"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gauss-coefficients"]
+book_texts = ["[Admissibility and recurrence of Gauss coefficients] Let $K$ be a field of characteristic zero (for example $\\mathbb Q$, $\\mathbb R$ or $\\mathbb C$) and let $a,b,c\\in K$. If $c\\notin\\{0,-1,-2,\\ldots\\}$, then $(a,b,c)$ is admissible. Exchanging $a$ and $b$ preserves admissibility. If $a=-k$ or $b=-k$ for some $k\\in\\mathbb N$, the single condition $(c)_k\\ne0$ suffices for admissibility, since it implies $(c)_j\\ne0$ for every $0\\le j\\le k$. In particular, $c=-m$ is allowed whenever $m\\in\\mathbb N$ and $k\\le m$, since $(-m)_k\\ne0$. Now suppose $(a,b,c)$ is admissible. For $n\\in\\mathbb N$, a nonzero numerator $(a)_n(b)_n$ implies a nonzero denominator $(c)_n\\,n!$. Whenever $(c)_n\\ne0$, \\[ u_n(a,b;c)=\\frac{(a)_n(b)_n}{(c)_n\\,n!}. \\] If $(a)_n(b)_n=0$, then $u_n(a,b;c)=0$ even when $(c)_n=0$. If $ab=0$, all positive-degree coefficients vanish. If $ab\\ne0$, then $c\\ne0$, the shifted triple $(a+1,b+1,c+1)$ is admissible, and for every $n\\in\\mathbb N$, \\[ (n+1)u_{n+1}(a,b;c)=\\frac{ab}{c}\\,u_n(a+1,b+1;c+1). \\] Finally, for $n\\in\\mathbb N$, one of $-n/2$ and $(1-n)/2$ equals $-\\lfloor n/2\\rfloor$. Consequently, the triple \\[ \\left(-\\frac n2,\\frac{1-n}{2},c\\right) \\] is admissible whenever $(c)_{\\lfloor n/2\\rfloor}\\ne0$. Reference: \\cite[5.2.4, 15.2.1, 15.2.4--15.2.5, 15.5.1 and 18.5.10]{dlmf}."]
+
+[[statements]]
+name = "ordinaryHypergeometricCoefficientOn_eq_zero"
+fingerprint = "db3975f46c36d9cc02fdbaf32e71d6f256bfcaccc25cbc27ba28adf1cf7fc70b"
+rendered = "theorem ordinaryHypergeometricCoefficientOn_eq_zero : ∀ {K : Type u_1} [inst : Field K] [inst_1 : CharZero K] (p : GaussParameters K) (n : ℕ),\n  Polynomial.eval p.a (ascPochhammer K n) * Polynomial.eval p.b (ascPochhammer K n) = 0 →\n    ordinaryHypergeometricCoefficientOn p n = 0"
+external = ["AddGroupWithOne.toAddMonoidWithOne", "AddMonoidWithOne.toNatCast", "CharZero", "Classical.propDecidable", "CommSemiring.toSemiring", "Distrib.toMul", "DivInvMonoid.toDiv", "DivisionRing.toDivInvMonoid", "DivisionRing.toRing", "Eq", "Field", "Field.toDivisionRing", "Field.toSemifield", "HDiv.hDiv", "HMul.hMul", "MulZeroClass.toZero", "Nat", "Nat.cast", "Nat.factorial", "OfNat.ofNat", "Polynomial.eval", "Ring.toAddGroupWithOne", "Semifield.toCommSemiring", "Zero.toOfNat0", "ascPochhammer", "instDistribOfSemiring", "instHDiv", "instHMul", "instMulZeroClassOfSemiring", "ite"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gauss-coefficients"]
+book_texts = ["[Admissibility and recurrence of Gauss coefficients] Let $K$ be a field of characteristic zero (for example $\\mathbb Q$, $\\mathbb R$ or $\\mathbb C$) and let $a,b,c\\in K$. If $c\\notin\\{0,-1,-2,\\ldots\\}$, then $(a,b,c)$ is admissible. Exchanging $a$ and $b$ preserves admissibility. If $a=-k$ or $b=-k$ for some $k\\in\\mathbb N$, the single condition $(c)_k\\ne0$ suffices for admissibility, since it implies $(c)_j\\ne0$ for every $0\\le j\\le k$. In particular, $c=-m$ is allowed whenever $m\\in\\mathbb N$ and $k\\le m$, since $(-m)_k\\ne0$. Now suppose $(a,b,c)$ is admissible. For $n\\in\\mathbb N$, a nonzero numerator $(a)_n(b)_n$ implies a nonzero denominator $(c)_n\\,n!$. Whenever $(c)_n\\ne0$, \\[ u_n(a,b;c)=\\frac{(a)_n(b)_n}{(c)_n\\,n!}. \\] If $(a)_n(b)_n=0$, then $u_n(a,b;c)=0$ even when $(c)_n=0$. If $ab=0$, all positive-degree coefficients vanish. If $ab\\ne0$, then $c\\ne0$, the shifted triple $(a+1,b+1,c+1)$ is admissible, and for every $n\\in\\mathbb N$, \\[ (n+1)u_{n+1}(a,b;c)=\\frac{ab}{c}\\,u_n(a+1,b+1;c+1). \\] Finally, for $n\\in\\mathbb N$, one of $-n/2$ and $(1-n)/2$ equals $-\\lfloor n/2\\rfloor$. Consequently, the triple \\[ \\left(-\\frac n2,\\frac{1-n}{2},c\\right) \\] is admissible whenever $(c)_{\\lfloor n/2\\rfloor}\\ne0$. Reference: \\cite[5.2.4, 15.2.1, 15.2.4--15.2.5, 15.5.1 and 18.5.10]{dlmf}."]
+
+[[statements]]
+name = "ordinaryHypergeometricCoefficientOn_shift"
+fingerprint = "455d6906cb9516af45cb870cb2f016e05ea8cafcaad574940b0a7da08b8db90a"
+rendered = "theorem ordinaryHypergeometricCoefficientOn_shift : ∀ {K : Type u_1} [inst : Field K] [inst_1 : CharZero K] (p : GaussParameters K) (h : p.a * p.b ≠ 0) (n : ℕ),\n  (↑n + 1) * ordinaryHypergeometricCoefficientOn p (n + 1) =\n    p.a * p.b / p.c * ordinaryHypergeometricCoefficientOn (p.shift h) n"
+external = ["AddGroupWithOne.toAddMonoidWithOne", "AddMonoidWithOne.toNatCast", "AddMonoidWithOne.toOne", "CharZero", "Classical.propDecidable", "CommSemiring.toSemiring", "Distrib.toAdd", "Distrib.toMul", "DivInvMonoid.toDiv", "DivisionRing.toDivInvMonoid", "DivisionRing.toRing", "Eq", "Field", "Field.toDivisionRing", "Field.toSemifield", "HAdd.hAdd", "HDiv.hDiv", "HMul.hMul", "MulZeroClass.toZero", "Nat", "Nat.cast", "Nat.factorial", "Ne", "OfNat.ofNat", "One.toOfNat1", "Polynomial.eval", "Ring.toAddGroupWithOne", "Semifield.toCommSemiring", "Zero.toOfNat0", "ascPochhammer", "instAddNat", "instDistribOfSemiring", "instHAdd", "instHDiv", "instHMul", "instMulZeroClassOfSemiring", "instOfNatNat", "ite"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gauss-coefficients"]
+book_texts = ["[Admissibility and recurrence of Gauss coefficients] Let $K$ be a field of characteristic zero (for example $\\mathbb Q$, $\\mathbb R$ or $\\mathbb C$) and let $a,b,c\\in K$. If $c\\notin\\{0,-1,-2,\\ldots\\}$, then $(a,b,c)$ is admissible. Exchanging $a$ and $b$ preserves admissibility. If $a=-k$ or $b=-k$ for some $k\\in\\mathbb N$, the single condition $(c)_k\\ne0$ suffices for admissibility, since it implies $(c)_j\\ne0$ for every $0\\le j\\le k$. In particular, $c=-m$ is allowed whenever $m\\in\\mathbb N$ and $k\\le m$, since $(-m)_k\\ne0$. Now suppose $(a,b,c)$ is admissible. For $n\\in\\mathbb N$, a nonzero numerator $(a)_n(b)_n$ implies a nonzero denominator $(c)_n\\,n!$. Whenever $(c)_n\\ne0$, \\[ u_n(a,b;c)=\\frac{(a)_n(b)_n}{(c)_n\\,n!}. \\] If $(a)_n(b)_n=0$, then $u_n(a,b;c)=0$ even when $(c)_n=0$. If $ab=0$, all positive-degree coefficients vanish. If $ab\\ne0$, then $c\\ne0$, the shifted triple $(a+1,b+1,c+1)$ is admissible, and for every $n\\in\\mathbb N$, \\[ (n+1)u_{n+1}(a,b;c)=\\frac{ab}{c}\\,u_n(a+1,b+1;c+1). \\] Finally, for $n\\in\\mathbb N$, one of $-n/2$ and $(1-n)/2$ equals $-\\lfloor n/2\\rfloor$. Consequently, the triple \\[ \\left(-\\frac n2,\\frac{1-n}{2},c\\right) \\] is admissible whenever $(c)_{\\lfloor n/2\\rfloor}\\ne0$. Reference: \\cite[5.2.4, 15.2.1, 15.2.4--15.2.5, 15.5.1 and 18.5.10]{dlmf}."]
+
+[[statements]]
+name = "ordinaryHypergeometricCoefficientOn_succ_of_constant"
+fingerprint = "b895775b6ca2eabcbffee8de2e29333acacdf880997d9e2e73034bbce7403e7d"
+rendered = "theorem ordinaryHypergeometricCoefficientOn_succ_of_constant : ∀ {K : Type u_1} [inst : Field K] [inst_1 : CharZero K] (p : GaussParameters K),\n  p.a * p.b = 0 → ∀ (n : ℕ), ordinaryHypergeometricCoefficientOn p (n + 1) = 0"
+external = ["AddGroupWithOne.toAddMonoidWithOne", "AddMonoidWithOne.toNatCast", "CharZero", "Classical.propDecidable", "CommSemiring.toSemiring", "Distrib.toMul", "DivInvMonoid.toDiv", "DivisionRing.toDivInvMonoid", "DivisionRing.toRing", "Eq", "Field", "Field.toDivisionRing", "Field.toSemifield", "HAdd.hAdd", "HDiv.hDiv", "HMul.hMul", "MulZeroClass.toZero", "Nat", "Nat.cast", "Nat.factorial", "OfNat.ofNat", "Polynomial.eval", "Ring.toAddGroupWithOne", "Semifield.toCommSemiring", "Zero.toOfNat0", "ascPochhammer", "instAddNat", "instDistribOfSemiring", "instHAdd", "instHDiv", "instHMul", "instMulZeroClassOfSemiring", "instOfNatNat", "ite"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["thm:gauss-coefficients"]
+book_texts = ["[Admissibility and recurrence of Gauss coefficients] Let $K$ be a field of characteristic zero (for example $\\mathbb Q$, $\\mathbb R$ or $\\mathbb C$) and let $a,b,c\\in K$. If $c\\notin\\{0,-1,-2,\\ldots\\}$, then $(a,b,c)$ is admissible. Exchanging $a$ and $b$ preserves admissibility. If $a=-k$ or $b=-k$ for some $k\\in\\mathbb N$, the single condition $(c)_k\\ne0$ suffices for admissibility, since it implies $(c)_j\\ne0$ for every $0\\le j\\le k$. In particular, $c=-m$ is allowed whenever $m\\in\\mathbb N$ and $k\\le m$, since $(-m)_k\\ne0$. Now suppose $(a,b,c)$ is admissible. For $n\\in\\mathbb N$, a nonzero numerator $(a)_n(b)_n$ implies a nonzero denominator $(c)_n\\,n!$. Whenever $(c)_n\\ne0$, \\[ u_n(a,b;c)=\\frac{(a)_n(b)_n}{(c)_n\\,n!}. \\] If $(a)_n(b)_n=0$, then $u_n(a,b;c)=0$ even when $(c)_n=0$. If $ab=0$, all positive-degree coefficients vanish. If $ab\\ne0$, then $c\\ne0$, the shifted triple $(a+1,b+1,c+1)$ is admissible, and for every $n\\in\\mathbb N$, \\[ (n+1)u_{n+1}(a,b;c)=\\frac{ab}{c}\\,u_n(a+1,b+1;c+1). \\] Finally, for $n\\in\\mathbb N$, one of $-n/2$ and $(1-n)/2$ equals $-\\lfloor n/2\\rfloor$. Consequently, the triple \\[ \\left(-\\frac n2,\\frac{1-n}{2},c\\right) \\] is admissible whenever $(c)_{\\lfloor n/2\\rfloor}\\ne0$. Reference: \\cite[5.2.4, 15.2.1, 15.2.4--15.2.5, 15.5.1 and 18.5.10]{dlmf}."]
+
+[[statements]]
+name = "ordinaryHypergeometricOn"
+fingerprint = "439be9bd00f3d9da86eee91e0be53bacf9b4ce8f4a509833716fb0f8054dc90e"
+rendered = "definition ordinaryHypergeometricOn : {K : Type u_1} → [inst : RCLike K] → (p : GaussParameters K) → GaussSeriesPoint p → K\n:= fun {K} [RCLike K] p z => ⋯.choose"
+external = ["AddGroupWithOne.toAddMonoidWithOne", "AddMonoidWithOne.toNatCast", "CharZero", "Classical.propDecidable", "CommSemiring.toSemiring", "DenselyNormedField.toNormedField", "Distrib.toMul", "DivInvMonoid.toDiv", "DivisionRing.toDivInvMonoid", "DivisionRing.toRing", "Eq", "Exists", "Exists.choose", "Field", "Field.toDivisionRing", "Field.toSemifield", "Filter.Tendsto", "Filter.atTop", "Finset.range", "Finset.sum", "HDiv.hDiv", "HMul.hMul", "HPow.hPow", "Monoid.toNPow", "MulZeroClass.toZero", "NPow.toPow", "Nat", "Nat.cast", "Nat.factorial", "Nat.instPreorder", "NormedCommRing.toSeminormedCommRing", "NormedField.toField", "NormedField.toNormedCommRing", "OfNat.ofNat", "Polynomial.eval", "PseudoMetricSpace.toUniformSpace", "RCLike", "RCLike.charZero_rclike", "RCLike.toDenselyNormedField", "Ring.toAddGroupWithOne", "Semifield.toCommSemiring", "SeminormedCommRing.toSeminormedRing", "SeminormedRing.toPseudoMetricSpace", "Semiring.toAddCommMonoid", "Semiring.toMonoid", "Subtype", "Subtype.val", "UniformSpace.toTopologicalSpace", "Zero.toOfNat0", "ascPochhammer", "instDistribOfSemiring", "instHDiv", "instHMul", "instHPow", "instMulZeroClassOfSemiring", "ite", "nhds"]
+mathlib_commit = "ade5dcd9754acef23d0e35968bff5c0c0c8acc76"
+toolchain = "leanprover/lean4:v4.35.0-rc4"
+git_commit = "fa7213fbba9d4f704878381b4896ad73ea3c3435"
+reviewer = "Timon S. Gutleb"
+date = "2027-01-02"
+book_nodes = ["def:ordinary-hypergeometric"]
+book_texts = ["[Ordinary hypergeometric function] Let $K=\\mathbb R$ or $\\mathbb C$, and let $(a,b,c)\\in K^3$ be admissible. For $z\\in K$, write \\[ S_N(z)=\\sum_{n=0}^{N-1}u_n(a,b;c)\\,z^n, \\] where the coefficients are those of Definition~\\ref{def:gauss-coefficients}. Define the Gauss hypergeometric function by \\[ {}_2F_1(a,b;c;z)=\\lim_{N\\to\\infty}S_N(z) \\] on precisely the set of $z\\in K$ for which this limit exists. Reference: \\cite[15.2.1, 15.2.4--15.2.5]{dlmf}."]
 
 [[groups]]
 members = ["def:open-domain-iterated-derivative", "thm:open-domain-iterated-derivative", "def:open-domain-derivative-value"]

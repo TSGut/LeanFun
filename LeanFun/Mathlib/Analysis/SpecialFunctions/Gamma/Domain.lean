@@ -22,23 +22,24 @@ abbrev GammaPoint := {z : ℂ // ∀ n : ℕ, z ≠ -(n : ℂ)}
 /-- The Gamma function on the complex plane with its poles removed (DLMF 5.2.1 and 5.5.1). -/
 def GammaOn (z : GammaPoint) : ℂ := Gamma z.val
 
-/-- The right half-plane is contained in the classical Gamma domain. -/
+/-- The open right half-plane lies in the domain of Gamma (DLMF §5.2(i)). -/
 def GammaPoint.ofRePos (z : ℂ) (hz : 0 < z.re) : GammaPoint := by
   refine ⟨z, fun n he ↦ ?_⟩
   have h := congrArg Complex.re he
   simp only [neg_re, natCast_re] at h
   linarith [Nat.cast_nonneg (α := ℝ) n]
 
-/-- Shifting a non-pole by a natural number remains in the classical domain. -/
+/-- Adding a natural number preserves the pole-free domain of Gamma (DLMF §5.2(i)). -/
 def GammaPoint.addNat (z : GammaPoint) (n : ℕ) : GammaPoint := by
   refine ⟨z.val + n, fun m he ↦ z.property (m + n) ?_⟩
   push_cast
   linear_combination he
 
+/-- The shift on the Gamma domain acts by addition in ℂ (cf. DLMF 5.2.5). -/
 @[simp] theorem GammaPoint.addNat_val (z : GammaPoint) (n : ℕ) :
     (z.addNat n).val = z.val + n := rfl
 
-/-- A natural shift takes every classical argument into the Euler half-plane. -/
+/-- A natural shift puts any non-pole in the half-plane of Euler’s integral (DLMF 5.2.1). -/
 theorem GammaPoint.exists_positive_shift (z : GammaPoint) :
     ∃ n : ℕ, 0 < (z.val + n).re := by
   obtain ⟨n, hn⟩ := exists_nat_gt (-z.val.re)
@@ -46,13 +47,13 @@ theorem GammaPoint.exists_positive_shift (z : GammaPoint) :
   simp only [add_re, natCast_re]
   linarith
 
-/-- The classical normalization at one. -/
+/-- The Gamma function takes the value one at one (DLMF 5.4.1). -/
 theorem GammaOn_one : GammaOn (GammaPoint.ofRePos 1 (by simp)) = 1 := Gamma_one
 
-/-- Gamma has no zeros on its classical domain. -/
+/-- Gamma has no zeros on its classical domain (DLMF §5.2(i)). -/
 theorem GammaOn_ne_zero (z : GammaPoint) : GammaOn z ≠ 0 := Gamma_ne_zero z.property
 
-/-- Euler's integral is integrable and equals the classical Gamma value. -/
+/-- For positive real part, Euler’s integral converges absolutely to Gamma (DLMF 5.2.1). -/
 theorem GammaOn_euler (z : GammaPoint) (hz : 0 < z.val.re) :
     Integrable (fun t : Ioi (0 : ℝ) ↦ (Real.exp (-t.val) : ℂ) * (t.val : ℂ) ^ (z.val - 1)) (Measure.comap Subtype.val volume) ∧
     GammaOn z = ∫ t : Ioi (0 : ℝ), (Real.exp (-t.val) : ℂ) * (t.val : ℂ) ^ (z.val - 1) ∂Measure.comap Subtype.val volume := by
@@ -62,18 +63,19 @@ theorem GammaOn_euler (z : GammaPoint) (hz : 0 < z.val.re) :
     exact (integral_subtype_comap (s := Ioi (0 : ℝ)) measurableSet_Ioi
       (fun t : ℝ ↦ (Real.exp (-t) : ℂ) * (t : ℂ) ^ (z.val - 1))).symm
 
-/-- The functional equation involves only genuine Gamma values. -/
+/-- The Gamma recurrence on the pole-free domain (DLMF 5.5.1). -/
 theorem GammaOn_add_one (z : GammaPoint) :
     GammaOn (z.addNat 1) = z.val * GammaOn z := by
   simpa only [GammaOn, GammaPoint.addNat_val, Nat.cast_one] using
     Gamma_add_one z.val (by simpa using z.property 0)
 
-/-- The shifted Gamma ratio equals the ascending Pochhammer polynomial. -/
+/-- The shifted Gamma ratio equals the rising factorial (DLMF 5.2.5). -/
 theorem GammaOn_add_nat_div (z : GammaPoint) (n : ℕ) :
     GammaOn (z.addNat n) / GammaOn z = (ascPochhammer ℂ n).eval z.val :=
   Gamma_add_nat_div_Gamma_eq z.val z.property
 
-/-- Every non-pole is characterized by a shifted convergent Euler integral. -/
+/-- After any shift into the right half-plane, Euler’s integral divided by the nonzero rising
+factorial gives the original Gamma value (DLMF 5.2.1 and 5.2.5). -/
 theorem GammaOn_euler_shift (z : GammaPoint) (n : ℕ) (hn : 0 < (z.val + n).re) :
     (ascPochhammer ℂ n).eval z.val ≠ 0 ∧
     Integrable (fun t : Ioi (0 : ℝ) ↦ (Real.exp (-t.val) : ℂ) *
@@ -102,22 +104,22 @@ abbrev GammaPoint := {x : ℝ // ∀ n : ℕ, x ≠ -(n : ℝ)}
 /-- The real Gamma function on its classical domain (DLMF 5.2.1 and 5.5.1). -/
 def GammaOn (x : GammaPoint) : ℝ := Gamma x.val
 
-/-- Positive reals are in the classical Gamma domain. -/
+/-- Positive reals lie in the domain of Gamma (DLMF §5.2(i)). -/
 def GammaPoint.ofPos (x : ℝ) (hx : 0 < x) : GammaPoint :=
   ⟨x, fun n h ↦ by linarith [Nat.cast_nonneg (α := ℝ) n]⟩
 
-/-- A real non-pole gives a complex non-pole. -/
+/-- The real Gamma domain embeds in the complex Gamma domain (DLMF §5.2(i)). -/
 def GammaPoint.toComplex (x : GammaPoint) : Complex.GammaPoint := by
   refine ⟨x.val, fun n h ↦ x.property n ?_⟩
   exact_mod_cast h
 
-/-- Real Gamma has no zeros on its classical domain. -/
+/-- Real Gamma has no zeros on its classical domain (DLMF §5.2(i)). -/
 theorem GammaOn_ne_zero (x : GammaPoint) : GammaOn x ≠ 0 := Gamma_ne_zero x.property
 
-/-- Positive inputs have positive Gamma value. -/
+/-- Gamma is positive on the positive real axis by Euler’s integral (DLMF 5.2.1). -/
 theorem GammaOn_pos (x : GammaPoint) (hx : 0 < x.val) : 0 < GammaOn x := Gamma_pos_of_pos hx
 
-/-- The real Euler integral uses only positive real powers and is integrable. -/
+/-- For positive real arguments, Euler’s integral converges absolutely to Gamma (DLMF 5.2.1). -/
 theorem GammaOn_euler (x : GammaPoint) (hx : 0 < x.val) :
     Integrable (fun t : Ioi (0 : ℝ) ↦ exp (-t.val) * t.val ^ (x.val - 1)) (Measure.comap Subtype.val volume) ∧
     GammaOn x = ∫ t : Ioi (0 : ℝ), exp (-t.val) * t.val ^ (x.val - 1) ∂Measure.comap Subtype.val volume := by
@@ -127,7 +129,7 @@ theorem GammaOn_euler (x : GammaPoint) (hx : 0 < x.val) :
     exact (integral_subtype_comap (s := Ioi (0 : ℝ)) measurableSet_Ioi
       (fun t : ℝ ↦ exp (-t) * t ^ (x.val - 1))).symm
 
-/-- Real and complex Gamma agree on real non-poles. -/
+/-- Real and complex Gamma agree on real non-poles (DLMF 5.2.1 and 5.5.1). -/
 theorem GammaOn_toComplex (x : GammaPoint) :
     Complex.GammaOn x.toComplex = (GammaOn x : ℂ) := Complex.Gamma_ofReal x.val
 
@@ -144,13 +146,13 @@ def reciprocalGamma (z : ℂ) : ℂ := by
   exact if h : ∀ n : ℕ, z ≠ -(n : ℂ) then (GammaOn ⟨z, h⟩)⁻¹ else 0
 
 
-/-- The reciprocal is an actual multiplicative inverse at every non-pole. -/
+/-- Reciprocal Gamma is the multiplicative inverse of Gamma at each non-pole (DLMF §5.2(i)). -/
 theorem reciprocalGamma_mul_GammaOn (z : GammaPoint) : reciprocalGamma z.val * GammaOn z = 1 := by
   classical
   rw [reciprocalGamma, dite_eq_left z.property]
   exact inv_mul_cancel₀ (GammaOn_ne_zero z)
 
-/-- The entire reciprocal has precisely the nonpositive integers as zeros. -/
+/-- The zeros of reciprocal Gamma are exactly the nonpositive integers (DLMF §5.2(i)). -/
 theorem reciprocalGamma_eq_zero_iff (z : ℂ) :
     reciprocalGamma z = 0 ↔ ∃ n : ℕ, z = -(n : ℂ) := by
   classical
@@ -191,7 +193,7 @@ private theorem shifted_reciprocal (n : ℕ) (z : ℂ) (hz : 0 < (z+n).re) :
       (ascPochhammer_eval_eq_zero_iff n z).mpr ⟨k,hkn,by rw [hk,neg_neg]⟩
     rw [hP,zero_div]
 
-/-- Reciprocal Gamma is complex differentiable everywhere, including its zeros. -/
+/-- Reciprocal Gamma is entire, including at its zeros (DLMF §5.2(i)). -/
 theorem differentiable_reciprocalGamma : Differentiable ℂ reciprocalGamma := by
   intro z
   obtain ⟨n,hn⟩ := exists_nat_gt (-z.re)

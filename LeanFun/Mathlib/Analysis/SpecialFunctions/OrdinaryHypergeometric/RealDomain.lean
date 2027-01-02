@@ -8,7 +8,7 @@ public import LeanFun.Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric.D
 public import Mathlib.Analysis.Complex.Basic
 /-! # Real and complex classical Gauss values
 Natural-order convergence preserves conditional and terminating cases.
-Reference: DLMF 15.2.1, 15.2.4--5.
+See DLMF 15.2.1 and 15.2.4–15.2.5.
 -/
 @[expose] public noncomputable section
 open Polynomial Filter
@@ -20,7 +20,7 @@ private theorem ofReal_pochhammer (a : ℝ) (n : ℕ) :
   | zero => simp
   | succ n ih => simp [ascPochhammer_succ_eval, ih]
 
-/-- Real admissible parameters remain admissible over the complex numbers. -/
+/-- Real admissible Gauss parameters remain admissible over ℂ (cf. DLMF 15.2.1 and 15.2.5). -/
 def toComplex (p : GaussParameters ℝ) : GaussParameters ℂ :=
   ⟨p.a, p.b, p.c, fun n hc ↦ by
     have hc' : (ascPochhammer ℝ n).eval p.c = 0 := by
@@ -29,7 +29,7 @@ def toComplex (p : GaussParameters ℝ) : GaussParameters ℂ :=
     have h := congrArg Complex.ofReal (p.denominator n hc')
     simpa only [Complex.ofReal_mul, ofReal_pochhammer, Complex.ofReal_zero] using h⟩
 
-/-- Embedding real data commutes with every classical Gauss coefficient. -/
+/-- Embedding ℝ in ℂ preserves the Gauss coefficients (DLMF 15.2.1 and 15.2.4–15.2.5). -/
 theorem coefficient_toComplex (p : GaussParameters ℝ) (n : ℕ) :
     ordinaryHypergeometricCoefficientOn p.toComplex n =
       ((ordinaryHypergeometricCoefficientOn p n : ℝ) : ℂ) := by
@@ -41,7 +41,7 @@ theorem coefficient_toComplex (p : GaussParameters ℝ) (n : ℕ) :
 
 end GaussParameters
 
-/-- Real natural-order convergence gives complex natural-order convergence. -/
+/-- Convergence of the real Gauss series (DLMF 15.2.1) in index order implies convergence in ℂ. -/
 def GaussSeriesPoint.toComplex (p : GaussParameters ℝ) (z : GaussSeriesPoint p) :
     GaussSeriesPoint p.toComplex := by
   refine ⟨(z.val : ℂ), ((ordinaryHypergeometricOn p z : ℝ) : ℂ), ?_⟩
@@ -50,7 +50,8 @@ def GaussSeriesPoint.toComplex (p : GaussParameters ℝ) (z : GaussSeriesPoint p
   simpa only [Function.comp_def, Complex.ofReal_sum, Complex.ofReal_mul,
     Complex.ofReal_pow, GaussParameters.coefficient_toComplex] using h
 
-/-- Real and complex classical Gauss values agree, including conditional and terminating sums. -/
+/-- The real and complex Gauss sums agree, including conditional convergence and termination
+(DLMF 15.2.1 and 15.2.4–15.2.5). -/
 theorem Complex.ofReal_ordinaryHypergeometric (p : GaussParameters ℝ)
     (z : GaussSeriesPoint p) :
     ((ordinaryHypergeometricOn p z : ℝ) : ℂ) =

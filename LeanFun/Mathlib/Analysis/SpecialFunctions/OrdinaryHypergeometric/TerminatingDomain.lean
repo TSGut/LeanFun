@@ -7,7 +7,7 @@ module
 public import LeanFun.Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric.Domain
 /-! # Finite admissibility for terminating Gauss parameters
 Only denominator factors before termination are required. Quadratic numerator
-pairs terminate at the half-degree. References: DLMF15.2.4--5 and18.5.10.
+pairs terminate at the half-degree (DLMF 15.2.4–15.2.5 and 18.5.10).
 -/
 @[expose] public noncomputable section
 open Polynomial Filter
@@ -15,7 +15,7 @@ open scoped Topology
 section Parameters
 variable {K : Type*} [Field K]
 
-/-- Finite denominator admissibility passes to every lower coefficient. -/
+/-- If a rising factorial is nonzero, so are all its shorter products (DLMF 5.2.4). -/
 theorem GaussParameters.pochhammer_ne_zero_of_le (c : K) {k n : ℕ}
     (hc : (ascPochhammer K k).eval c ≠ 0) (hn : n ≤ k) :
     (ascPochhammer K n).eval c ≠ 0 := by
@@ -27,7 +27,8 @@ theorem GaussParameters.pochhammer_ne_zero_of_le (c : K) {k n : ℕ}
 
 variable [CharZero K]
 
-/-- A finite nonzero Pochhammer factor certifies either terminating numerator. -/
+/-- When either numerator parameter is `-k`, a nonzero rising factorial of order `k` in the
+denominator suffices for admissibility (DLMF 5.2.4 and 15.2.4–15.2.5). -/
 def GaussParameters.ofTerminating (a b c : K) (k : ℕ)
     (hk : a = -(k : K) ∨ b = -(k : K))
     (hc : (ascPochhammer K k).eval c ≠ 0) : GaussParameters K :=
@@ -44,7 +45,8 @@ end Parameters
 
 section QuadraticParameters
 variable {K : Type*} [Field K] [CharZero K]
-/-- One of the quadratic numerator parameters terminates at the half-degree. -/
+/-- One of `-n/2` and `(1-n)/2` is the negative of the integer part of `n/2`, as in
+the Gegenbauer expansion of DLMF 18.5.10. -/
 theorem GaussParameters.quadratic_terminates (n : ℕ) :
     -(n : K) / 2 = -((n / 2 : ℕ) : K) ∨
       (1 - (n : K)) / 2 = -((n / 2 : ℕ) : K) := by
@@ -60,19 +62,21 @@ theorem GaussParameters.quadratic_terminates (n : ℕ) :
     rw [hn]
     ring
 
-/-- Quadratic terminating data require exactly the finite nonzero denominator factors. -/
+/-- Admissible parameters for the terminating Gauss series with numerators `-n/2` and `(1-n)/2`
+(DLMF 15.2.4–15.2.5 and 18.5.10). -/
 def GaussParameters.quadratic (n : ℕ) (c : K)
     (hc : (ascPochhammer K (n / 2)).eval c ≠ 0) : GaussParameters K :=
   .ofTerminating (-(n : K) / 2) ((1 - (n : K)) / 2) c (n / 2)
     (quadratic_terminates n) hc
 
-/-- The certified quadratic parameter object has a terminating numerator. -/
+/-- One numerator of the quadratic Gauss series forces termination by degree `n / 2` (natural
+number division, cf. DLMF 18.5.10). -/
 theorem GaussParameters.quadratic_has_termination (n : ℕ) (c : K)
     (hc : (ascPochhammer K (n / 2)).eval c ≠ 0) :
     (quadratic n c hc).a = -((n / 2 : ℕ) : K) ∨
       (quadratic n c hc).b = -((n / 2 : ℕ) : K) := quadratic_terminates n
 
-/-- A negative integer denominator is nonzero through its finite admissible range. -/
+/-- The rising factorial of `-m` is nonzero through order `m` (DLMF 5.2.4). -/
 theorem GaussParameters.pochhammer_neg_nat_ne_zero (m k : ℕ) (hk : k ≤ m) :
     (ascPochhammer K k).eval (-(m : K)) ≠ 0 := by
   intro hz

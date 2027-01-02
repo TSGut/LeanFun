@@ -551,29 +551,28 @@ Gamma functions give the normalization constants of the classical families. Term
 
 \section{Gamma and reciprocal Gamma}\label{sec:textbook-special-functions-gamma}
 
-Write $(a)_0=1$ and $(a)_n=a(a+1)\cdots(a+n-1)$ for the rising factorial. The Gamma recurrence relates this finite product to ratios of Gamma values.
+The rising factorial involves only sums and products. For example,
+$(a)_3=a(a+1)(a+2)$. We can therefore work in a \emph{semiring}, where
+we have $0$, $1$, addition and multiplication, without requiring subtraction
+or division. Familiar examples include $\mathbb N$, $\mathbb R$ and $\mathbb C$.
 
-\begin{readinggroup}{gamma-domain}
-\begin{readingtext}
-\textbf{The Gamma function away from its poles.}
-For $z\in D=\mathbb C\setminus\{0,-1,-2,\ldots\}$, put
-$N=\lfloor\max(1-\Re z,0)\rfloor$ and set (\ref{def:gamma-function})
+\begin{definition}[Rising factorial]
+\label{def:rising-factorial}
+\lean{ascPochhammer}\mathlibok
+Let $S$ be a semiring. For $n\in\mathbb N$, define the rising factorial
+polynomial $(X)_n\in S[X]$ by
 \[
- \Gamma(z)=\frac{1}{(z)_N}\int_0^\infty e^{-t}t^{z+N-1}\,dt .
+ (X)_0=1,\qquad (X)_n=\prod_{j=0}^{n-1}(X+j)\quad(n\ge 1).
 \]
-The power uses the real logarithm for $t>0$. Any natural shift with
-$\Re(z+N)>0$ gives a convergent integral, a nonzero denominator
-and the same value. Gamma never vanishes on $D$, $\Gamma(1)=1$ and
-for every natural $k$,
-\[
- \Gamma(z+1)=z\Gamma(z),\qquad \Gamma(z+k)/\Gamma(z)=(z)_k .
-\]
-On real non-poles we take the real restriction. For $x>0$ the unshifted
-Euler integral gives $\Gamma(x)>0$ (\ref{thm:gamma-function}).
-\end{readingtext}
+For $a\in S$, write $(a)_n$ for its value at $a$.
+
+Reference: \cite[5.2.4]{dlmf}.
+\end{definition}
+
+The Gamma recurrence relates this finite product to ratios of Gamma values.
 
 \begin{definition}[Gamma on its classical domain]
-\label{def:gamma-function}
+\label{def:gamma-function}\uses{def:rising-factorial}
 \lean{Complex.GammaPoint, Complex.GammaOn, Real.GammaPoint, Real.GammaOn}\leanok
 Let $D=\mathbb C\setminus\{0,-1,-2,\ldots\}$. For $z\in D$, let
 $N=\lfloor\max(1-\Re z,0)\rfloor$ and define
@@ -590,22 +589,44 @@ Reference: \cite[5.2.1, 5.5.1]{dlmf}.
 \begin{theorem}[Gamma characterisation on the pole-free domain]
 \label{thm:gamma-function}\uses{def:gamma-function}
 \lean{Complex.GammaPoint.ofRePos, Complex.GammaPoint.addNat, Complex.GammaPoint.addNat_val, Complex.GammaPoint.exists_positive_shift, Complex.GammaOn_one, Complex.GammaOn_ne_zero, Complex.GammaOn_euler, Complex.GammaOn_add_one, Complex.GammaOn_add_nat_div, Complex.GammaOn_euler_shift, Real.GammaPoint.ofPos, Real.GammaPoint.toComplex, Real.GammaOn_ne_zero, Real.GammaOn_pos, Real.GammaOn_euler, Real.GammaOn_toComplex}\leanok
-Every $z\in D$ admits a natural shift into the right half-plane. For every
-such shift, the displayed Euler integral is integrable, $(z)_N\ne0$, and
-the formula gives the same value $\Gamma(z)$. Gamma never vanishes on $D$,
-$\Gamma(1)=1$, and
+Let
+\[
+ D=\mathbb C\setminus\{0,-1,-2,\ldots\}.
+\]
+The open right half-plane is contained in $D$, and $z+n\in D$ for every
+$z\in D$ and $n\in\mathbb N$.
+
+For every $z\in D$, there exists $N\in\mathbb N$ such that $\Re(z+N)>0$.
+For every such $N$, the rising factorial $(z)_N$ is nonzero, the following
+integral converges absolutely, and
+\[
+ \Gamma(z)=\frac{1}{(z)_N}\int_0^\infty e^{-t}t^{z+N-1}\,dt.
+\]
+In particular, for $\Re z>0$,
+\[
+ \Gamma(z)=\int_0^\infty e^{-t}t^{z-1}\,dt.
+\]
+
+The Gamma function has no zeros on $D$, satisfies $\Gamma(1)=1$, and obeys
+the functional equations
 \[
  \Gamma(z+1)=z\Gamma(z),\qquad
- \frac{\Gamma(z+N)}{\Gamma(z)}=(z)_N.
+ \frac{\Gamma(z+n)}{\Gamma(z)}=(z)_n
 \]
-The right half-plane and all natural shifts of $D$ lie in $D$.
-For real $x>0$, the real Euler integral is integrable and equals
-$\Gamma(x)>0$; the real and complex values agree on real non-poles.
+for every $z\in D$ and $n\in\mathbb N$.
+
+The real Gamma function is nonzero throughout its domain and agrees there
+with the restriction of the complex Gamma function. For every real $x>0$,
+the Euler integral converges absolutely and
+\[
+ \Gamma(x)=\int_0^\infty e^{-t}t^{x-1}\,dt>0.
+\]
+
+Reference: \cite[\S5.2(i), 5.2.5 and 5.5.1]{dlmf}.
 \end{theorem}
 \begin{proof}
 \leanok
 \end{proof}
-\end{readinggroup}
 
 \begin{readinggroup}{reciprocal-gamma}
 \begin{readingtext}
@@ -638,7 +659,14 @@ $0,-1,-2,\ldots$, and $G(z)\Gamma(z)=1$ for every $z\in D$.
 
 \section{The Gauss series}\label{sec:textbook-special-functions-gauss}
 
-The coefficient definition includes terminating series. Its parameter condition ensures that every nonzero term has a nonzero denominator.
+We first define the coefficients of the Gauss series over a field $K$ of
+\emph{characteristic zero}, for example $\mathbb Q$, $\mathbb R$ or $\mathbb C$.
+Characteristic zero means that adding $1$ to itself any positive number of
+times never gives $0$. In particular, every factorial $n!$ is nonzero in
+$K$, so division by $n!$ is always possible.
+
+For real or complex parameters we then define the value of the series
+wherever it converges.
 
 \begin{readinggroup}{gauss-series}
 \begin{readingtext}
@@ -660,31 +688,71 @@ and values, even for conditionally convergent series (\ref{thm:ordinary-hypergeo
 \end{readingtext}
 
 \begin{definition}[Admissible Gauss coefficients]
-\label{def:gauss-coefficients}
+\label{def:gauss-coefficients}\uses{def:rising-factorial}
 \lean{GaussParameters,ordinaryHypergeometricCoefficientOn}\leanok
-Over a field of characteristic zero, call $(a,b,c)$ admissible when
-$(c)_n=0$ implies $(a)_n(b)_n=0$ for every $n\ge0$. Its classical Gauss
-coefficient is zero after numerator termination; otherwise it is
+Let $K$ be a field of characteristic zero. In the formal Gauss hypergeometric series
 \[
- u_n=\frac{(a)_n(b)_n}{(c)_n n!}.
+ {}_2F_1(a,b;c;z)=\sum_{n=0}^{\infty}u_n(a,b;c)\,z^n,
 \]
- In a terminating case,
-termination is taken before any later denominator pole; this includes coincident
-terminating parameters.
+$a,b\in K$ are the numerator parameters and $c\in K$ is the denominator
+parameter. Call $(a,b,c)$ \emph{admissible} if,
+for every $n\in\mathbb N$,
+\[
+ (c)_n=0\quad\Longrightarrow\quad(a)_n(b)_n=0.
+\]
+For an admissible triple, define the coefficient of $z^n$ in this series by
+\[
+ u_n(a,b;c)=
+ \begin{cases}
+  0,& (a)_n(b)_n=0,\\[4pt]
+  \displaystyle\frac{(a)_n(b)_n}{(c)_n\,n!},& \text{otherwise}.
+ \end{cases}
+\]
+The first case applies even when $(c)_n=0$. We do not cancel coincident
+numerator and denominator parameters before applying this rule.
 
 Reference: \cite[15.2.1, 15.2.4--15.2.6]{dlmf}.
 \end{definition}
 
+\rvnote{def:gauss-coefficients}{
+\textbf{Example.} Take $a=c=-2$ and $b=1$ over $\mathbb C$. Since $(1)_n=n!$ and
+\[
+ (-2)_0=1,\qquad (-2)_1=-2,\qquad (-2)_2=2,\qquad
+ (-2)_n=0\quad(n\ge 3),
+\]
+the first three coefficients are all $1$. From $n=3$ onwards both numerator
+and denominator vanish, so we set $u_n=0$. Thus
+\[
+ {}_2F_1(-2,1;-2;z)=1+z+z^2.
+\]
+Cancelling the common factor $(a)_n=(c)_n$ before setting $a=c=-2$
+would instead give the geometric series
+\[
+ \sum_{n=0}^{\infty}z^n=\frac{1}{1-z}\qquad (|z|<1).
+\]
+}
+
 \begin{definition}[Ordinary hypergeometric function]
 \label{def:ordinary-hypergeometric}\uses{def:gauss-coefficients}
 \lean{GaussSeriesPoint,ordinaryHypergeometricOn}\leanok
-For admissible real or complex parameters, the classical Gauss series is
-\[{}_2F_1(a,b;c;z)=\sum_{n=0}^{\infty}u_n z^n.\]
-Its argument domain consists exactly of the points where the partial sums in
-increasing natural index converge. Its value is their unique limit.  The domain contains only arguments where these partial sums converge.
+Let $K=\mathbb R$ or $\mathbb C$, and let $(a,b,c)\in K^3$ be admissible.
+For $z\in K$, write
+\[
+ S_N(z)=\sum_{n=0}^{N-1}u_n(a,b;c)\,z^n,
+\]
+where the coefficients are those of Definition~\ref{def:gauss-coefficients}.
+Define the Gauss hypergeometric function by
+\[
+ {}_2F_1(a,b;c;z)=\lim_{N\to\infty}S_N(z)
+\]
+on precisely the set of $z\in K$ for which this limit exists.
 
 Reference: \cite[15.2.1, 15.2.4--15.2.5]{dlmf}.
 \end{definition}
+
+\rvnote{def:ordinary-hypergeometric}{This definition includes conditional
+convergence and terminating series. It does not extend the function by
+analytic continuation beyond the domain of convergence.}
 
 \begin{theorem}[Characterisation of classical Gauss values]
 \label{thm:ordinary-hypergeometric}\uses{def:ordinary-hypergeometric,thm:gauss-coefficients}
@@ -738,28 +806,50 @@ Reference: \cite[15.2.1, 15.5.1, 15.10.1]{dlmf}.
 
 \begin{supporting}[Admissible parameters and coefficient recurrences]
 
-\begin{theorem}[Characterisation of admissible Gauss coefficients]
+\begin{theorem}[Admissibility and recurrence of Gauss coefficients]
 \label{thm:gauss-coefficients}\uses{def:gauss-coefficients}
 \lean{GaussParameters.denominator_ne_zero,ordinaryHypergeometricCoefficientOn_eq_zero,ordinaryHypergeometricCoefficientOn_eq_div,GaussParameters.ofNoPole,GaussParameters.ofTerminatingRight,GaussParameters.swap,GaussParameters.ofTerminatingLeft,GaussParameters.c_ne_zero,GaussParameters.shift,ordinaryHypergeometricCoefficientOn_succ_of_constant,ordinaryHypergeometricCoefficientOn_shift,GaussParameters.pochhammer_ne_zero_of_le,GaussParameters.ofTerminating,GaussParameters.quadratic_terminates,GaussParameters.quadratic,GaussParameters.quadratic_has_termination,GaussParameters.pochhammer_neg_nat_ne_zero}\leanok
-A denominator parameter outside $\{0,-1,-2,\ldots\}$ always gives admissible
-parameters. If a numerator is $-k$, nonvanishing denominators through degree $k$
-suffice; exchanging numerator parameters preserves admissibility. Nonzero
-numerator coefficients have nonzero denominators and are the displayed quotients.
-If $ab=0$, all positive-degree coefficients vanish. If $ab\ne0$, then $c\ne0$,
-$(a+1,b+1,c+1)$ is admissible, and
+Let $K$ be a field of characteristic zero (for example $\mathbb Q$,
+$\mathbb R$ or $\mathbb C$) and let $a,b,c\in K$.
+If $c\notin\{0,-1,-2,\ldots\}$, then $(a,b,c)$ is admissible.
+Exchanging $a$ and $b$ preserves admissibility.
+
+If $a=-k$ or $b=-k$ for some $k\in\mathbb N$, the single condition
+$(c)_k\ne0$ suffices for admissibility, since it implies $(c)_j\ne0$
+for every $0\le j\le k$. In particular, $c=-m$ is allowed whenever
+$m\in\mathbb N$ and $k\le m$, since $(-m)_k\ne0$.
+
+Now suppose $(a,b,c)$ is admissible. For $n\in\mathbb N$, a nonzero numerator
+$(a)_n(b)_n$ implies a nonzero denominator $(c)_n\,n!$. Whenever $(c)_n\ne0$,
 \[
- (n+1)u_{n+1}(a,b;c)=\frac{ab}{c}u_n(a+1,b+1;c+1).
+ u_n(a,b;c)=\frac{(a)_n(b)_n}{(c)_n\,n!}.
+\]
+If $(a)_n(b)_n=0$, then $u_n(a,b;c)=0$ even when $(c)_n=0$.
+
+If $ab=0$, all positive-degree coefficients vanish.
+If $ab\ne0$, then $c\ne0$, the shifted triple $(a+1,b+1,c+1)$
+is admissible, and for every $n\in\mathbb N$,
+\[
+ (n+1)u_{n+1}(a,b;c)=\frac{ab}{c}\,u_n(a+1,b+1;c+1).
 \]
 
-Nonvanishing of $(c)_k$ implies nonvanishing of $(c)_j$ for $j\le k$, so a
-single finite Pochhammer condition certifies a numerator terminating at $k$.
-The pair $(-n/2,(1-n)/2)$ has one numerator equal to $-\lfloor n/2\rfloor$;
-hence $(c)_{\lfloor n/2\rfloor}\ne0$ gives admissible quadratic data.
-For natural $m,k$ with $k\le m$, $(-m)_k\ne0$.
+Finally, for $n\in\mathbb N$, one of $-n/2$ and $(1-n)/2$ equals
+$-\lfloor n/2\rfloor$. Consequently, the triple
+\[
+ \left(-\frac n2,\frac{1-n}{2},c\right)
+\]
+is admissible whenever $(c)_{\lfloor n/2\rfloor}\ne0$.
+
+Reference: \cite[5.2.4, 15.2.1, 15.2.4--15.2.5, 15.5.1 and 18.5.10]{dlmf}.
 \end{theorem}
 \begin{proof}
 \leanok
 \end{proof}
+
+\rvnote{thm:gauss-coefficients}{Theorem~\ref{thm:gegenbauer-hypergeometric}
+uses the last triple with $c=1-\lambda-n$ to express the Gegenbauer
+polynomial $C_n^{(\lambda)}(x)$ as a multiple of a Gauss series in $1/x^2$
+when $x\ne0$ and $(1-\lambda-n)_{\lfloor n/2\rfloor}\ne0$.}
 
 \end{supporting}
 
@@ -4775,7 +4865,7 @@ Jacobi polynomials organize the classical families on $[-1,1]$. Algebraic formul
 The finite-sum definition is polynomial in the parameters and works over any commutative $\Q$-algebra, including $\Q$, $\R$ and $\C$. Some parameter choices lower the degree; the leading-coefficient theorem states exactly when this happens.
 
 \begin{definition}[Jacobi polynomials]
-\label{def:jacobi}
+\label{def:jacobi}\uses{def:rising-factorial}
 \lean{Polynomial.jacobi}\leanok
 For a commutative $\Q$-algebra $R$, $\alpha,\beta\in R$, and $n\in\N$, define
 \[P_n^{(\alpha,\beta)}(X)=\sum_{\ell=0}^n
@@ -4999,7 +5089,7 @@ Reference: \cite[Table 18.8.1]{dlmf}.
 \end{proof}
 
 \begin{theorem}[Pochhammer binomial series]
-\label{thm:hypergeometric-binomial}
+\label{thm:hypergeometric-binomial}\uses{def:rising-factorial}
 \lean{Complex.choose_add_nat_sub_one_eq,Complex.hasSum_pochhammer_mul_pow,Complex.summable_norm_pochhammer_mul_pow}\leanok
 For $a,z\in\C$ with $|z|<1$,
 \[
@@ -5398,7 +5488,7 @@ The Jacobi family includes Gegenbauer, Legendre and both Chebyshev families afte
 The ultraspherical family is a rescaling of the symmetric Jacobi family. Its polynomial definition remains meaningful at degenerate parameters, including $\lambda=0$.
 
 \begin{definition}[Gegenbauer polynomials]
-\label{def:gegenbauer}
+\label{def:gegenbauer}\uses{def:rising-factorial}
 \lean{Polynomial.gegenbauer}\leanok
 Gegenbauer polynomials are also called \emph{ultraspherical polynomials};
 see \cite[\S18.1(ii)]{dlmf}.
@@ -5581,7 +5671,7 @@ Reference: \cite[Table 18.6.1]{dlmf}.
 \end{proof}
 
 \begin{definition}[Reduced Gegenbauer polynomials]
-\label{def:gegenbauer-reduced}
+\label{def:gegenbauer-reduced}\uses{def:rising-factorial}
 \lean{Polynomial.gegenbauerReduced}\leanok
 For a commutative $\Q$-algebra $R$ and $\lambda\in R$, normalize
 $R_0^{(\lambda)}=1$. For $n\ge1$, define
@@ -6428,7 +6518,7 @@ Reference: \cite[18.9.5]{dlmf} and its reflection via Table 18.6.1.
 The quotient $A_{nk}/d_{nk}$ gives a one-parameter connection coefficient in the orthogonality range. The cleared expressions $B_{nk}$ and $D_n$ also describe changes at degenerate parameters, without division.
 
 \begin{definition}[Explicit Jacobi connection data]
-\label{def:jacobi-connection-data}
+\label{def:jacobi-connection-data}\uses{def:rising-factorial}
 \lean{Polynomial.jacobiAlphaConnectionNumerator, Polynomial.jacobiAlphaConnectionDenominator, Polynomial.jacobiAlphaConnectionScale, Polynomial.jacobiAlphaConnectionCleared}\leanok
 For $0\le k\le n$ define polynomial expressions
 \begin{align*}

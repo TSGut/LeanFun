@@ -20,7 +20,8 @@ open scoped Topology
 section Coefficients
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- Parameters for which no nonzero Gauss coefficient encounters a denominator pole. -/
+/-- Gauss parameters for which a zero denominator forces a zero numerator at the same index
+(DLMF 15.2.1, with the terminating convention of 15.2.4–15.2.5). -/
 structure GaussParameters (K : Type*) [Field K] [CharZero K] where
   a : K
   b : K
@@ -28,27 +29,28 @@ structure GaussParameters (K : Type*) [Field K] [CharZero K] where
   denominator : ∀ n : ℕ, (ascPochhammer K n).eval c = 0 →
     (ascPochhammer K n).eval a * (ascPochhammer K n).eval b = 0
 
-/-- Classical coefficients stop at numerator termination, before any undefined
-quotient is formed. All remaining denominators are nonzero. -/
+/-- The Gauss coefficient of DLMF 15.2.1. A vanishing numerator gives zero even when the
+denominator also vanishes, as in the polynomial convention of DLMF 15.2.4–15.2.5. -/
 def ordinaryHypergeometricCoefficientOn (p : GaussParameters K) (n : ℕ) : K := by
   classical
   exact if (ascPochhammer K n).eval p.a * (ascPochhammer K n).eval p.b = 0 then 0 else
     ((ascPochhammer K n).eval p.a * (ascPochhammer K n).eval p.b) /
       ((ascPochhammer K n).eval p.c * (n.factorial : K))
 
-/-- A nonzero numerator coefficient has a genuine denominator. -/
+/-- A nonzero numerator in the Gauss series of DLMF 15.2.1 has a nonzero denominator. -/
 theorem GaussParameters.denominator_ne_zero (p : GaussParameters K) (n : ℕ)
     (h : (ascPochhammer K n).eval p.a * (ascPochhammer K n).eval p.b ≠ 0) :
     (ascPochhammer K n).eval p.c * (n.factorial : K) ≠ 0 := by
   exact mul_ne_zero (fun hc ↦ h (p.denominator n hc)) (Nat.cast_ne_zero.mpr n.factorial_ne_zero)
 
-/-- Numerator termination gives the genuine zero coefficients of a polynomial. -/
+/-- A vanishing numerator gives a zero coefficient, including simultaneous termination
+(DLMF 15.2.4–15.2.5). -/
 theorem ordinaryHypergeometricCoefficientOn_eq_zero (p : GaussParameters K) (n : ℕ)
     (h : (ascPochhammer K n).eval p.a * (ascPochhammer K n).eval p.b = 0) :
     ordinaryHypergeometricCoefficientOn p n = 0 := by
   simp only [ordinaryHypergeometricCoefficientOn, h, ite_true]
 
-/-- Away from a denominator pole, the coefficient is its classical quotient. -/
+/-- When the denominator is nonzero, the Gauss coefficient is the quotient in DLMF 15.2.1. -/
 theorem ordinaryHypergeometricCoefficientOn_eq_div (p : GaussParameters K) (n : ℕ)
     (_h : (ascPochhammer K n).eval p.c ≠ 0) :
     ordinaryHypergeometricCoefficientOn p n =
@@ -61,13 +63,13 @@ theorem ordinaryHypergeometricCoefficientOn_eq_div (p : GaussParameters K) (n : 
   · rfl
 
 
-/-- Denominator parameters away from all poles always give admissible data. -/
+/-- A denominator parameter outside the nonpositive integers is admissible (DLMF 15.2.1). -/
 def GaussParameters.ofNoPole (a b c : K) (hc : ∀ k : ℕ, c ≠ -(k : K)) :
     GaussParameters K := ⟨a, b, c, fun n hn ↦ by
   obtain ⟨k, _, hk⟩ := (ascPochhammer_eval_eq_zero_iff n c).mp hn
   exact False.elim (hc k ((neg_neg c).symm.trans (congrArg Neg.neg hk.symm)))⟩
 
-/-- A terminating second numerator needs denominators only through its final degree. -/
+/-- For `b = -k`, nonzero denominators through degree `k` suffice (DLMF 15.2.4–15.2.5). -/
 def GaussParameters.ofTerminatingRight (a c : K) (k : ℕ)
     (hc : ∀ n ≤ k, (ascPochhammer K n).eval c ≠ 0) : GaussParameters K :=
   ⟨a, -(k : K), c, fun n hn ↦ by
@@ -77,11 +79,11 @@ def GaussParameters.ofTerminatingRight (a c : K) (k : ℕ)
         (ascPochhammer_eval_eq_zero_iff n (-(k : K))).mpr ⟨k, by omega, by simp⟩
       rw [hz, mul_zero]⟩
 
-/-- Exchanging the numerator parameters preserves admissibility. -/
+/-- Exchanging the numerator parameters preserves admissibility by symmetry in DLMF 15.2.1. -/
 def GaussParameters.swap (p : GaussParameters K) : GaussParameters K :=
   ⟨p.b, p.a, p.c, fun n hn ↦ by simpa only [mul_comm] using p.denominator n hn⟩
 
-/-- The symmetric terminating constructor also covers earlier termination of the first numerator. -/
+/-- For `a = -k`, nonzero denominators through degree `k` suffice (DLMF 15.2.4–15.2.5). -/
 def GaussParameters.ofTerminatingLeft (b c : K) (k : ℕ)
     (hc : ∀ n ≤ k, (ascPochhammer K n).eval c ≠ 0) : GaussParameters K :=
   (GaussParameters.ofTerminatingRight b c k hc).swap
@@ -91,40 +93,41 @@ end Coefficients
 section Values
 variable {K : Type*} [RCLike K]
 
-/-- All points where the naturally ordered classical Gauss series converges. -/
+/-- Points where the Gauss series of DLMF 15.2.1 converges in increasing index order. -/
 abbrev GaussSeriesPoint (p : GaussParameters K) :=
   {z : K // ∃ s : K, Tendsto (fun N : ℕ ↦ ∑ n ∈ Finset.range N,
     ordinaryHypergeometricCoefficientOn p n * z ^ n) atTop (𝓝 s)}
 
-/-- The classical Gauss-series value on its exact convergence domain. -/
+/-- The sum of the Gauss series on its convergence domain (DLMF 15.2.1 and 15.2.4–15.2.5). -/
 def ordinaryHypergeometricOn (p : GaussParameters K) (z : GaussSeriesPoint p) : K :=
   z.property.choose
 
-/-- Its natural-order partial sums converge to the selected value. -/
+/-- The partial sums of the Gauss series (DLMF 15.2.1) converge to its value in index order. -/
 theorem tendsto_ordinaryHypergeometricOn (p : GaussParameters K) (z : GaussSeriesPoint p) :
     Tendsto (fun N : ℕ ↦ ∑ n ∈ Finset.range N,
       ordinaryHypergeometricCoefficientOn p n * z.val ^ n) atTop
       (𝓝 (ordinaryHypergeometricOn p z)) := z.property.choose_spec
 
-/-- Any convergent natural-order series gives the same classical value. -/
+/-- Any limit of the ordered partial sums of DLMF 15.2.1 equals the Gauss series value. -/
 theorem ordinaryHypergeometricOn_eq_of_tendsto (p : GaussParameters K) (z : GaussSeriesPoint p)
     {s : K} (hs : Tendsto (fun N : ℕ ↦ ∑ n ∈ Finset.range N,
       ordinaryHypergeometricCoefficientOn p n * z.val ^ n) atTop (𝓝 s)) :
     ordinaryHypergeometricOn p z = s :=
   tendsto_nhds_unique (tendsto_ordinaryHypergeometricOn p z) hs
 
-/-- Unconditional summability supplies a classical series point. -/
+/-- Unconditional convergence of the Gauss series (DLMF 15.2.1) gives a point in its domain. -/
 def GaussSeriesPoint.ofHasSum (p : GaussParameters K) {z s : K}
     (hs : HasSum (fun n ↦ ordinaryHypergeometricCoefficientOn p n * z ^ n) s) :
     GaussSeriesPoint p := ⟨z, s, hs.tendsto_sum_nat⟩
 
-/-- The supplied unconditional sum is the classical value. -/
+/-- An unconditional sum of the Gauss series (DLMF 15.2.1) equals its ordered sum. -/
 theorem ordinaryHypergeometricOn_ofHasSum (p : GaussParameters K) {z s : K}
     (hs : HasSum (fun n ↦ ordinaryHypergeometricCoefficientOn p n * z ^ n) s) :
     ordinaryHypergeometricOn p (.ofHasSum p hs) = s :=
   ordinaryHypergeometricOn_eq_of_tendsto p _ hs.tendsto_sum_nat
 
-/-- A terminating numerator makes every later classical coefficient zero. -/
+/-- If either numerator parameter is `-k`, all coefficients beyond degree `k` vanish
+(DLMF 15.2.4–15.2.5). -/
 theorem ordinaryHypergeometricCoefficientOn_eq_zero_of_termination
     (p : GaussParameters K) {k n : ℕ} (hk : p.a = -(k : K) ∨ p.b = -(k : K))
     (hn : k < n) : ordinaryHypergeometricCoefficientOn p n = 0 := by
@@ -135,14 +138,14 @@ theorem ordinaryHypergeometricCoefficientOn_eq_zero_of_termination
   · rw [hk, h, zero_mul]
   · rw [hk, h, mul_zero]
 
-/-- Every argument is a genuine convergence point for an admissible terminating series. -/
+/-- A terminating Gauss series converges at every argument (DLMF 15.2.4–15.2.5). -/
 def GaussSeriesPoint.ofTerminating (p : GaussParameters K) (k : ℕ)
     (hk : p.a = -(k : K) ∨ p.b = -(k : K)) (z : K) : GaussSeriesPoint p :=
   .ofHasSum p (z := z) (hasSum_sum_of_ne_finset_zero (s := Finset.range (k + 1)) (fun n hn ↦ by
     rw [ordinaryHypergeometricCoefficientOn_eq_zero_of_termination p hk
       (by simpa using hn), zero_mul]))
 
-/-- The terminating value is precisely its finite polynomial sum. -/
+/-- A terminating Gauss series equals its finite polynomial sum (DLMF 15.2.4–15.2.5). -/
 theorem ordinaryHypergeometricOn_terminating (p : GaussParameters K) (k : ℕ)
     (hk : p.a = -(k : K) ∨ p.b = -(k : K)) (z : K) :
     ordinaryHypergeometricOn p (.ofTerminating p k hk z) =
@@ -153,7 +156,7 @@ end Values
 
 section ShiftParameters
 variable {K : Type*} [Field K] [CharZero K]
-/-- A nonconstant admissible Gauss series has a nonzero first denominator. -/
+/-- For nonconstant admissible data, the linear coefficient in DLMF 15.2.1 requires `c ≠ 0`. -/
 theorem GaussParameters.c_ne_zero (p : GaussParameters K) (h : p.a * p.b ≠ 0) :
     p.c ≠ 0 := by
   intro hc
@@ -161,7 +164,7 @@ theorem GaussParameters.c_ne_zero (p : GaussParameters K) (h : p.a * p.b ≠ 0) 
   simp only [ascPochhammer_one, eval_X] at hz
   exact h hz
 
-/-- Shifting nonconstant admissible data does not cross a denominator pole before termination. -/
+/-- The parameter shift in DLMF 15.5.1 preserves admissibility for a nonconstant Gauss series. -/
 def GaussParameters.shift (p : GaussParameters K) (h : p.a * p.b ≠ 0) :
     GaussParameters K := ⟨p.a + 1, p.b + 1, p.c + 1, fun n hn ↦ by
   have hc : (ascPochhammer K (n + 1)).eval p.c = 0 := by
@@ -173,7 +176,8 @@ def GaussParameters.shift (p : GaussParameters K) (h : p.a * p.b ≠ 0) :
     ((ascPochhammer K n).eval (p.a + 1) * (ascPochhammer K n).eval (p.b + 1)) = 0 by
     convert hz using 1; ring)).resolve_left h⟩
 
-/-- The constant case is handled without evaluating any undefined shifted function. -/
+/-- If either numerator parameter is zero, all positive-degree coefficients vanish
+(DLMF 15.2.4–15.2.5). -/
 theorem ordinaryHypergeometricCoefficientOn_succ_of_constant (p : GaussParameters K)
     (h : p.a * p.b = 0) (n : ℕ) :
     ordinaryHypergeometricCoefficientOn p (n + 1) = 0 := by
@@ -184,7 +188,8 @@ theorem ordinaryHypergeometricCoefficientOn_succ_of_constant (p : GaussParameter
       (ascPochhammer K n).eval (p.b + 1)) := by ring
     _ = 0 := by rw [h, zero_mul]
 
-/-- The classical derivative-coefficient identity for nonconstant admissible data. -/
+/-- The coefficient identity for the first derivative of a nonconstant Gauss series (DLMF 15.2.1
+and 15.5.1). -/
 theorem ordinaryHypergeometricCoefficientOn_shift (p : GaussParameters K)
     (h : p.a * p.b ≠ 0) (n : ℕ) :
     ((n : K) + 1) * ordinaryHypergeometricCoefficientOn p (n + 1) =

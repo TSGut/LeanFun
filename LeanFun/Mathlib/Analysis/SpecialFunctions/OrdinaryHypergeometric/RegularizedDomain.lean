@@ -10,43 +10,44 @@ public import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
 
 /-! # Classical regularized hypergeometric series
 Coefficients use the entire reciprocal Gamma function. Values exist exactly on
-the natural-order convergence domain. References: DLMF 15.2.2 and 16.2.
+the natural-order convergence domain. See DLMF 15.2.2 and 16.2.5.
 -/
 @[expose] public noncomputable section
 open Polynomial Filter
 open scoped Topology
 namespace Complex
 
-/-- Entire reciprocal Gamma supplies classical coefficients even at its zeros. -/
+/-- The regularized hypergeometric coefficients of DLMF 16.2.5, using reciprocal Gamma also at
+its zeros (DLMF §5.2(i)). -/
 def regularizedHGFunCoeffOn (a b : Multiset ℂ) (n : ℕ) : ℂ :=
   (a.map (ascPochhammer ℂ n).eval).prod *
     (b.map (fun c ↦ reciprocalGamma (c + n))).prod / (n.factorial : ℂ)
 
 
-/-- The regularized Gauss coefficients in their classical form. -/
+/-- The regularized Gauss coefficients in terms of reciprocal Gamma (DLMF 15.2.2). -/
 theorem regularizedHGFunCoeffOn_gauss (a b c : ℂ) (n : ℕ) :
     regularizedHGFunCoeffOn {a, b} {c} n =
       (ascPochhammer ℂ n).eval a * (ascPochhammer ℂ n).eval b *
         reciprocalGamma (c + n) / (n.factorial : ℂ) := by
   simp [regularizedHGFunCoeffOn]
 
-/-- The exact natural-order convergence domain of a regularized series. -/
+/-- Points where the regularized series of DLMF 16.2.5 converges in increasing index order. -/
 abbrev RegularizedHGSeriesPoint (a b : Multiset ℂ) :=
   {z : ℂ // ∃ s : ℂ, Tendsto (fun N : ℕ ↦ ∑ n ∈ Finset.range N,
     regularizedHGFunCoeffOn a b n * z ^ n) atTop (𝓝 s)}
 
-/-- A regularized hypergeometric value only where its defining series converges. -/
+/-- The sum of the regularized hypergeometric series on its convergence domain (DLMF 16.2.5). -/
 def regularizedHGFunOn (a b : Multiset ℂ) (z : RegularizedHGSeriesPoint a b) : ℂ :=
   z.property.choose
 
-/-- Natural partial sums converge to the classical regularized value. -/
+/-- The ordered partial sums of DLMF 16.2.5 converge to the regularized value. -/
 theorem tendsto_regularizedHGFunOn (a b : Multiset ℂ)
     (z : RegularizedHGSeriesPoint a b) :
     Tendsto (fun N : ℕ ↦ ∑ n ∈ Finset.range N,
       regularizedHGFunCoeffOn a b n * z.val ^ n) atTop (𝓝 (regularizedHGFunOn a b z)) :=
   z.property.choose_spec
 
-/-- Uniqueness of the naturally ordered regularized sum. -/
+/-- Any limit of the ordered partial sums of DLMF 16.2.5 equals the regularized value. -/
 theorem regularizedHGFunOn_eq_of_tendsto (a b : Multiset ℂ)
     (z : RegularizedHGSeriesPoint a b) {s : ℂ}
     (hs : Tendsto (fun N : ℕ ↦ ∑ n ∈ Finset.range N,
@@ -54,25 +55,27 @@ theorem regularizedHGFunOn_eq_of_tendsto (a b : Multiset ℂ)
     regularizedHGFunOn a b z = s :=
   tendsto_nhds_unique (tendsto_regularizedHGFunOn a b z) hs
 
-/-- Unconditional convergence supplies a natural-order convergence point. -/
+/-- Unconditional convergence of the regularized series (DLMF 16.2.5) gives a point
+in its domain. -/
 def RegularizedHGSeriesPoint.ofHasSum (a b : Multiset ℂ) {z s : ℂ}
     (hs : HasSum (fun n ↦ regularizedHGFunCoeffOn a b n * z ^ n) s) :
     RegularizedHGSeriesPoint a b := ⟨z, s, hs.tendsto_sum_nat⟩
 
-/-- The supplied sum agrees with the classical value. -/
+/-- An unconditional sum of the regularized series (DLMF 16.2.5) equals its ordered sum. -/
 theorem regularizedHGFunOn_ofHasSum (a b : Multiset ℂ) {z s : ℂ}
     (hs : HasSum (fun n ↦ regularizedHGFunCoeffOn a b n * z ^ n) s) :
     regularizedHGFunOn a b (.ofHasSum a b hs) = s :=
   regularizedHGFunOn_eq_of_tendsto a b _ hs.tendsto_sum_nat
 
-/-- The regularized Gauss specialization on its classical series domain. -/
+/-- The regularized Gauss series (DLMF 15.2.2) as a special case of DLMF 16.2.5. -/
 abbrev regularizedGaussHGFunOn (a b c : ℂ)
     (z : RegularizedHGSeriesPoint {a, b} {c}) : ℂ := regularizedHGFunOn {a, b} {c} z
 
 end Complex
 
 namespace Complex
-/-- Ordinary and regularized coefficients differ by the genuine Gamma factor. -/
+/-- For `c` away from the poles of Gamma, dividing the ordinary Gauss coefficient by Gamma at
+`c` gives the regularized coefficient (DLMF 15.2.1–15.2.2 and 5.2.5). -/
 theorem regularizedHGFunCoeffOn_eq_gauss_div_Gamma (a b : ℂ) (c : GammaPoint) (n : ℕ) :
     regularizedHGFunCoeffOn {a, b} {c.val} n =
       ordinaryHypergeometricCoefficientOn (.ofNoPole a b c.val c.property) n / GammaOn c := by
@@ -93,7 +96,8 @@ theorem regularizedHGFunCoeffOn_eq_gauss_div_Gamma (a b : ℂ) (c : GammaPoint) 
   have hf : (n.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr n.factorial_ne_zero
   field_simp
 
-/-- Any classically convergent ordinary series with a non-pole denominator also converges in regularized form. -/
+/-- For `c` away from the poles of Gamma, convergence of the ordinary Gauss series implies
+convergence of the regularized series (DLMF 15.2.1–15.2.2). -/
 def RegularizedHGSeriesPoint.ofGauss (a b : ℂ) (c : GammaPoint)
     (z : GaussSeriesPoint (GaussParameters.ofNoPole a b c.val c.property)) :
     RegularizedHGSeriesPoint {a, b} {c.val} := by
@@ -102,7 +106,8 @@ def RegularizedHGSeriesPoint.ofGauss (a b : ℂ) (c : GammaPoint)
   simpa only [regularizedHGFunCoeffOn_eq_gauss_div_Gamma,
     div_mul_eq_mul_div, Finset.sum_div] using h
 
-/-- The normalisation identity on the full classical series domain, including conditional convergence. -/
+/-- Dividing the ordinary Gauss sum by Gamma at a non-pole `c` gives the regularized sum,
+including at points of conditional convergence (DLMF 15.2.1–15.2.2 and 16.2.5). -/
 theorem ordinaryHypergeometricOn_div_Gamma_eq (a b : ℂ) (c : GammaPoint)
     (z : GaussSeriesPoint (GaussParameters.ofNoPole a b c.val c.property)) :
     ordinaryHypergeometricOn _ z / GammaOn c =

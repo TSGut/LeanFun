@@ -12,7 +12,7 @@ import Mathlib.Tactic.LinearCombination
 /-! # Classical Gauss-series calculus on the unit disk
 The argument type enforces the disk. Derivatives are actual derivatives on
 that domain, with constant and linear cases separated before shifted values
-are formed. References: DLMF15.2.1,15.5.1,15.10.1.
+are formed (DLMF 15.2.1, 15.5.1–15.5.2 and 15.10.1).
 -/
 @[expose] public noncomputable section
 open Polynomial Filter
@@ -79,7 +79,7 @@ private theorem nonpole_hasSum (a b c : K) (hc : ∀ n : ℕ, c ≠ -(n : K))
 
 
 
-/-- Every point of the open unit disk is a classical Gauss-series point. -/
+/-- The convergence domain of the Gauss series contains the open unit disk (DLMF 15.2.1). -/
 def GaussSeriesPoint.ofUnitDisk (p : GaussParameters K) (z : Metric.ball (0 : K) 1) :
     GaussSeriesPoint p := ⟨z.val, by
   classical
@@ -93,7 +93,7 @@ def GaussSeriesPoint.ofUnitDisk (p : GaussParameters K) (z : Metric.ball (0 : K)
   · exact (GaussSeriesPoint.ofTerminating p k hk z.val).property⟩
 
 
-/-- The genuine classical Gauss series converges throughout the open disk. -/
+/-- On the open unit disk the Gauss series sums unconditionally to its value (DLMF 15.2.1). -/
 theorem hasSum_ordinaryHypergeometricOn (p : GaussParameters K)
     (z : Metric.ball (0 : K) 1) :
     HasSum (fun n ↦ ordinaryHypergeometricCoefficientOn p n * z.val ^ n)
@@ -115,7 +115,7 @@ theorem hasSum_ordinaryHypergeometricOn (p : GaussParameters K)
     rw [ordinaryHypergeometricOn_eq_of_tendsto p (.ofUnitDisk p z) hs.tendsto_sum_nat]
     exact hs
 
-/-- The classical coefficient series has radius at least one. -/
+/-- The Gauss series has radius of convergence at least one (DLMF 15.2.1 and 15.2.4). -/
 theorem one_le_ordinaryHypergeometricOn_radius (p : GaussParameters K) :
     1 ≤ (FormalMultilinearSeries.ofScalars K (ordinaryHypergeometricCoefficientOn p)).radius := by
   rcases gauss_cases p with hc | ⟨k, hk⟩
@@ -130,7 +130,7 @@ theorem one_le_ordinaryHypergeometricOn_radius (p : GaussParameters K) :
     rw [FormalMultilinearSeries.radius_eq_top_of_eventually_eq_zero _ hz]
     exact le_top
 
-/-- A genuine power-series representation on the disk, independent of extension values. -/
+/-- On the open unit disk the Gauss function admits the power series of DLMF 15.2.1. -/
 theorem hasFPowerSeriesOnBall_ordinaryHypergeometricOn (p : GaussParameters K) :
     ∃ g : K → K,
       (∀ z : Metric.ball (0 : K) 1,
@@ -152,7 +152,7 @@ theorem hasFPowerSeriesOnBall_ordinaryHypergeometricOn (p : GaussParameters K) :
     simpa only [FormalMultilinearSeries.ofScalars_apply_eq, smul_eq_mul, zero_add,
       g, dite_eq_left hz', mul_comm] using hasSum_ordinaryHypergeometricOn p ⟨z,hz'⟩
 
-/-- Analyticity is stated for the function with its domain in the argument type. -/
+/-- The Gauss function is analytic on the open unit disk (DLMF 15.2.1). -/
 theorem analyticOnOpen_ordinaryHypergeometricOn (p : GaussParameters K) :
     AnalyticOnOpen ⟨Metric.ball (0 : K) 1, isOpen_ball⟩
       (fun z ↦ ordinaryHypergeometricOn p (.ofUnitDisk p z)) := by
@@ -163,7 +163,7 @@ theorem analyticOnOpen_ordinaryHypergeometricOn (p : GaussParameters K) :
   have hz : ‖z.val‖ < 1 := by simpa only [Metric.mem_ball, dist_zero_right] using (show z.val ∈ Metric.ball (0 : K) 1 from z.property)
   exact_mod_cast hz
 
-/-- Nonconstant Gauss data have the classical shifted first derivative. -/
+/-- The first derivative of a nonconstant Gauss series has the shifted form of DLMF 15.5.1. -/
 theorem hasDerivAtOnOpen_ordinaryHypergeometricOn (p : GaussParameters K)
     (h : p.a * p.b ≠ 0) (z : Metric.ball (0 : K) 1) :
     HasDerivAtOnOpen ⟨Metric.ball (0 : K) 1, isOpen_ball⟩
@@ -191,7 +191,7 @@ theorem hasDerivAtOnOpen_ordinaryHypergeometricOn (p : GaussParameters K)
   have heq := hs.unique ((hasSum_ordinaryHypergeometricOn (p.shift h) z).mul_left (p.a*p.b/p.c))
   exact hd.congr_deriv (by simpa only [deriv, zero_add] using heq)
 
-/-- The constant case has derivative zero without assigning a shifted value. -/
+/-- A constant Gauss polynomial has zero derivative (DLMF 15.2.4–15.2.5 with degree zero). -/
 theorem hasDerivAtOnOpen_ordinaryHypergeometricOn_constant (p : GaussParameters K)
     (h : p.a * p.b = 0) (z : Metric.ball (0 : K) 1) :
     HasDerivAtOnOpen ⟨Metric.ball (0 : K) 1, isOpen_ball⟩
@@ -212,7 +212,8 @@ end ClassicalDisk
 
 section ClassicalCoefficientRecurrence
 variable {K : Type*} [Field K] [CharZero K]
-/-- The classical coefficient recurrence under its original non-pole hypothesis. -/
+/-- Successive coefficients in DLMF 15.2.1 satisfy a recurrence when `c` avoids
+the nonpositive integers. -/
 theorem ordinaryHypergeometricCoefficientOn_recurrence (p : GaussParameters K)
     (hc : ∀ k : ℕ, p.c + k ≠ 0) (n : ℕ) :
     ((n : K) + 1) * (p.c + n) * ordinaryHypergeometricCoefficientOn p (n + 1) =
@@ -230,7 +231,8 @@ theorem ordinaryHypergeometricCoefficientOn_recurrence (p : GaussParameters K)
   have hf : (n.factorial : K) ≠ 0 := Nat.cast_ne_zero.mpr n.factorial_ne_zero
   field_simp [hd n, hc n]
 
-/-- Normalized recurrence solutions equal the classical coefficients. -/
+/-- The coefficient recurrence with initial value one determines the coefficients in DLMF 15.2.1
+when `c` avoids the nonpositive integers. -/
 theorem eq_ordinaryHypergeometricCoefficientOn_of_recurrence (p : GaussParameters K)
     (hc : ∀ k : ℕ, p.c + k ≠ 0) {u : ℕ → K} (hzero : u 0 = 1)
     (hrec : ∀ n : ℕ, ((n : K) + 1) * (p.c + n) * u (n + 1) =
@@ -328,7 +330,8 @@ private theorem gauss_ode_of_hasSum (a b c z f d e : K) (u : ℕ → K)
   have hh := hL.unique hR
   linear_combination hh
 
-/-- The differential equation asserts genuine first and second derivatives on the disk. -/
+/-- The Gauss function satisfies the hypergeometric differential equation on the open unit disk
+when `c` avoids the nonpositive integers (DLMF 15.10.1). -/
 theorem ordinaryHypergeometricOn_ode (p : GaussParameters K)
     (hc : ∀ n : ℕ, p.c + n ≠ 0) :
     ∃ d₁ d₂ : Metric.ball (0 : K) 1 → K,
@@ -369,7 +372,8 @@ section ClassicalSecondDerivative
 variable {K : Type*} [RCLike K]
 open Set
 
-/-- Second derivatives use shifted values only when both numerator factors are nonzero. -/
+/-- The second derivative of the Gauss series when both parameter shifts are admissible and both
+numerator products are nonzero (DLMF 15.5.2 with `n = 2`). -/
 theorem hasIteratedDerivOnOpen_ordinaryHypergeometricOn_two (p : GaussParameters K)
     (h₁ : p.a * p.b ≠ 0) (h₂ : (p.a + 1) * (p.b + 1) ≠ 0) :
     HasIteratedDerivOnOpen ⟨Metric.ball (0 : K) 1, isOpen_ball⟩ 2
@@ -385,7 +389,7 @@ theorem hasIteratedDerivOnOpen_ordinaryHypergeometricOn_two (p : GaussParameters
       (hasDerivAtOnOpen_ordinaryHypergeometricOn (p.shift h₁) h₂ z).const_mul
         (p.a * p.b / p.c)
 
-/-- A constant Gauss series has a genuine zero second derivative. -/
+/-- A constant Gauss polynomial has zero second derivative (DLMF 15.2.4–15.2.5 with degree zero). -/
 theorem hasIteratedDerivOnOpen_ordinaryHypergeometricOn_two_constant (p : GaussParameters K)
     (h : p.a * p.b = 0) :
     HasIteratedDerivOnOpen ⟨Metric.ball (0 : K) 1, isOpen_ball⟩ 2
@@ -393,7 +397,7 @@ theorem hasIteratedDerivOnOpen_ordinaryHypergeometricOn_two_constant (p : GaussP
   refine ⟨fun _ ↦ 0, ⟨_, rfl, fun z ↦ hasDerivAtOnOpen_ordinaryHypergeometricOn_constant p h z⟩,
     fun z ↦ ⟨fun _ ↦ 0, fun _ ↦ rfl, hasDerivAt_const z.val (0 : K)⟩⟩
 
-/-- Linear terminating cases have zero second derivative without a twice-shifted value. -/
+/-- A linear Gauss polynomial has zero second derivative (DLMF 15.2.4–15.2.5 with degree one). -/
 theorem hasIteratedDerivOnOpen_ordinaryHypergeometricOn_two_linear (p : GaussParameters K)
     (h₁ : p.a * p.b ≠ 0) (h₂ : (p.a + 1) * (p.b + 1) = 0) :
     HasIteratedDerivOnOpen ⟨Metric.ball (0 : K) 1, isOpen_ball⟩ 2
